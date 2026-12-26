@@ -1,0 +1,1280 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m5",
+      "number": 5,
+      "level": 1,
+      "title": "Loops",
+      "subtitle": "for, while, do-while, for...in, for...of, break & continue",
+      "introduction": "Automate repetitive tasks! Loops let a few lines of JavaScript process thousands of items, build grids, search data, and drive game frames.",
+      "iconKey": "loop",
+      "estimatedMinutes": 28,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "for loop",
+        "while loop",
+        "do-while loop",
+        "for...in",
+        "for...of",
+        "break",
+        "continue",
+        "Nested loops"
+      ],
+      "keyTakeaways": [
+        "Use `for` when you know the number of iterations; `while` when looping until a condition changes.",
+        "`do...while` always runs its body at least once.",
+        "Use `for...of` for iterable values (arrays, strings, Sets, Maps) and `for...in` for object property keys.",
+        "Always ensure your loop state moves toward termination to avoid infinite loops."
+      ],
+      "lessons": [
+        {
+          "id": "m5_l1",
+          "moduleId": "m5",
+          "orderIndex": 1,
+          "title": "for, while & do-while Loops",
+          "subtitle": "Counting, repeating while true, and running at least once",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Instead of copying `console.log()` 100 times, a loop runs the same block automatically until done.",
+          "simpleExplanation": "\u2022 `for (init; condition; step)` is perfect when you know how many steps you need.\n\u2022 `while (condition)` keeps running as long as the condition is truthy.\n\u2022 `do { ... } while (condition)` runs the body FIRST, then checks\u2014guaranteeing at least 1 run.",
+          "detailedExplanation": "Loop parts:\n1. Initialization (`let i = 0`): runs once before the loop starts.\n2. Condition (`i < 5`): checked BEFORE each iteration (after for `do...while`).\n3. Update (`i++`): runs after each body pass.\nAlways avoid modifying the wrong variable inside a `while` loop or forgetting `i++`\u2014that causes an infinite loop that freezes a program (JS Academy's QuickJS sandbox stops infinite loops automatically after your timeout!).",
+          "syntax": "for (let i = 0; i < 5; i++) {\n  console.log(i);\n}",
+          "codeExample": {
+            "title": "Comparing for, while, and do-while",
+            "code": "let sum = 0;\nfor (let i = 1; i <= 5; i++) {\n  sum += i;\n}\nconsole.log(\"for sum (1..5):\", sum);\n\nlet n = 3;\nwhile (n > 0) {\n  console.log(\"while:\", n);\n  n--;\n}\n\nlet runs = 0;\ndo {\n  runs++;\n} while (runs < 0);\nconsole.log(\"do-while ran:\", runs, \"time\");",
+            "expectedOutput": "for sum (1..5): 15\nwhile: 3\nwhile: 2\nwhile: 1\ndo-while ran: 1 time",
+            "lineExplanations": [
+              {
+                "line": "for (let i = 1; i <= 5; i++)",
+                "explanation": "Adds 1 + 2 + 3 + 4 + 5 = 15."
+              },
+              {
+                "line": "while (n > 0) { ... n--; }",
+                "explanation": "Counts down 3, 2, 1 and stops when n reaches 0."
+              },
+              {
+                "line": "do { runs++; } while (runs < 0);",
+                "explanation": "Even though runs < 0 is false, body runs once before checking!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Summing shopping cart items, paginating data, countdown timers, retrying failed tasks."
+          ],
+          "commonMistakes": [
+            "Off-by-one errors (`i <= arr.length` reading `undefined` on the last step).",
+            "Forgetting `n--` in a `while` loop (infinite loop)."
+          ],
+          "importantNotes": [
+            "Arrays are 0-indexed, so iterate with `for (let i = 0; i < arr.length; i++)`."
+          ],
+          "terminology": {
+            "Iteration": "One single pass through a loop's body.",
+            "Off-by-One": "A classic bug looping one step too few or one step too many."
+          },
+          "practiceTask": {
+            "prompt": "Use a `for` loop to print even numbers from 2 to 8 inclusive.",
+            "starterCode": "for (let i = 2; i <= 8; i += 2) {\n  // log i\n}",
+            "hint": "Call console.log(i); inside the loop body.",
+            "expectedOutput": "2\n4\n6\n8",
+            "validationExpression": "",
+            "solutionCode": "for (let i = 2; i <= 8; i += 2) {\n  console.log(i);\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m5_l1_q",
+            "moduleId": "m5",
+            "type": "TRUE_FALSE",
+            "prompt": "A `do...while` loop executes its body at least once even if the condition starts out false.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "arrangeLines": [],
+            "explanation": "The condition is evaluated AFTER the first pass."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m5_l2",
+          "moduleId": "m5",
+          "orderIndex": 2,
+          "title": "for...of, for...in, break, continue & Nested Loops",
+          "subtitle": "Iterating values vs keys and controlling loop flow",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Modern JavaScript gives you expressive loops for arrays and objects, plus `break` and `continue` to steer execution cleanly.",
+          "simpleExplanation": "\u2022 `for (const item of array)` loops through **values** (arrays, strings, Sets, Maps).\n\u2022 `for (const key in object)` loops through **keys** (property names of an object).\n\u2022 `break` exits the loop immediately.\n\u2022 `continue` skips just the current step and jumps to the next.",
+          "detailedExplanation": "Best practice: avoid `for...in` on arrays because it iterates keys as strings (`\"0\"`, `\"1\"`) and can include inherited prototype properties! Use `for...of` or array methods (`map`/`filter`/`forEach`) on arrays.\nNested loops place one loop inside another\u2014handy for 2D grids, multiplication tables, and matrices, though watch time complexity (`O(n * m)`).",
+          "syntax": "for (const fruit of [\"apple\", \"mango\"]) {}\nfor (const key in user) {}",
+          "codeExample": {
+            "title": "for...of, for...in, break & continue",
+            "code": "const colors = [\"purple\", \"blue\", \"green\"];\nfor (const c of colors) {\n  if (c === \"blue\") continue;\n  console.log(\"color:\", c);\n}\n\nconst user = { name: \"Riya\", level: 4 };\nfor (const key in user) {\n  console.log(key + \":\", user[key]);\n}\n\nfor (let r = 1; r <= 3; r++) {\n  let row = \"\";\n  for (let c = 1; c <= 3; c++) {\n    if (r === 2 && c === 3) break;\n    row += (r * c) + \" \";\n  }\n  console.log(row.trim());\n}",
+            "expectedOutput": "color: purple\ncolor: green\nname: Riya\nlevel: 4\n1 2 3\n2 4\n3 6 9",
+            "lineExplanations": [
+              {
+                "line": "if (c === \"blue\") continue;",
+                "explanation": "Skips printing \"blue\" and moves to \"green\"."
+              },
+              {
+                "line": "for (const key in user)",
+                "explanation": "Iterates object keys \"name\" and \"level\"."
+              },
+              {
+                "line": "if (r === 2 && c === 3) break;",
+                "explanation": "Breaks only out of the INNER loop (row 2 prints 2 4)."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Searching until the first match (`break`), skipping invalid rows (`continue`), rendering 2D boards."
+          ],
+          "commonMistakes": [
+            "Using `for...in` on arrays expecting values instead of string indices.",
+            "Assuming `break` exits BOTH nested loops (it only exits the innermost loop)."
+          ],
+          "importantNotes": [
+            "When you need both index and value in `for...of`, use `for (const [i, v] of arr.entries())`."
+          ],
+          "terminology": {
+            "Iterable": "Any value that works with `for...of` (Array, String, Set, Map)."
+          },
+          "practiceTask": {
+            "prompt": "Loop through `[1, 2, 3, 4, 5]` with `for...of`, skip `3` using `continue`, and stop if value > 4 using `break`.",
+            "starterCode": "const nums = [1, 2, 3, 4, 5];\nfor (const n of nums) {\n  // continue on 3, break if n > 4, log n\n}",
+            "hint": "Check if (n === 3) continue; and if (n > 4) break; before console.log(n);",
+            "expectedOutput": "1\n2\n4",
+            "validationExpression": "",
+            "solutionCode": "const nums = [1, 2, 3, 4, 5];\nfor (const n of nums) {\n  if (n === 3) continue;\n  if (n > 4) break;\n  console.log(n);\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m5_l2_q",
+            "moduleId": "m5",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which loop is best for iterating over the values of an array?",
+            "codeSnippet": "",
+            "options": [
+              "for...in",
+              "for...of",
+              "switch",
+              "with"
+            ],
+            "correctAnswer": "for...of",
+            "arrangeLines": [],
+            "explanation": "`for...of` reads values cleanly without string-index surprises."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m5_q1",
+          "moduleId": "m5",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which statement skips the rest of the current loop pass and starts the next iteration?",
+          "codeSnippet": "",
+          "options": [
+            "break",
+            "return",
+            "continue",
+            "skip"
+          ],
+          "correctAnswer": "continue",
+          "arrangeLines": [],
+          "explanation": "`continue` jumps to the next iteration without terminating the loop."
+        },
+        {
+          "id": "m5_q2",
+          "moduleId": "m5",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What is printed?",
+          "codeSnippet": "for (let i = 0; i < 5; i++) {\n  if (i === 3) break;\n  console.log(i);\n}",
+          "options": [
+            "0\n1\n2",
+            "0\n1\n2\n3",
+            "0\n1\n2\n4",
+            "3"
+          ],
+          "correctAnswer": "0\n1\n2",
+          "arrangeLines": [],
+          "explanation": "`break` stops the loop once i === 3."
+        },
+        {
+          "id": "m5_q3",
+          "moduleId": "m5",
+          "type": "TRUE_FALSE",
+          "prompt": "`for...in` iterates over the property keys of an object.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "`for...in` yields enumerable string keys."
+        },
+        {
+          "id": "m5_q4",
+          "moduleId": "m5",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "let s = 0;\nfor (let i = 0; i < 3; i++) s += i;\nconsole.log(s);",
+          "options": [
+            "6",
+            "3",
+            "2",
+            "0"
+          ],
+          "correctAnswer": "3",
+          "arrangeLines": [],
+          "explanation": "Loop starts at 0 and sums 0 + 1 + 2 = 3."
+        },
+        {
+          "id": "m5_q5",
+          "moduleId": "m5",
+          "type": "FIND_ERROR",
+          "prompt": "What issue does this loop have?",
+          "codeSnippet": "let i = 0;\nwhile (i < 3) {\n  console.log(i);\n}",
+          "options": [
+            "Use const instead of let",
+            "Infinite loop: `i` never increments",
+            "Missing semicolon",
+            "while needs else"
+          ],
+          "correctAnswer": "Infinite loop: `i` never increments",
+          "arrangeLines": [],
+          "explanation": "Without incrementing `i`, `i < 3` stays true forever."
+        },
+        {
+          "id": "m5_q6",
+          "moduleId": "m5",
+          "type": "FILL_BLANK",
+          "prompt": "Complete the `for...of` header.",
+          "codeSnippet": "for (const item ___ [10, 20, 30]) { console.log(item); }",
+          "options": [
+            "in",
+            "of",
+            "from",
+            "each"
+          ],
+          "correctAnswer": "of",
+          "arrangeLines": [],
+          "explanation": "`for...of` reads values from arrays and other iterables."
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "number": 6,
+      "level": 1,
+      "title": "Functions",
+      "subtitle": "Declarations, arrow functions, params, callbacks, closures & recursion",
+      "introduction": "Functions are the heart of JavaScript. They package reusable logic, accept inputs, return results, and\u2014because functions are first-class values\u2014can be passed around like data.",
+      "iconKey": "functions",
+      "estimatedMinutes": 35,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Function declaration",
+        "Function expression",
+        "Arrow functions",
+        "Parameters and arguments",
+        "Return statements",
+        "Default parameters",
+        "Rest parameters",
+        "Callback functions",
+        "Scope",
+        "Closures",
+        "Recursion"
+      ],
+      "keyTakeaways": [
+        "Three ways to write functions: declaration, expression, and arrow (`=>`).",
+        "Default parameters (`a = 10`) and rest parameters (`...nums`) simplify flexible APIs.",
+        "A closure lets an inner function keep access to its outer function's variables.",
+        "Every recursive function MUST have a base case to avoid stack overflow."
+      ],
+      "lessons": [
+        {
+          "id": "m6_l1",
+          "moduleId": "m6",
+          "orderIndex": 1,
+          "title": "Declarations, Expressions & Arrow Functions",
+          "subtitle": "Three ways to define reusable blocks of logic",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "A function is like a recipe you write once and run whenever you need it with different ingredients.",
+          "simpleExplanation": "\u2022 **Declaration**: `function greet(name) { ... }` (hoisted\u2014callable even before its line).\n\u2022 **Expression**: `const greet = function(name) { ... };` (stored in a variable).\n\u2022 **Arrow function**: `const greet = (name) => ...` (concise ES6 syntax; returns automatically if no `{ }`!).",
+          "detailedExplanation": "Parameters are the placeholder names inside the function definition; arguments are the actual values passed when calling it. A `return` statement immediately stops the function and sends back a value (functions without `return` yield `undefined`).\nKey difference: Arrow functions do NOT create their own `this` binding or `arguments` object\u2014they inherit `this` from the surrounding scope, making them ideal for array callbacks and short utilities.",
+          "syntax": "const add = (a, b) => a + b;\nfunction greet(name) { return `Hi, ${name}`; }",
+          "codeExample": {
+            "title": "Three Function Styles",
+            "code": "console.log(square(4)); // Hoisted!\nfunction square(n) {\n  return n * n;\n}\nconst double = function (n) {\n  return n * 2;\n};\nconst cube = (n) => n * n * n;\nconsole.log(double(5), cube(3));",
+            "expectedOutput": "16\n10 27",
+            "lineExplanations": [
+              {
+                "line": "console.log(square(4));",
+                "explanation": "Works before declaration because function declarations are hoisted."
+              },
+              {
+                "line": "const double = function (n) { ... };",
+                "explanation": "Function expression assigned to a const variable."
+              },
+              {
+                "line": "const cube = (n) => n * n * n;",
+                "explanation": "Arrow function with implicit return (no curly braces needed)."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Organizing code into testable, single-responsibility helpers.",
+            "Passing crisp arrow callbacks to `.map()` and `.filter()`."
+          ],
+          "commonMistakes": [
+            "Adding curly braces to an arrow function and forgetting `return` (`n => { n * 2 }` returns `undefined`!).",
+            "Calling a `const` arrow function before the line where it's declared."
+          ],
+          "importantNotes": [
+            "To implicitly return an object literal from an arrow function, wrap it in parens: `() => ({ ok: true })`."
+          ],
+          "terminology": {
+            "Parameter": "Variable name listed in a function's definition.",
+            "Argument": "Actual value passed into the function when invoked.",
+            "Implicit Return": "Arrow function shorthand that returns a single expression without the `return` keyword."
+          },
+          "practiceTask": {
+            "prompt": "Write an arrow function `multiply` taking `(a, b)` and returning their product. Log `multiply(6, 7)`.",
+            "starterCode": "const multiply = (a, b) => {\n  // return product\n};\nconsole.log(multiply(6, 7));",
+            "hint": "Return a * b (or write `(a, b) => a * b`).",
+            "expectedOutput": "42",
+            "validationExpression": "",
+            "solutionCode": "const multiply = (a, b) => a * b;\nconsole.log(multiply(6, 7));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m6_l1_q",
+            "moduleId": "m6",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `const f = x => { x * 2 }; console.log(f(5));` print?",
+            "codeSnippet": "const f = x => { x * 2 };\nconsole.log(f(5));",
+            "options": [
+              "10",
+              "undefined",
+              "5",
+              "SyntaxError"
+            ],
+            "correctAnswer": "undefined",
+            "arrangeLines": [],
+            "explanation": "With curly braces `{ }`, arrow functions require an explicit `return` statement."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m6_l2",
+          "moduleId": "m6",
+          "orderIndex": 2,
+          "title": "Default Params, Rest Params & Callbacks",
+          "subtitle": "Flexible inputs and passing functions as values",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Make functions smart enough to handle missing arguments, unlimited arguments, and custom behavior passed by callers.",
+          "simpleExplanation": "\u2022 **Default parameters**: `function greet(name = \"Guest\")` sets a fallback when `undefined` is passed.\n\u2022 **Rest parameters**: `function sum(...nums)` gathers all remaining arguments into a real array.\n\u2022 **Callbacks**: passing a function into another function so it can be called later!",
+          "detailedExplanation": "Default parameters only activate when the argument is omitted or strictly `undefined` (not `null` or `0`). Rest parameters (`...args`) MUST be the last parameter in the parameter list.\nCallbacks power event listeners, timers, array methods (`map`, `filter`), and custom higher-order helpers.",
+          "syntax": "function total(tax = 0.1, ...prices) { ... }",
+          "codeExample": {
+            "title": "Defaults, Rest & Callbacks",
+            "code": "function greet(name = \"Coder\") {\n  return `Welcome, ${name}!`;\n}\nfunction sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nfunction applyTwice(value, fn) {\n  return fn(fn(value));\n}\nconsole.log(greet());\nconsole.log(sum(10, 20, 30, 40));\nconsole.log(applyTwice(3, (x) => x * 2));",
+            "expectedOutput": "Welcome, Coder!\n100\n12",
+            "lineExplanations": [
+              {
+                "line": "name = \"Coder\"",
+                "explanation": "Uses \"Coder\" if no argument (or undefined) is supplied."
+              },
+              {
+                "line": "function sum(...nums)",
+                "explanation": "Collects any number of arguments into array `nums`."
+              },
+              {
+                "line": "applyTwice(3, (x) => x * 2)",
+                "explanation": "Runs callback twice: 3 -> 6 -> 12."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Building utility libraries, customizable sorting comparators, and async handlers."
+          ],
+          "commonMistakes": [
+            "Placing a rest parameter before a regular parameter (`(...a, b)` is a SyntaxError).",
+            "Calling the callback immediately (`fn()`) instead of passing its reference (`fn`)."
+          ],
+          "importantNotes": [
+            "Callbacks are functions passed as arguments without `()` at the call site."
+          ],
+          "terminology": {
+            "Callback": "A function passed to another function to be invoked later.",
+            "Rest Parameter": "Syntax `...name` collecting remaining arguments into an array."
+          },
+          "practiceTask": {
+            "prompt": "Write `average(...nums)` that returns the mean of all passed numbers (0 if empty). Test `average(10, 20, 30)`.",
+            "starterCode": "function average(...nums) {\n  if (nums.length === 0) return 0;\n  // sum and divide by nums.length\n}\nconsole.log(average(10, 20, 30));",
+            "hint": "Use nums.reduce((a, b) => a + b, 0) / nums.length.",
+            "expectedOutput": "20",
+            "validationExpression": "",
+            "solutionCode": "function average(...nums) {\n  if (nums.length === 0) return 0;\n  return nums.reduce((a, b) => a + b, 0) / nums.length;\n}\nconsole.log(average(10, 20, 30));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m6_l2_q",
+            "moduleId": "m6",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "What data type is a rest parameter `...items` inside a function?",
+            "codeSnippet": "",
+            "options": [
+              "Object",
+              "Array",
+              "Set",
+              "String"
+            ],
+            "correctAnswer": "Array",
+            "arrangeLines": [],
+            "explanation": "Rest parameters always collect remaining arguments into a true Array."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m6_l3",
+          "moduleId": "m6",
+          "orderIndex": 3,
+          "title": "Scope, Closures & Recursion",
+          "subtitle": "Private state backpacks and functions calling themselves",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Two superpowers distinguish intermediate JS developers from beginners: closures for keeping private state alive, and recursion for solving tree/nested problems.",
+          "simpleExplanation": "**Scope** decides where a variable is visible (global, function, block). A **closure** happens when an inner function remembers variables from its outer function even after the outer function finishes. **Recursion** is when a function calls itself until reaching a stopping **base case**.",
+          "detailedExplanation": "In JavaScript, scope is **lexical**\u2014determined by where functions are written in source code, not where they are called. Closures let you build private counters, memoization caches, and factory functions without global variables.\n\nRecursion decomposes problems into smaller copies of themselves (factorial, Fibonacci, nested JSON traversal, DOM trees). Always write the base case FIRST\u2014missing base cases cause `RangeError: Maximum call stack size exceeded` (QuickJS guards your stack safely!).",
+          "syntax": "function makeCounter() {\n  let n = 0;\n  return () => ++n;\n}",
+          "codeExample": {
+            "title": "Closure Counter & Recursive Factorial",
+            "code": "function makeCounter(start = 0) {\n  let count = start;\n  return () => ++count;\n}\nconst next = makeCounter(10);\nconsole.log(\"Closure:\", next(), next());\n\nfunction factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\nconsole.log(\"5! =\", factorial(5));",
+            "expectedOutput": "Closure: 11 12\n5! = 120",
+            "lineExplanations": [
+              {
+                "line": "let count = start; return () => ++count;",
+                "explanation": "The returned arrow function closes over `count`, keeping it private yet persistent."
+              },
+              {
+                "line": "next(), next()",
+                "explanation": "Prints 11 then 12\u2014nothing outside can tamper with `count` directly."
+              },
+              {
+                "line": "if (n <= 1) return 1;",
+                "explanation": "Base case stops recursion!"
+              },
+              {
+                "line": "return n * factorial(n - 1);",
+                "explanation": "5 * 4 * 3 * 2 * 1 = 120."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Private module state, event handlers, debouncing/throttling, React hooks.",
+            "Traversing nested menus, file trees, JSON configs, and directory structures."
+          ],
+          "commonMistakes": [
+            "Forgetting a recursive base case (stack overflow).",
+            "Expecting two separate `makeCounter()` instances to share the same `count` (each call gets its own closure)."
+          ],
+          "importantNotes": [
+            "For huge depths (100,000+), prefer an iterative loop over recursion so you don't overflow the call stack."
+          ],
+          "terminology": {
+            "Closure": "A function bundled with references to its surrounding lexical environment.",
+            "Base Case": "The stopping condition inside a recursive function."
+          },
+          "practiceTask": {
+            "prompt": "Write a recursive `sumTo(n)` that returns `1 + 2 + ... + n` (base case `n <= 0` returns 0). Log `sumTo(6)`.",
+            "starterCode": "function sumTo(n) {\n  // Base case + recursive step\n}\nconsole.log(sumTo(6));",
+            "hint": "if (n <= 0) return 0; return n + sumTo(n - 1);",
+            "expectedOutput": "21",
+            "validationExpression": "",
+            "solutionCode": "function sumTo(n) {\n  if (n <= 0) return 0;\n  return n + sumTo(n - 1);\n}\nconsole.log(sumTo(6));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m6_l3_q",
+            "moduleId": "m6",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "What MUST every recursive function include to avoid crashing?",
+            "codeSnippet": "",
+            "options": [
+              "A switch statement",
+              "A base case",
+              "A global variable",
+              "Two return types"
+            ],
+            "correctAnswer": "A base case",
+            "arrangeLines": [],
+            "explanation": "A base case terminates recursive calls before the call stack overflows."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m6_q1",
+          "moduleId": "m6",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What does a function return if it has no `return` statement?",
+          "codeSnippet": "",
+          "options": [
+            "null",
+            "0",
+            "undefined",
+            "false"
+          ],
+          "correctAnswer": "undefined",
+          "arrangeLines": [],
+          "explanation": "Functions without an explicit return implicitly return undefined."
+        },
+        {
+          "id": "m6_q2",
+          "moduleId": "m6",
+          "type": "TRUE_FALSE",
+          "prompt": "Arrow functions can be called before their `const` declaration line.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Only function declarations are hoisted completely; `const` stays in the Temporal Dead Zone."
+        },
+        {
+          "id": "m6_q3",
+          "moduleId": "m6",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "const make = () => { let c = 0; return () => ++c; };\nconst inc = make();\nconsole.log(inc());\nconsole.log(inc());",
+          "options": [
+            "1\n1",
+            "1\n2",
+            "0\n1",
+            "undefined"
+          ],
+          "correctAnswer": "1\n2",
+          "arrangeLines": [],
+          "explanation": "Each call to `inc()` increments the enclosed private `c`."
+        },
+        {
+          "id": "m6_q4",
+          "moduleId": "m6",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What is a function passed as an argument to another function called?",
+          "codeSnippet": "",
+          "options": [
+            "Static method",
+            "Callback function",
+            "Constructor",
+            "Rest param"
+          ],
+          "correctAnswer": "Callback function",
+          "arrangeLines": [],
+          "explanation": "Callbacks let higher-order functions customize behavior."
+        },
+        {
+          "id": "m6_q5",
+          "moduleId": "m6",
+          "type": "FIND_ERROR",
+          "prompt": "What causes this syntax error?",
+          "codeSnippet": "function test(...a, b) { return a; }",
+          "options": [
+            "Missing return",
+            "Rest parameter must be the last parameter",
+            "Invalid function name",
+            "Default value required"
+          ],
+          "correctAnswer": "Rest parameter must be the last parameter",
+          "arrangeLines": [],
+          "explanation": "`...rest` cannot be followed by another parameter."
+        },
+        {
+          "id": "m6_q6",
+          "moduleId": "m6",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does `factorial(4)` return?",
+          "codeSnippet": "function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(4));",
+          "options": [
+            "12",
+            "16",
+            "24",
+            "120"
+          ],
+          "correctAnswer": "24",
+          "arrangeLines": [],
+          "explanation": "4 * 3 * 2 * 1 = 24."
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "number": 7,
+      "level": 1,
+      "title": "Arrays",
+      "subtitle": "Mutations, slice/splice, map/filter/reduce, sorting & 2D arrays",
+      "introduction": "Arrays store ordered lists of data\u2014from to-do tasks to sensor readings. Master both mutating methods and powerful functional pipelines like map, filter, and reduce.",
+      "iconKey": "list",
+      "estimatedMinutes": 34,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Array creation",
+        "Accessing elements",
+        "Array methods",
+        "push and pop",
+        "shift and unshift",
+        "splice and slice",
+        "map",
+        "filter",
+        "reduce",
+        "find",
+        "forEach",
+        "Sorting and searching",
+        "Multidimensional arrays"
+      ],
+      "keyTakeaways": [
+        "`push`/`pop` operate at the end; `unshift`/`shift` operate at the start.",
+        "`slice()` copies without mutating; `splice()` mutates the original array in place.",
+        "`map`, `filter`, and `reduce` build clean, immutable data pipelines.",
+        "`sort()` sorts as STRINGS by default\u2014always pass `(a, b) => a - b` for numbers!"
+      ],
+      "lessons": [
+        {
+          "id": "m7_l1",
+          "moduleId": "m7",
+          "orderIndex": 1,
+          "title": "Creation, Access, push/pop, shift/unshift & slice/splice",
+          "subtitle": "Working with ends and sections of lists",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Arrays are ordered collections indexed from `0`. You can grab items quickly with `arr[0]` or from the end with modern `arr.at(-1)`!",
+          "simpleExplanation": "\u2022 End: `push()` adds, `pop()` removes.\n\u2022 Start: `unshift()` adds, `shift()` removes.\n\u2022 `slice(start, end)`: extracts a **copy** without changing the original.\n\u2022 `splice(start, deleteCount, ...items)`: **modifies** the original array directly (removes or inserts).",
+          "detailedExplanation": "Notice the performance difference: `push`/`pop` are `O(1)` fast, whereas `shift`/`unshift` shift every remaining element's index (`O(n)`). In modern ES2022+, `arr.at(-1)` cleanly returns the last element without writing `arr[arr.length - 1]`. Always remember `slice` excludes its `end` index.",
+          "syntax": "const copy = arr.slice(1, 3);\narr.splice(1, 1, \"new\");",
+          "codeExample": {
+            "title": "Mutating Ends vs slice & splice",
+            "code": "const queue = [\"a\", \"b\", \"c\"];\nqueue.push(\"d\");\nqueue.unshift(\"start\");\nconsole.log(\"After add:\", queue);\nconsole.log(\"Removed end:\", queue.pop());\nconsole.log(\"Last via at(-1):\", queue.at(-1));\n\nconst middle = queue.slice(1, 3);\nconsole.log(\"slice(1,3):\", middle, \"orig intact:\", queue);\n\nqueue.splice(1, 1, \"B!\");\nconsole.log(\"After splice:\", queue);",
+            "expectedOutput": "After add: [\"start\", \"a\", \"b\", \"c\", \"d\"]\nRemoved end: d\nLast via at(-1): c\nslice(1,3): [\"a\", \"b\"] orig intact: [\"start\", \"a\", \"b\", \"c\"]\nAfter splice: [\"start\", \"B!\", \"b\", \"c\"]",
+            "lineExplanations": [
+              {
+                "line": "queue.push(\"d\"); queue.unshift(\"start\");",
+                "explanation": "Adds to the end and beginning."
+              },
+              {
+                "line": "queue.pop() / queue.at(-1)",
+                "explanation": "Removes and returns \"d\", then peeks at \"c\"."
+              },
+              {
+                "line": "queue.slice(1, 3)",
+                "explanation": "Returns a new array [index 1, index 2] without mutating `queue`."
+              },
+              {
+                "line": "queue.splice(1, 1, \"B!\")",
+                "explanation": "Removes 1 item at index 1 and inserts \"B!\" in place."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Managing stacks (`push`/`pop`), task queues, pagination windows (`slice`), editing lists (`splice`)."
+          ],
+          "commonMistakes": [
+            "Confusing `slice` (non-mutating) with `splice` (mutating!).",
+            "Accessing `arr[arr.length]` instead of `arr[arr.length - 1]`."
+          ],
+          "importantNotes": [
+            "Check out ES2023's immutable cousins: `toSpliced()`, `toSorted()`, and `toReversed()`!"
+          ],
+          "terminology": {
+            "Mutate": "To modify an existing array/object directly in memory."
+          },
+          "practiceTask": {
+            "prompt": "Start with `const nums = [10, 20, 30, 40];`, use `slice(1, 3)` into `mid`, and log `mid` and `nums.at(-1)`.",
+            "starterCode": "const nums = [10, 20, 30, 40];\n// slice(1, 3) and log",
+            "hint": "const mid = nums.slice(1, 3); console.log(mid); console.log(nums.at(-1));",
+            "expectedOutput": "[20, 30]\n40",
+            "validationExpression": "",
+            "solutionCode": "const nums = [10, 20, 30, 40];\nconst mid = nums.slice(1, 3);\nconsole.log(mid);\nconsole.log(nums.at(-1));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m7_l1_q",
+            "moduleId": "m7",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which method extracts a portion of an array WITHOUT mutating the original?",
+            "codeSnippet": "",
+            "options": [
+              "splice()",
+              "pop()",
+              "slice()",
+              "shift()"
+            ],
+            "correctAnswer": "slice()",
+            "arrangeLines": [],
+            "explanation": "`slice()` returns a shallow copy; `splice()` mutates in place."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m7_l2",
+          "moduleId": "m7",
+          "orderIndex": 2,
+          "title": "map, filter, reduce, find & forEach",
+          "subtitle": "Transforming data cleanly without manual loops",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Professional JavaScript rarely mutates arrays inside manual `for` loops. Instead, chain `filter`, `map`, and `reduce` like an assembly line!",
+          "simpleExplanation": "\u2022 `map(fn)`: transforms every element into a **new array** of the same length.\n\u2022 `filter(fn)`: keeps only items where `fn` returns truthy.\n\u2022 `reduce(fn, init)`: folds the whole array down to a **single value** (sum, object, max).\n\u2022 `find(fn)`: returns the **first matching element** (or `undefined`).\n\u2022 `forEach(fn)`: runs side effects for each element (returns `undefined`!).",
+          "detailedExplanation": "Why chaining shines: each step (`filter` -> `map` -> `reduce`) stays pure and easy to read. Always supply the initial value to `reduce((acc, cur) => ..., 0)` so empty arrays won't throw a TypeError! Remember: you cannot `break` out of `forEach`\u2014use `for...of`, `find`, or `some` if you need early exit.",
+          "syntax": "const total = prices.filter(p => p > 0).reduce((acc, p) => acc + p, 0);",
+          "codeExample": {
+            "title": "Functional Array Pipeline",
+            "code": "const products = [\n  { name: \"Book\", price: 15 },\n  { name: \"Pen\", price: 3 },\n  { name: \"Keyboard\", price: 80 }\n];\nconst costly = products.filter(p => p.price >= 10);\nconst names = costly.map(p => p.name);\nconst total = costly.reduce((acc, p) => acc + p.price, 0);\nconst pen = products.find(p => p.name === \"Pen\");\nconsole.log(\"Names:\", names);\nconsole.log(\"Total:\", total);\nconsole.log(\"Found:\", pen.name);",
+            "expectedOutput": "Names: [\"Book\", \"Keyboard\"]\nTotal: 95\nFound: Pen",
+            "lineExplanations": [
+              {
+                "line": "products.filter(p => p.price >= 10)",
+                "explanation": "Keeps Book and Keyboard, drops Pen."
+              },
+              {
+                "line": "costly.map(p => p.name)",
+                "explanation": "Extracts just the name strings into a new array."
+              },
+              {
+                "line": "costly.reduce((acc, p) => acc + p.price, 0)",
+                "explanation": "Starts accumulator at 0 and adds 15 + 80 = 95."
+              },
+              {
+                "line": "products.find(p => p.name === \"Pen\")",
+                "explanation": "Returns the first matching object directly."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Filtering search results, rendering list cards in React, computing cart totals, grouping records."
+          ],
+          "commonMistakes": [
+            "Forgetting `return` inside a `{ }` callback in `map`/`filter`/`reduce`.",
+            "Expecting `forEach()` to return a new array (use `map()` instead!)."
+          ],
+          "importantNotes": [
+            "Always pass an initial value to `reduce()` to safely handle empty arrays."
+          ],
+          "terminology": {
+            "Pure / Immutable": "Leaves the original input array untouched and returns a brand-new value."
+          },
+          "practiceTask": {
+            "prompt": "Given `const nums = [1, 2, 3, 4, 5, 6];`, filter evens, double them with `map`, and log the result.",
+            "starterCode": "const nums = [1, 2, 3, 4, 5, 6];\n// chain filter and map",
+            "hint": "nums.filter(n => n % 2 === 0).map(n => n * 2)",
+            "expectedOutput": "[4, 8, 12]",
+            "validationExpression": "",
+            "solutionCode": "const nums = [1, 2, 3, 4, 5, 6];\nconst result = nums.filter(n => n % 2 === 0).map(n => n * 2);\nconsole.log(result);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m7_l2_q",
+            "moduleId": "m7",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `[1, 2, 3].map(n => n * 2)` return?",
+            "codeSnippet": "console.log([1, 2, 3].map(n => n * 2));",
+            "options": [
+              "[1, 2, 3]",
+              "[2, 4, 6]",
+              "6",
+              "undefined"
+            ],
+            "correctAnswer": "[2, 4, 6]",
+            "arrangeLines": [],
+            "explanation": "map transforms every item into a new array of the same length."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m7_l3",
+          "moduleId": "m7",
+          "orderIndex": 3,
+          "title": "Sorting, Searching & Multidimensional Arrays",
+          "subtitle": "Numeric comparators, includes/indexOf, and 2D grids",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Watch out for JavaScript's #1 sorting gotcha: `[10, 2, 1].sort()` gives `[1, 10, 2]`!",
+          "simpleExplanation": "\u2022 **Sorting numbers**: always copy first (`[...nums]`) and pass `(a, b) => a - b` (ascending) or `(a, b) => b - a` (descending).\n\u2022 **Searching**: `includes(val)` returns boolean; `indexOf(val)` returns index or `-1`; `findIndex(fn)` searches with a condition.\n\u2022 **2D arrays**: arrays inside arrays (`grid[row][col]`) represent tables, boards, and matrices.",
+          "detailedExplanation": "Why default `sort()` surprises people: it converts elements to UTF-16 strings and compares lexicographically (`\"10\"` comes before `\"2\"`). And `sort()` **mutates** the array in place\u2014use `[...arr].sort(...)` or ES2023 `arr.toSorted(...)` to keep the original untouched.\nFor locale-aware string sorting, use `(a, b) => a.localeCompare(b)`.",
+          "syntax": "const sorted = [...nums].sort((a, b) => a - b);\nconst cell = matrix[1][2];",
+          "codeExample": {
+            "title": "Numeric Sort, Search & 2D Matrix",
+            "code": "const nums = [40, 5, 100, 12];\nconsole.log(\"Default bug:\", [...nums].sort());\nconsole.log(\"Numeric asc:\", [...nums].sort((a, b) => a - b));\nconsole.log(\"Has 100:\", nums.includes(100), \"Index of 5:\", nums.indexOf(5));\n\nconst board = [\n  [\"X\", \"O\", \"X\"],\n  [\"O\", \"X\", \" \"],\n  [\" \", \" \", \"O\"]\n];\nconsole.log(\"Center cell:\", board[1][1]);",
+            "expectedOutput": "Default bug: [100, 12, 40, 5]\nNumeric asc: [5, 12, 40, 100]\nHas 100: true Index of 5: 1\nCenter cell: X",
+            "lineExplanations": [
+              {
+                "line": "[...nums].sort()",
+                "explanation": "Copies first with spread, then shows wrong alphabetical order."
+              },
+              {
+                "line": "[...nums].sort((a, b) => a - b)",
+                "explanation": "Negative means a before b; positive means b before a -> correct numeric order!"
+              },
+              {
+                "line": "nums.includes(100) / indexOf(5)",
+                "explanation": "Fast membership and index lookup."
+              },
+              {
+                "line": "board[1][1]",
+                "explanation": "Row index 1, column index 1 -> \"X\"."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Leaderboards, price sorting, search autocomplete, tic-tac-toe/chess grids, spreadsheet tables."
+          ],
+          "commonMistakes": [
+            "Calling `nums.sort()` without a comparator function on numbers.",
+            "Mutating React state directly with `.sort()` instead of copying first."
+          ],
+          "importantNotes": [
+            "Remember: `a - b` = ascending, `b - a` = descending."
+          ],
+          "terminology": {
+            "Comparator": "A function returning negative, 0, or positive to define sort order."
+          },
+          "practiceTask": {
+            "prompt": "Sort `[9, 2, 30, 4]` in descending numeric order without mutating the original array, then log it.",
+            "starterCode": "const scores = [9, 2, 30, 4];\n// Sort descending and log",
+            "hint": "Use [...scores].sort((a, b) => b - a).",
+            "expectedOutput": "[30, 9, 4, 2]",
+            "validationExpression": "",
+            "solutionCode": "const scores = [9, 2, 30, 4];\nconsole.log([...scores].sort((a, b) => b - a));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m7_l3_q",
+            "moduleId": "m7",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `[10, 2, 1].sort()` produce?",
+            "codeSnippet": "console.log([10, 2, 1].sort());",
+            "options": [
+              "[1, 2, 10]",
+              "[1, 10, 2]",
+              "[10, 2, 1]",
+              "TypeError"
+            ],
+            "correctAnswer": "[1, 10, 2]",
+            "arrangeLines": [],
+            "explanation": "Without a comparator, `.sort()` converts items to strings and compares alphabetically."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m7_q1",
+          "moduleId": "m7",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which method removes the LAST element of an array and returns it?",
+          "codeSnippet": "",
+          "options": [
+            "shift()",
+            "pop()",
+            "slice()",
+            "push()"
+          ],
+          "correctAnswer": "pop()",
+          "arrangeLines": [],
+          "explanation": "`pop()` removes from the end; `shift()` removes from the start."
+        },
+        {
+          "id": "m7_q2",
+          "moduleId": "m7",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log([1, 2, 3, 4].filter(x => x > 2));",
+          "options": [
+            "[1, 2]",
+            "[3, 4]",
+            "2",
+            "[true, true]"
+          ],
+          "correctAnswer": "[3, 4]",
+          "arrangeLines": [],
+          "explanation": "filter keeps only numbers greater than 2."
+        },
+        {
+          "id": "m7_q3",
+          "moduleId": "m7",
+          "type": "TRUE_FALSE",
+          "prompt": "`forEach()` returns a new transformed array.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "`forEach()` always returns `undefined`. Use `map()` to transform into a new array."
+        },
+        {
+          "id": "m7_q4",
+          "moduleId": "m7",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log([1, 2, 3, 4].reduce((a, b) => a + b, 0));",
+          "options": [
+            "4",
+            "9",
+            "10",
+            "24"
+          ],
+          "correctAnswer": "10",
+          "arrangeLines": [],
+          "explanation": "reduce sums 1 + 2 + 3 + 4 starting from 0."
+        },
+        {
+          "id": "m7_q5",
+          "moduleId": "m7",
+          "type": "FIND_ERROR",
+          "prompt": "Why does this print `[10, 2, 20]` instead of `[2, 10, 20]`?",
+          "codeSnippet": "const a = [10, 2, 20];\nconsole.log(a.sort());",
+          "options": [
+            "const cannot be sorted",
+            "sort() compares strings without a comparator `(a, b) => a - b`",
+            "Needs reverse()",
+            "SyntaxError"
+          ],
+          "correctAnswer": "sort() compares strings without a comparator `(a, b) => a - b`",
+          "arrangeLines": [],
+          "explanation": "Pass `(a, b) => a - b` for numeric sorting."
+        },
+        {
+          "id": "m7_q6",
+          "moduleId": "m7",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the comparator for ascending numeric order.",
+          "codeSnippet": "nums.sort((a, b) => ___);",
+          "options": [
+            "a + b",
+            "a - b",
+            "a === b",
+            "a > b"
+          ],
+          "correctAnswer": "a - b",
+          "arrangeLines": [],
+          "explanation": "Returning negative when a < b sorts ascending."
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "number": 8,
+      "level": 1,
+      "title": "Strings",
+      "subtitle": "Template literals, interpolation, searching, slicing & replacing",
+      "introduction": "Strings represent text\u2014names, URLs, emails, messages, JSON. Learn clean template literals and every essential method for searching, slicing, cleaning, and replacing text.",
+      "iconKey": "text",
+      "estimatedMinutes": 24,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "String creation",
+        "Template literals",
+        "String methods",
+        "String interpolation",
+        "Searching strings",
+        "Extracting substrings",
+        "Replacing text"
+      ],
+      "keyTakeaways": [
+        "Strings are **immutable**\u2014every string method returns a brand-new string.",
+        "Template literals (`` `Hello ${name}` ``) support interpolation AND multi-line text cleanly.",
+        "Use `includes`, `startsWith`, `endsWith`, `indexOf` to search; `slice` to extract; `replaceAll` to replace every match."
+      ],
+      "lessons": [
+        {
+          "id": "m8_l1",
+          "moduleId": "m8",
+          "orderIndex": 1,
+          "title": "String Creation, Template Literals & Core Methods",
+          "subtitle": "Backticks, interpolation, case conversion & trimming",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "No more clunky `\"Hi \" + first + \" \" + last + \"!\"` concatenation\u2014template literals make building dynamic text effortless!",
+          "simpleExplanation": "Create strings with single `'...'`, double `\"...\"`, or backtick `` `...` `` quotes. Backticks unlock **interpolation** (`${expression}`) and natural multi-line strings. Clean user input using `.trim()`, `.toLowerCase()`, and `.toUpperCase()`.",
+          "detailedExplanation": "Remember: JavaScript strings are **immutable**. Calling `str.toUpperCase()` does NOT change `str`\u2014you must capture the returned string! Useful formatting methods include `trim()`, `trimStart()`, `trimEnd()`, `padStart()`, `padEnd()`, `repeat()`, and `split()`.",
+          "syntax": "const msg = `Hi ${user}, score: ${points * 2}`;",
+          "codeExample": {
+            "title": "Template Literals & Text Cleanup",
+            "code": "const rawName = \"  devika  \";\nconst name = rawName.trim();\nconst capitalized = name[0].toUpperCase() + name.slice(1);\nconst score = 45;\nconsole.log(`Player: ${capitalized} | Next goal: ${score + 5}`);\nconsole.log(\"Padded ID:\", \"7\".padStart(4, \"0\"));",
+            "expectedOutput": "Player: Devika | Next goal: 50\nPadded ID: 0007",
+            "lineExplanations": [
+              {
+                "line": "rawName.trim()",
+                "explanation": "Removes leading and trailing whitespace -> \"devika\"."
+              },
+              {
+                "line": "name[0].toUpperCase() + name.slice(1)",
+                "explanation": "Uppercases the first character and joins the rest."
+              },
+              {
+                "line": "`Player: ${capitalized} | Next goal: ${score + 5}`",
+                "explanation": "Evaluates variables and math expressions directly inside backticks."
+              },
+              {
+                "line": "\"7\".padStart(4, \"0\")",
+                "explanation": "Pads the left side with zeros to length 4 -> \"0007\"."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Formatting UI labels, email templates, invoice numbers, and normalizing login emails."
+          ],
+          "commonMistakes": [
+            "Using single or double quotes with `${}` (interpolation ONLY works inside backticks!).",
+            "Calling `email.trim()` without reassigning the result."
+          ],
+          "importantNotes": [
+            "`str.length` is a property, NOT a method (no parentheses)."
+          ],
+          "terminology": {
+            "Interpolation": "Embedding JS expressions directly inside a template literal via `${...}`."
+          },
+          "practiceTask": {
+            "prompt": "Given `const item = \"laptop\"; const price = 999;`, log `\"Buy laptop for $999\"` using a template literal.",
+            "starterCode": "const item = \"laptop\";\nconst price = 999;\n// Use backticks to log",
+            "hint": "console.log(`Buy ${item} for $${price}`);",
+            "expectedOutput": "Buy laptop for $999",
+            "validationExpression": "",
+            "solutionCode": "const item = \"laptop\";\nconst price = 999;\nconsole.log(`Buy ${item} for $${price}`);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m8_l1_q",
+            "moduleId": "m8",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which quotes allow `${expression}` interpolation in JavaScript?",
+            "codeSnippet": "",
+            "options": [
+              "Single quotes (' ')",
+              "Double quotes (\" \")",
+              "Backticks (` `)",
+              "Square brackets ([ ])"
+            ],
+            "correctAnswer": "Backticks (` `)",
+            "arrangeLines": [],
+            "explanation": "Only template literals delimited by backticks interpolate `${...}`."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m8_l2",
+          "moduleId": "m8",
+          "orderIndex": 2,
+          "title": "Searching, Extracting Substrings & Replacing Text",
+          "subtitle": "includes, startsWith, slice, split & replaceAll",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Whether checking if an email ends with `@gmail.com`, slicing a username, or censoring words, JavaScript gives you crisp built-in helpers.",
+          "simpleExplanation": "\u2022 **Search**: `includes()`, `startsWith()`, `endsWith()`, `indexOf()`.\n\u2022 **Extract**: `slice(start, end)` (supports negative indexes like `slice(-4)`!).\n\u2022 **Split / Join**: `\"a,b,c\".split(\",\")` -> `[\"a\", \"b\", \"c\"]`.\n\u2022 **Replace**: `replace()` changes the FIRST match; `replaceAll()` changes EVERY match.",
+          "detailedExplanation": "Avoid legacy `substr()`\u2014it is deprecated. Prefer `slice(start, end)` over `substring()` because `slice()` consistently handles negative indices from the end of the string. For pattern-based searching/replacing, combine with Regular Expressions (`/pattern/gi`).",
+          "syntax": "text.replaceAll(\"old\", \"new\");\ntext.slice(0, 5);",
+          "codeExample": {
+            "title": "Search, Slice, Split & ReplaceAll",
+            "code": "const email = \"hello@jsacademy.dev\";\nconsole.log(\"Has @:\", email.includes(\"@\"));\nconsole.log(\"Ends .dev:\", email.endsWith(\".dev\"));\nconst user = email.slice(0, email.indexOf(\"@\"));\nconsole.log(\"Username:\", user);\n\nconst msg = \"js is fun, js is fast!\";\nconsole.log(msg.replaceAll(\"js\", \"JS\"));\nconsole.log(\"CSV:\", \"red,green,blue\".split(\",\"));",
+            "expectedOutput": "Has @: true\nEnds .dev: true\nUsername: hello\nJS is fun, JS is fast!\nCSV: [\"red\", \"green\", \"blue\"]",
+            "lineExplanations": [
+              {
+                "line": "email.includes(\"@\") / endsWith(\".dev\")",
+                "explanation": "Readable boolean checks for substrings."
+              },
+              {
+                "line": "email.slice(0, email.indexOf(\"@\"))",
+                "explanation": "Extracts characters from index 0 up to \"@\"."
+              },
+              {
+                "line": "msg.replaceAll(\"js\", \"JS\")",
+                "explanation": "Replaces ALL occurrences, not just the first!"
+              },
+              {
+                "line": "\"red,green,blue\".split(\",\")",
+                "explanation": "Turns a delimited string into an array."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Validating email/URL formats, parsing CSV/tags, masking card numbers, building slugs."
+          ],
+          "commonMistakes": [
+            "Using `.replace(\"a\", \"b\")` expecting ALL occurrences to change (use `.replaceAll()`!).",
+            "Forgetting that `includes()` is case-sensitive."
+          ],
+          "importantNotes": [
+            "To search case-insensitively, normalize both strings with `.toLowerCase()` first."
+          ],
+          "terminology": {
+            "Substring": "A contiguous slice of characters inside a larger string."
+          },
+          "practiceTask": {
+            "prompt": "Replace every `\"-\"` in `\"learn-code-build\"` with `\" \"` and convert it to uppercase.",
+            "starterCode": "const slug = \"learn-code-build\";\n// replaceAll and toUpperCase",
+            "hint": "slug.replaceAll(\"-\", \" \").toUpperCase()",
+            "expectedOutput": "LEARN CODE BUILD",
+            "validationExpression": "",
+            "solutionCode": "const slug = \"learn-code-build\";\nconsole.log(slug.replaceAll(\"-\", \" \").toUpperCase());",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m8_l2_q",
+            "moduleId": "m8",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `\"a-b-a\".replace(\"a\", \"X\")` return?",
+            "codeSnippet": "console.log(\"a-b-a\".replace(\"a\", \"X\"));",
+            "options": [
+              "X-b-X",
+              "X-b-a",
+              "a-b-X",
+              "Error"
+            ],
+            "correctAnswer": "X-b-a",
+            "arrangeLines": [],
+            "explanation": "`.replace()` with a string replaces only the FIRST match; use `.replaceAll()` for all."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m8_q1",
+          "moduleId": "m8",
+          "type": "TRUE_FALSE",
+          "prompt": "Strings in JavaScript are mutable\u2014calling `toUpperCase()` modifies the original variable.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Strings are immutable; methods always return a new string."
+        },
+        {
+          "id": "m8_q2",
+          "moduleId": "m8",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log(\"JavaScript\".slice(-6));",
+          "options": [
+            "Java",
+            "Script",
+            "JavaS",
+            "Error"
+          ],
+          "correctAnswer": "Script",
+          "arrangeLines": [],
+          "explanation": "`slice(-6)` extracts the last 6 characters."
+        },
+        {
+          "id": "m8_q3",
+          "moduleId": "m8",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which method replaces ALL occurrences of a plain substring?",
+          "codeSnippet": "",
+          "options": [
+            "replace()",
+            "replaceAll()",
+            "swap()",
+            "slice()"
+          ],
+          "correctAnswer": "replaceAll()",
+          "arrangeLines": [],
+          "explanation": "ES2021 `replaceAll()` updates every match."
+        },
+        {
+          "id": "m8_q4",
+          "moduleId": "m8",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does `\"  hi  \".trim().length` return?",
+          "codeSnippet": "console.log(\"  hi  \".trim().length);",
+          "options": [
+            "6",
+            "4",
+            "2",
+            "0"
+          ],
+          "correctAnswer": "2",
+          "arrangeLines": [],
+          "explanation": "Removing spaces leaves \"hi\" (length 2)."
+        },
+        {
+          "id": "m8_q5",
+          "moduleId": "m8",
+          "type": "FIND_ERROR",
+          "prompt": "Why does this print `Hello ${name}` literally?",
+          "codeSnippet": "const name = \"Ali\";\nconsole.log(\"Hello ${name}\");",
+          "options": [
+            "Missing + sign",
+            "Used double quotes instead of backticks",
+            "name must be uppercase",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Used double quotes instead of backticks",
+          "arrangeLines": [],
+          "explanation": "Template interpolation requires backtick quotes (`...`)."
+        },
+        {
+          "id": "m8_q6",
+          "moduleId": "m8",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the method that turns `\"a,b,c\"` into `[\"a\", \"b\", \"c\"]`.",
+          "codeSnippet": "console.log(\"a,b,c\".___(\",\"));",
+          "options": [
+            "join",
+            "slice",
+            "split",
+            "cut"
+          ],
+          "correctAnswer": "split",
+          "arrangeLines": [],
+          "explanation": "`split(separator)` breaks a string into an array."
+        }
+      ]
+    }
+  ]
+}

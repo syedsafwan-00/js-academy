@@ -1,0 +1,590 @@
+[
+  {
+    "id": "p01",
+    "title": "Calculator",
+    "difficulty": "BEGINNER",
+    "subtitle": "Arithmetic evaluator with safe validation",
+    "overview": "Build a clean calculator supporting +, -, *, /, parentheses, clear, and divide-by-zero protection.",
+    "skillsRequired": [
+      "Functions",
+      "Operators",
+      "Conditionals",
+      "Error Handling"
+    ],
+    "instructions": [
+      "Design a pure `calculate(a, b, op)` function.",
+      "Handle division by zero cleanly.",
+      "Format decimals with `Number(res.toFixed(6))`.",
+      "Wire up interactive button clicks in HTML/CSS preview."
+    ],
+    "starterCode": "function calculate(a, b, op) {\n  switch (op) {\n    case \"+\": return a + b;\n    case \"-\": return a - b;\n    case \"*\": return a * b;\n    case \"/\":\n      if (b === 0) return \"Error: divide by zero\";\n      return a / b;\n    default: return \"Unknown operator\";\n  }\n}\nconsole.log(\"12 + 8 =\", calculate(12, 8, \"+\"));\nconsole.log(\"10 / 0 =\", calculate(10, 0, \"/\"));",
+    "htmlPreviewCode": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>body{margin:0;background:#0b0d12;color:#f1f5f9;font-family:system-ui;display:grid;place-items:center;height:100vh}\n.calc{background:#151924;padding:16px;border-radius:18px;border:1px solid #2a3147;width:260px}\n#disp{background:#0b0d12;padding:16px;border-radius:12px;text-align:right;font-size:28px;margin-bottom:12px;min-height:36px;word-break:break-all}\n.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}\nbutton{padding:14px;border:0;border-radius:12px;background:#1e2433;color:#f1f5f9;font-size:16px;font-weight:600}\n.op{background:#312054;color:#c4b5fd}.eq{background:#8b5cf6;color:#fff;grid-column:span 2}</style></head>\n<body><div class=\"calc\"><div id=\"disp\">0</div><div class=\"grid\">\n<button onclick=\"clr()\">C</button><button onclick=\"add('(')\">(</button><button onclick=\"add(')')\">)</button><button class=\"op\" onclick=\"add('/')\">/</button>\n<button onclick=\"add('7')\">7</button><button onclick=\"add('8')\">8</button><button onclick=\"add('9')\">9</button><button class=\"op\" onclick=\"add('*')\">*</button>\n<button onclick=\"add('4')\">4</button><button onclick=\"add('5')\">5</button><button onclick=\"add('6')\">6</button><button class=\"op\" onclick=\"add('-')\">-</button>\n<button onclick=\"add('1')\">1</button><button onclick=\"add('2')\">2</button><button onclick=\"add('3')\">3</button><button class=\"op\" onclick=\"add('+')\">+</button>\n<button onclick=\"add('0')\">0</button><button onclick=\"add('.')\">.</button><button class=\"eq\" onclick=\"calc()\">=</button>\n</div></div><script>\nlet expr='';const d=document.getElementById('disp');\nfunction add(v){expr+=v;d.textContent=expr;}\nfunction clr(){expr='';d.textContent='0';}\nfunction calc(){try{if(!/^[0-9+\\-*/().\\s]+$/.test(expr))throw Error();expr=String(Function('return ('+expr+')')());d.textContent=expr;}catch{d.textContent='Error';expr='';}}\n</script></body></html>",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p01_t1",
+        "title": "Core operations",
+        "description": "Implement +, -, *, / using switch.",
+        "stepByStep": "Return numeric results for each valid operator."
+      },
+      {
+        "id": "p01_t2",
+        "title": "Zero guard",
+        "description": "Prevent Infinity on divide by zero.",
+        "stepByStep": "Check `if (b === 0)` before dividing."
+      },
+      {
+        "id": "p01_t3",
+        "title": "Preview UI",
+        "description": "Test the live interactive calculator preview.",
+        "stepByStep": "Tap Live Preview above and compute `7 * 8`."
+      }
+    ],
+    "expectedResult": "A working calculator both as a pure JS module and an interactive HTML/CSS widget.",
+    "xpReward": 250
+  },
+  {
+    "id": "p02",
+    "title": "Number Guessing Game",
+    "difficulty": "BEGINNER",
+    "subtitle": "Random targets, attempts & higher/lower feedback",
+    "overview": "Create a guessing game that picks a secret number from 1\u2013100 and guides the player using high/low hints.",
+    "skillsRequired": [
+      "Loops",
+      "Conditionals",
+      "Math.random",
+      "Closures"
+    ],
+    "instructions": [
+      "Generate secret integer: `Math.floor(Math.random() * 100) + 1`.",
+      "Track attempt count inside closure state.",
+      "Return Too High, Too Low, or Correct!"
+    ],
+    "starterCode": "function createGame(secret = Math.floor(Math.random() * 100) + 1) {\n  let attempts = 0;\n  return function guess(n) {\n    attempts++;\n    if (n === secret) return `Correct in ${attempts} tries!`;\n    return n < secret ? \"Too low\" : \"Too high\";\n  };\n}\nconst play = createGame(42);\nconsole.log(play(20));\nconsole.log(play(60));\nconsole.log(play(42));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "UNIVERSAL",
+    "tasks": [
+      {
+        "id": "p02_t1",
+        "title": "Secret generator",
+        "description": "Generate integer between 1 and 100.",
+        "stepByStep": "Use `Math.floor(Math.random() * 100) + 1`."
+      },
+      {
+        "id": "p02_t2",
+        "title": "Attempt counter",
+        "description": "Track guesses in a closure.",
+        "stepByStep": "Increment `attempts` on every call."
+      },
+      {
+        "id": "p02_t3",
+        "title": "Range guard",
+        "description": "Reject numbers outside 1..100.",
+        "stepByStep": "Return warning if `n < 1 || n > 100`."
+      }
+    ],
+    "expectedResult": "A replayable game engine cleanly separating logic from UI.",
+    "xpReward": 250
+  },
+  {
+    "id": "p03",
+    "title": "Digital Clock",
+    "difficulty": "BEGINNER",
+    "subtitle": "Live formatted time & date with setInterval",
+    "overview": "Build a sleek digital clock displaying hours, minutes, seconds with leading zeros and the current date.",
+    "skillsRequired": [
+      "Date API",
+      "padStart",
+      "setInterval",
+      "DOM"
+    ],
+    "instructions": [
+      "Read current time via `new Date()`.",
+      "Pad single digits with `.padStart(2, \"0\")`.",
+      "Refresh every 1000ms using `setInterval`."
+    ],
+    "starterCode": "function formatClock(date = new Date()) {\n  const h = String(date.getHours()).padStart(2, \"0\");\n  const m = String(date.getMinutes()).padStart(2, \"0\");\n  const s = String(date.getSeconds()).padStart(2, \"0\");\n  return `${h}:${m}:${s} | ${date.toDateString()}`;\n}\nconsole.log(formatClock());",
+    "htmlPreviewCode": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>body{margin:0;background:#0b0d12;color:#f1f5f9;font-family:system-ui;display:grid;place-items:center;height:100vh}\n.card{background:#151924;border:1px solid #2a3147;padding:28px 36px;border-radius:20px;text-align:center}\n#time{font-size:44px;font-weight:700;letter-spacing:2px;color:#38bdf8;font-variant-numeric:tabular-nums}\n#date{margin-top:8px;color:#94a3b8;font-size:15px}</style></head>\n<body><div class=\"card\"><div id=\"time\">--:--:--</div><div id=\"date\">Loading...</div></div>\n<script>const t=document.getElementById('time'),d=document.getElementById('date');\nfunction tick(){const n=new Date();t.textContent=n.toLocaleTimeString();d.textContent=n.toDateString();}\ntick();setInterval(tick,1000);</script></body></html>",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p03_t1",
+        "title": "Zero padding",
+        "description": "Format 9:5:3 as 09:05:03.",
+        "stepByStep": "Use `String(n).padStart(2, \"0\")`."
+      },
+      {
+        "id": "p03_t2",
+        "title": "12h/24h toggle",
+        "description": "Support AM/PM display mode.",
+        "stepByStep": "Compute `h % 12 || 12`."
+      },
+      {
+        "id": "p03_t3",
+        "title": "Live preview",
+        "description": "Launch the live digital clock preview.",
+        "stepByStep": "Verify seconds tick cleanly every second."
+      }
+    ],
+    "expectedResult": "A live-updating clock displaying crisp tabular digits.",
+    "xpReward": 250
+  },
+  {
+    "id": "p04",
+    "title": "Counter Application",
+    "difficulty": "BEGINNER",
+    "subtitle": "Stateful increment, decrement, step & reset",
+    "overview": "Master UI state fundamentals with a responsive counter supporting custom step sizes and zero/min/max bounds.",
+    "skillsRequired": [
+      "State Management",
+      "Events",
+      "DOM",
+      "Functions"
+    ],
+    "instructions": [
+      "Keep `count` in one JS variable.",
+      "Update DOM only inside a single `render()` helper.",
+      "Add reset and optional min/max limits."
+    ],
+    "starterCode": "function createCounter(min = -10, max = 10) {\n  let count = 0;\n  return {\n    step(delta) {\n      count = Math.max(min, Math.min(max, count + delta));\n      return count;\n    },\n    reset() { count = 0; return count; },\n    get value() { return count; }\n  };\n}\nconst c = createCounter();\nconsole.log(c.step(1), c.step(5), c.reset());",
+    "htmlPreviewCode": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>body{margin:0;background:#0b0d12;color:#f1f5f9;font-family:system-ui;display:grid;place-items:center;height:100vh}\n.card{background:#151924;border:1px solid #2a3147;padding:28px;border-radius:20px;text-align:center;min-width:240px}\n#num{font-size:56px;font-weight:800;margin:12px 0;color:#a78bfa}\n.row{display:flex;gap:10px;justify-content:center}\nbutton{padding:12px 18px;border:0;border-radius:12px;font-size:18px;font-weight:700;background:#1e2433;color:#f1f5f9}\n.p{background:#8b5cf6;color:#fff}</style></head>\n<body><div class=\"card\"><div>Counter</div><div id=\"num\">0</div>\n<div class=\"row\"><button onclick=\"chg(-1)\">-</button><button onclick=\"rst()\">Reset</button><button class=\"p\" onclick=\"chg(1)\">+</button></div></div>\n<script>let c=0;const n=document.getElementById('num');function chg(d){c+=d;n.textContent=c;}function rst(){c=0;n.textContent=0;}</script></body></html>",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p04_t1",
+        "title": "Step logic",
+        "description": "Add +1, -1, and Reset actions.",
+        "stepByStep": "Clamp count safely between min and max."
+      },
+      {
+        "id": "p04_t2",
+        "title": "Live preview",
+        "description": "Open the Counter interactive preview.",
+        "stepByStep": "Increment, decrement, and reset live."
+      }
+    ],
+    "expectedResult": "A crisp state-driven counter widget.",
+    "xpReward": 250
+  },
+  {
+    "id": "p05",
+    "title": "Random Number Generator",
+    "difficulty": "BEGINNER",
+    "subtitle": "Seeded/range integer & password token generator",
+    "overview": "Build a utility producing unbiased integers in `[min, max]` and random alphanumeric IDs.",
+    "skillsRequired": [
+      "Math.random",
+      "Math.floor",
+      "Arrays",
+      "Strings"
+    ],
+    "instructions": [
+      "Implement `randomInt(min, max)` inclusive.",
+      "Generate N unique lottery numbers with a `Set`.",
+      "Build a quick random passkey generator."
+    ],
+    "starterCode": "function randomInt(min, max) {\n  return Math.floor(Math.random() * (max - min + 1)) + min;\n}\nfunction uniquePicks(count, min, max) {\n  const picks = new Set();\n  while (picks.size < count) picks.add(randomInt(min, max));\n  return [...picks].sort((a, b) => a - b);\n}\nconsole.log(\"Roll d6:\", randomInt(1, 6));\nconsole.log(\"5 unique (1..20):\", uniquePicks(5, 1, 20));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "UNIVERSAL",
+    "tasks": [
+      {
+        "id": "p05_t1",
+        "title": "Inclusive bounds",
+        "description": "Verify both min and max can occur.",
+        "stepByStep": "Use `(max - min + 1)` inside `Math.floor`."
+      },
+      {
+        "id": "p05_t2",
+        "title": "Unique picks",
+        "description": "Use a Set so duplicates never appear.",
+        "stepByStep": "Guard against `count > max - min + 1`."
+      }
+    ],
+    "expectedResult": "A reusable random utility module.",
+    "xpReward": 250
+  },
+  {
+    "id": "p06",
+    "title": "To-Do List",
+    "difficulty": "INTERMEDIATE",
+    "subtitle": "CRUD tasks with complete toggle, filter & delete",
+    "overview": "Build a full CRUD task manager with add, toggle done, delete, filter (all/active/done), and JSON persistence.",
+    "skillsRequired": [
+      "Arrays",
+      "Objects",
+      "DOM",
+      "localStorage",
+      "Event Delegation"
+    ],
+    "instructions": [
+      "Store tasks as `{ id, title, done }` objects.",
+      "Serialize to `localStorage` on every update.",
+      "Render safely using `textContent` (never raw `innerHTML`!)."
+    ],
+    "starterCode": "let todos = [];\nconst add = (title) => todos.push({ id: todos.length + 1, title, done: false });\nconst toggle = (id) => {\n  todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);\n};\nconst remove = (id) => { todos = todos.filter(t => t.id !== id); };\nadd(\"Finish Module 11\");\nadd(\"Practice Closures\");\ntoggle(1);\nconsole.log(todos);",
+    "htmlPreviewCode": "<!doctype html><html><head><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<style>body{margin:0;padding:18px;background:#0b0d12;color:#f1f5f9;font-family:system-ui}\n.box{max-width:340px;margin:auto;background:#151924;border:1px solid #2a3147;border-radius:18px;padding:16px}\n.row{display:flex;gap:8px}input{flex:1;padding:10px;border-radius:10px;border:1px solid #2a3147;background:#0b0d12;color:#fff}\nbutton{padding:10px 14px;border:0;border-radius:10px;background:#8b5cf6;color:#fff;font-weight:600}\nli{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px solid #1e2433;cursor:pointer}\n.done span{text-decoration:line-through;color:#64748b}ul{list-style:none;padding:0;margin:12px 0 0}\n.del{background:#33111b;color:#fb7185;padding:4px 8px;font-size:12px}</style></head>\n<body><div class=\"box\"><h3>My Tasks</h3><form id=\"f\" class=\"row\"><input id=\"i\" placeholder=\"Add a task...\" required><button>Add</button></form><ul id=\"l\"></ul></div>\n<script>let items=['Learn JS','Build Apps'];const l=document.getElementById('l'),i=document.getElementById('i');\nfunction render(){l.innerHTML='';items.forEach((t,idx)=>{const li=document.createElement('li');const s=document.createElement('span');s.textContent=typeof t==='string'?t:t.t;if(t.d)li.className='done';s.onclick=()=>{items[idx]={t:s.textContent,d:!t.d};render();};const b=document.createElement('button');b.textContent='x';b.className='del';b.onclick=()=>{items.splice(idx,1);render();};li.append(s,b);l.append(li);});}\ndocument.getElementById('f').onsubmit=(e)=>{e.preventDefault();if(i.value.trim()){items.push({t:i.value.trim(),d:false});i.value='';render();}};render();</script></body></html>",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p06_t1",
+        "title": "Add & Toggle",
+        "description": "Implement immutable add/toggle helpers.",
+        "stepByStep": "Use spread `{ ...t, done: !t.done }`."
+      },
+      {
+        "id": "p06_t2",
+        "title": "Filter & Persist",
+        "description": "Filter completed vs pending and save JSON.",
+        "stepByStep": "Store via `localStorage.setItem`."
+      },
+      {
+        "id": "p06_t3",
+        "title": "Live preview",
+        "description": "Test adding, toggling, and deleting tasks.",
+        "stepByStep": "Launch Live Preview above."
+      }
+    ],
+    "expectedResult": "A responsive, XSS-safe interactive To-Do app.",
+    "xpReward": 350
+  },
+  {
+    "id": "p07",
+    "title": "Quiz Application",
+    "difficulty": "INTERMEDIATE",
+    "subtitle": "Scoring engine, timer & incorrect-answer review",
+    "overview": "Build a quiz runner tracking current question index, user selections, score percentage, and review feedback.",
+    "skillsRequired": [
+      "Arrays",
+      "Objects",
+      "Higher-Order Functions",
+      "State"
+    ],
+    "instructions": [
+      "Define question objects `{ prompt, options, answer }`.",
+      "Track answers in an array.",
+      "Compute percentage score and list missed questions."
+    ],
+    "starterCode": "const quiz = [\n  { q: \"typeof null?\", a: \"object\" },\n  { q: \"2 ** 3?\", a: \"8\" }\n];\nfunction grade(questions, answers) {\n  const missed = [];\n  let score = 0;\n  questions.forEach((item, i) => {\n    if (answers[i] === item.a) score++;\n    else missed.push(item.q);\n  });\n  return { score, total: questions.length, missed };\n}\nconsole.log(grade(quiz, [\"object\", \"6\"]));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "UNIVERSAL",
+    "tasks": [
+      {
+        "id": "p07_t1",
+        "title": "Question schema",
+        "description": "Store prompt, options, answer, explanation.",
+        "stepByStep": "Use clean array of objects."
+      },
+      {
+        "id": "p07_t2",
+        "title": "Scoring & review",
+        "description": "Compute score and missed question IDs.",
+        "stepByStep": "Return `{ score, percent, missed }`."
+      }
+    ],
+    "expectedResult": "A reusable quiz grading engine.",
+    "xpReward": 350
+  },
+  {
+    "id": "p08",
+    "title": "Weather App (API Integration)",
+    "difficulty": "INTERMEDIATE",
+    "subtitle": "Async REST client with loading, errors & mock mode",
+    "overview": "Architect a clean weather service using `async`/`await`, response status validation, caching, and graceful offline error handling.",
+    "skillsRequired": [
+      "Fetch API",
+      "async/await",
+      "JSON",
+      "try/catch"
+    ],
+    "instructions": [
+      "Never embed API keys in frontend JS\u2014proxy through a backend.",
+      "Check `if (!res.ok)` before parsing JSON.",
+      "Normalize raw JSON into a clean `{ city, tempC, summary }` model."
+    ],
+    "starterCode": "async function fetchWeatherMock(city) {\n  const db = {\n    mumbai: { city: \"Mumbai\", tempC: 30, condition: \"Humid\" },\n    london: { city: \"London\", tempC: 12, condition: \"Cloudy\" }\n  };\n  const found = db[city.toLowerCase()];\n  if (!found) throw new Error(`City not found: ${city}`);\n  return found;\n}\n(async () => {\n  try {\n    console.log(await fetchWeatherMock(\"Mumbai\"));\n    console.log(await fetchWeatherMock(\"Atlantis\"));\n  } catch (e) {\n    console.log(\"Handled error:\", e.message);\n  }\n})();",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "BROWSER",
+    "tasks": [
+      {
+        "id": "p08_t1",
+        "title": "API adapter",
+        "description": "Normalize API JSON into view model.",
+        "stepByStep": "Keep UI decoupled from API field names."
+      },
+      {
+        "id": "p08_t2",
+        "title": "Error handling",
+        "description": "Handle 404/offline gracefully.",
+        "stepByStep": "Throw clear Error messages inside `try/catch`."
+      }
+    ],
+    "expectedResult": "A resilient async weather client ready for a backend proxy.",
+    "xpReward": 350
+  },
+  {
+    "id": "p09",
+    "title": "Notes Application",
+    "difficulty": "INTERMEDIATE",
+    "subtitle": "Markdown-ready notes with tags & instant search",
+    "overview": "Build a personal notes manager supporting create, edit, delete, tag filtering, and live keyword search.",
+    "skillsRequired": [
+      "Strings",
+      "Arrays",
+      "Objects",
+      "localStorage"
+    ],
+    "instructions": [
+      "Give each note `id`, `title`, `body`, `tags`, `updatedAt`.",
+      "Implement case-insensitive search across title and body.",
+      "Persist safely to `localStorage`."
+    ],
+    "starterCode": "const notes = [\n  { id: 1, title: \"ES6 Tips\", body: \"Use const and destructuring\", tags: [\"js\"] },\n  { id: 2, title: \"Git Flow\", body: \"Branch before editing main\", tags: [\"git\"] }\n];\nconst search = (q) => notes.filter(n =>\n  (n.title + \" \" + n.body).toLowerCase().includes(q.toLowerCase())\n);\nconsole.log(search(\"destructuring\"));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "UNIVERSAL",
+    "tasks": [
+      {
+        "id": "p09_t1",
+        "title": "CRUD store",
+        "description": "Add, update, and remove notes cleanly.",
+        "stepByStep": "Sort newest-first by `updatedAt`."
+      },
+      {
+        "id": "p09_t2",
+        "title": "Search & tags",
+        "description": "Filter notes by query and tag.",
+        "stepByStep": "Normalize casing with `.toLowerCase()`."
+      }
+    ],
+    "expectedResult": "A searchable offline-first notes store.",
+    "xpReward": 350
+  },
+  {
+    "id": "p10",
+    "title": "Expense Tracker",
+    "difficulty": "INTERMEDIATE",
+    "subtitle": "Income/expense ledger with balance & category totals",
+    "overview": "Track income and expenses, compute net balance, and group spending by category using `reduce()`.",
+    "skillsRequired": [
+      "reduce()",
+      "filter()",
+      "Objects",
+      "Formatting"
+    ],
+    "instructions": [
+      "Represent transactions as `{ id, title, amount, category, type }`.",
+      "Compute total income, expenses, and net balance.",
+      "Group spending totals per category."
+    ],
+    "starterCode": "const txns = [\n  { title: \"Salary\", amount: 2500, category: \"Income\", type: \"in\" },\n  { title: \"Rent\", amount: 900, category: \"Housing\", type: \"out\" },\n  { title: \"Groceries\", amount: 240, category: \"Food\", type: \"out\" }\n];\nconst summary = txns.reduce((acc, t) => {\n  if (t.type === \"in\") acc.income += t.amount;\n  else {\n    acc.expense += t.amount;\n    acc.byCat[t.category] = (acc.byCat[t.category] ?? 0) + t.amount;\n  }\n  return acc;\n}, { income: 0, expense: 0, byCat: {} });\nconsole.log({ ...summary, balance: summary.income - summary.expense });",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "UNIVERSAL",
+    "tasks": [
+      {
+        "id": "p10_t1",
+        "title": "Balance reducer",
+        "description": "Calculate income, expense, and balance.",
+        "stepByStep": "Avoid mutating transaction objects."
+      },
+      {
+        "id": "p10_t2",
+        "title": "Category breakdown",
+        "description": "Sum outflows grouped by category.",
+        "stepByStep": "Use `(acc.byCat[cat] ?? 0) + amount`."
+      }
+    ],
+    "expectedResult": "An analytics-ready personal finance engine.",
+    "xpReward": 350
+  },
+  {
+    "id": "p11",
+    "title": "Personal Portfolio Website",
+    "difficulty": "ADVANCED",
+    "subtitle": "Responsive showcase, theme toggle & project filter",
+    "overview": "Design and engineer a fast, accessible developer portfolio with semantic HTML, CSS Grid, dark/light theme persistence, and filterable projects.",
+    "skillsRequired": [
+      "HTML/CSS",
+      "Responsive Grid",
+      "DOM",
+      "Accessibility"
+    ],
+    "instructions": [
+      "Use semantic sections (`header`, `main`, `section`, `footer`).",
+      "Implement CSS custom properties for dark/light themes.",
+      "Filter project cards dynamically by skill tag."
+    ],
+    "starterCode": "const projects = [\n  { name: \"JS Academy\", stack: [\"Kotlin\", \"QuickJS\"] },\n  { name: \"Task API\", stack: [\"Node\", \"Express\"] }\n];\nconst bySkill = (skill) => projects.filter(p => p.stack.includes(skill));\nconsole.log(\"Node projects:\", bySkill(\"Node\"));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p11_t1",
+        "title": "Responsive layout",
+        "description": "Use CSS Grid `auto-fit` + `minmax`.",
+        "stepByStep": "Ensure clean mobile-first spacing."
+      },
+      {
+        "id": "p11_t2",
+        "title": "Theme toggle",
+        "description": "Toggle `[data-theme=\"light\"]` and persist.",
+        "stepByStep": "Respect `prefers-color-scheme`."
+      }
+    ],
+    "expectedResult": "A polished, Lighthouse-friendly portfolio site.",
+    "xpReward": 450
+  },
+  {
+    "id": "p12",
+    "title": "Interactive Dashboard",
+    "difficulty": "ADVANCED",
+    "subtitle": "KPI cards, live filtering & reactive Proxy store",
+    "overview": "Create a lightweight reactive analytics dashboard using a `Proxy`-based store that triggers view updates automatically on state changes.",
+    "skillsRequired": [
+      "Proxy & Reflect",
+      "Higher-Order Functions",
+      "Array Pipelines",
+      "CSS Grid"
+    ],
+    "instructions": [
+      "Build a tiny reactive pub/sub store with `Proxy`.",
+      "Compute KPIs (sum, avg, max) from filtered dataset.",
+      "Render responsive metric cards and mini charts."
+    ],
+    "starterCode": "function createStore(initial, onChange) {\n  return new Proxy(initial, {\n    set(target, prop, value, receiver) {\n      const ok = Reflect.set(target, prop, value, receiver);\n      onChange({ ...target });\n      return ok;\n    }\n  });\n}\nconst state = createStore({ filter: \"all\", users: 120 }, (s) => console.log(\"Re-render:\", s));\nstate.filter = \"active\";\nstate.users = 148;",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p12_t1",
+        "title": "Reactive store",
+        "description": "Use Proxy + Reflect to notify subscribers.",
+        "stepByStep": "Always return boolean success from `set` trap."
+      },
+      {
+        "id": "p12_t2",
+        "title": "KPI selectors",
+        "description": "Derive filtered metrics via reduce.",
+        "stepByStep": "Keep raw data immutable."
+      }
+    ],
+    "expectedResult": "A framework-free reactive dashboard architecture.",
+    "xpReward": 450
+  },
+  {
+    "id": "p13",
+    "title": "Real-Time Chat Interface",
+    "difficulty": "ADVANCED",
+    "subtitle": "Message store, optimistic UI & WebSocket abstraction",
+    "overview": "Architect a chat client decoupling UI rendering from an event-driven transport layer (easily swapped for WebSockets or Server-Sent Events).",
+    "skillsRequired": [
+      "Event Emitter",
+      "Async/Promises",
+      "Modules",
+      "Escaping/XSS"
+    ],
+    "instructions": [
+      "Build a typed `EventBus` class (`on`, `off`, `emit`).",
+      "Handle optimistic message sending with `pending` -> `sent` status.",
+      "Escape message content safely via `textContent`."
+    ],
+    "starterCode": "class EventBus {\n  #handlers = new Map();\n  on(evt, fn) { (this.#handlers.get(evt) ?? this.#handlers.set(evt, []).get(evt)).push(fn); }\n  emit(evt, data) { (this.#handlers.get(evt) ?? []).forEach(fn => fn(data)); }\n}\nconst bus = new EventBus();\nbus.on(\"message\", (m) => console.log(`[${m.from}]: ${m.text}`));\nbus.emit(\"message\", { from: \"Maya\", text: \"Ready to pair program?\" });",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "BROWSER",
+    "tasks": [
+      {
+        "id": "p13_t1",
+        "title": "EventBus",
+        "description": "Implement subscribe/unsubscribe/emit.",
+        "stepByStep": "Use private `#handlers` Map."
+      },
+      {
+        "id": "p13_t2",
+        "title": "Optimistic queue",
+        "description": "Mark messages pending -> sent/failed.",
+        "stepByStep": "Provide retry action on errors."
+      }
+    ],
+    "expectedResult": "A decoupled real-time chat frontend architecture.",
+    "xpReward": 450
+  },
+  {
+    "id": "p14",
+    "title": "E-Commerce Frontend",
+    "difficulty": "ADVANCED",
+    "subtitle": "Catalog search, cart reducer, coupons & checkout validation",
+    "overview": "Build an e-commerce store engine with multi-criteria filtering, immutable cart actions, promo codes, and full checkout validation.",
+    "skillsRequired": [
+      "ES6+ Modules",
+      "Classes",
+      "Reducers",
+      "Validation"
+    ],
+    "instructions": [
+      "Model cart actions cleanly (`ADD`, `REMOVE`, `SET_QTY`, `CLEAR`).",
+      "Apply percentage or flat coupon discounts safely.",
+      "Validate shipping & email fields before submitting."
+    ],
+    "starterCode": "function cartReducer(state, action) {\n  switch (action.type) {\n    case \"ADD\": {\n      const exists = state.find(i => i.id === action.item.id);\n      if (exists) return state.map(i => i.id === exists.id ? { ...i, qty: i.qty + 1 } : i);\n      return [...state, { ...action.item, qty: 1 }];\n    }\n    case \"REMOVE\": return state.filter(i => i.id !== action.id);\n    default: return state;\n  }\n}\nlet cart = cartReducer([], { type: \"ADD\", item: { id: 1, name: \"Keyboard\", price: 79 } });\ncart = cartReducer(cart, { type: \"ADD\", item: { id: 1, name: \"Keyboard\", price: 79 } });\nconsole.log(cart);",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "HTML_WEB",
+    "tasks": [
+      {
+        "id": "p14_t1",
+        "title": "Cart reducer",
+        "description": "Handle ADD/REMOVE/SET_QTY immutably.",
+        "stepByStep": "Avoid mutating existing cart items."
+      },
+      {
+        "id": "p14_t2",
+        "title": "Coupon engine",
+        "description": "Validate code & prevent negative totals.",
+        "stepByStep": "Clamp final total to `>= 0`."
+      }
+    ],
+    "expectedResult": "A production-style immutable store state layer.",
+    "xpReward": 450
+  },
+  {
+    "id": "p15",
+    "title": "Full-Stack App with Node.js",
+    "difficulty": "ADVANCED",
+    "subtitle": "Express REST API, validation, auth design & frontend client",
+    "overview": "Design a full-stack task app pairing an Express.js REST backend (`GET/POST/PATCH/DELETE /api/tasks`) with a clean Fetch frontend client.",
+    "skillsRequired": [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Testing",
+      "Security"
+    ],
+    "instructions": [
+      "Structure folders cleanly: `server/routes`, `server/services`, `public/`.",
+      "Validate all request bodies server-side.",
+      "Store secrets in `.env` (never in Git!) and test endpoints automatically."
+    ],
+    "starterCode": "// Conceptual Express.js + validation controller (run locally in Node.js):\nfunction createTaskHandler(body, store) {\n  const title = body?.title?.trim();\n  if (!title || title.length > 100) {\n    return { status: 400, json: { error: \"Title must be 1\u2013100 chars\" } };\n  }\n  const task = { id: store.length + 1, title, done: false };\n  store.push(task);\n  return { status: 201, json: task };\n}\nconst db = [];\nconsole.log(createTaskHandler({ title: \"\" }, db));\nconsole.log(createTaskHandler({ title: \"Deploy API\" }, db));",
+    "htmlPreviewCode": "",
+    "runtimeEnv": "NODE",
+    "tasks": [
+      {
+        "id": "p15_t1",
+        "title": "REST contract",
+        "description": "Design GET/POST/PATCH/DELETE endpoints.",
+        "stepByStep": "Return proper HTTP status codes (200/201/400/404)."
+      },
+      {
+        "id": "p15_t2",
+        "title": "Server validation",
+        "description": "Reject malformed bodies before saving.",
+        "stepByStep": "Never rely on client-side checks alone."
+      },
+      {
+        "id": "p15_t3",
+        "title": "Security checklist",
+        "description": "Use env vars, parameterized queries & HttpOnly cookies.",
+        "stepByStep": "Add `.env` and `node_modules/` to `.gitignore`."
+      }
+    ],
+    "expectedResult": "A complete full-stack REST blueprint ready to run in Node.js.",
+    "xpReward": 500
+  }
+]

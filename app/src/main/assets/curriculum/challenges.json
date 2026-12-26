@@ -1,0 +1,1309 @@
+[
+  {
+    "id": "ch01",
+    "title": "Greet by Name",
+    "difficulty": "BEGINNER",
+    "category": "WRITE_CODE",
+    "moduleId": "m2",
+    "xpReward": 75,
+    "problemStatement": "Write a function `greet(name)` that returns `\"Hello, <name>!\"`. If no name is passed, default to `\"Learner\"`.",
+    "exampleInput": "greet(\"Ava\")",
+    "expectedOutput": "Hello, Ava!",
+    "starterCode": "function greet(name = \"Learner\") {\n  // Return greeting string\n}",
+    "hints": [
+      "Use a template literal: `Hello, ${name}!`",
+      "Default parameter syntax `name = \"Learner\"` handles omitted arguments."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "Greets Ava",
+        "inputDisplay": "\"Ava\"",
+        "testScript": "greet(\"Ava\")",
+        "expectedOutput": "Hello, Ava!",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "Uses default parameter",
+        "inputDisplay": "()",
+        "testScript": "greet()",
+        "expectedOutput": "Hello, Learner!",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function greet(name = \"Learner\") {\n  return `Hello, ${name}!`;\n}",
+    "solutionExplanation": "Template literals interpolate `name` cleanly, and `= \"Learner\"` handles `undefined` arguments.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch02",
+    "title": "Even or Odd",
+    "difficulty": "BEGINNER",
+    "category": "WRITE_CODE",
+    "moduleId": "m3",
+    "xpReward": 75,
+    "problemStatement": "Write `isEven(n)` returning `true` if integer `n` is even, otherwise `false`.",
+    "exampleInput": "isEven(4), isEven(7)",
+    "expectedOutput": "true, false",
+    "starterCode": "function isEven(n) {\n  // Return boolean\n}",
+    "hints": [
+      "Use the remainder operator `%`.",
+      "An integer is even when `n % 2 === 0`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "4 is even",
+        "inputDisplay": "",
+        "testScript": "isEven(4)",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "7 is odd",
+        "inputDisplay": "",
+        "testScript": "isEven(7)",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "0 is even",
+        "inputDisplay": "",
+        "testScript": "isEven(0)",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t4",
+        "description": "-6 is even",
+        "inputDisplay": "",
+        "testScript": "isEven(-6)",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function isEven(n) {\n  return n % 2 === 0;\n}",
+    "solutionExplanation": "`n % 2 === 0` evaluates directly to a boolean and handles 0 and negative integers accurately.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch03",
+    "title": "Temperature Converter",
+    "difficulty": "BEGINNER",
+    "category": "COMPLETE_CODE",
+    "moduleId": "m3",
+    "xpReward": 75,
+    "problemStatement": "Complete `celsiusToFahrenheit(c)` using formula `F = C * 9 / 5 + 32`.",
+    "exampleInput": "celsiusToFahrenheit(0), celsiusToFahrenheit(100)",
+    "expectedOutput": "32, 212",
+    "starterCode": "function celsiusToFahrenheit(c) {\n  return /* formula here */;\n}",
+    "hints": [
+      "Multiply `c` by 9, divide by 5, then add 32."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "Freezing point 0C",
+        "inputDisplay": "",
+        "testScript": "celsiusToFahrenheit(0)",
+        "expectedOutput": "32",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "Boiling point 100C",
+        "inputDisplay": "",
+        "testScript": "celsiusToFahrenheit(100)",
+        "expectedOutput": "212",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "Body temp 37C",
+        "inputDisplay": "",
+        "testScript": "celsiusToFahrenheit(37)",
+        "expectedOutput": "98.6",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function celsiusToFahrenheit(c) {\n  return (c * 9) / 5 + 32;\n}",
+    "solutionExplanation": "Standard operator precedence multiplies/divides before adding 32.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch04",
+    "title": "Grade Classifier",
+    "difficulty": "BEGINNER",
+    "category": "WRITE_CODE",
+    "moduleId": "m4",
+    "xpReward": 75,
+    "problemStatement": "Write `getGrade(score)` returning `\"A\"` (90+), `\"B\"` (80-89), `\"C\"` (70-79), `\"D\"` (60-69), or `\"F\"` (<60).",
+    "exampleInput": "getGrade(85)",
+    "expectedOutput": "B",
+    "starterCode": "function getGrade(score) {\n  // if / else if ladder\n}",
+    "hints": [
+      "Check highest thresholds first (`>= 90` before `>= 80`)."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "95 -> A",
+        "inputDisplay": "",
+        "testScript": "getGrade(95)",
+        "expectedOutput": "A",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "80 -> B",
+        "inputDisplay": "",
+        "testScript": "getGrade(80)",
+        "expectedOutput": "B",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "72 -> C",
+        "inputDisplay": "",
+        "testScript": "getGrade(72)",
+        "expectedOutput": "C",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t4",
+        "description": "60 -> D",
+        "inputDisplay": "",
+        "testScript": "getGrade(60)",
+        "expectedOutput": "D",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t5",
+        "description": "40 -> F",
+        "inputDisplay": "",
+        "testScript": "getGrade(40)",
+        "expectedOutput": "F",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function getGrade(score) {\n  if (score >= 90) return \"A\";\n  if (score >= 80) return \"B\";\n  if (score >= 70) return \"C\";\n  if (score >= 60) return \"D\";\n  return \"F\";\n}",
+    "solutionExplanation": "Early returns keep the ladder flat and readable.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch05",
+    "title": "Sum 1 to N",
+    "difficulty": "BEGINNER",
+    "category": "WRITE_CODE",
+    "moduleId": "m5",
+    "xpReward": 75,
+    "problemStatement": "Write `sumToN(n)` returning the sum of integers from 1 through `n` (0 if `n <= 0`).",
+    "exampleInput": "sumToN(5)",
+    "expectedOutput": "15",
+    "starterCode": "function sumToN(n) {\n  let total = 0;\n  // Loop from 1 to n\n  return total;\n}",
+    "hints": [
+      "Use `for (let i = 1; i <= n; i++) total += i;`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "sumToN(5) = 15",
+        "inputDisplay": "",
+        "testScript": "sumToN(5)",
+        "expectedOutput": "15",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "sumToN(1) = 1",
+        "inputDisplay": "",
+        "testScript": "sumToN(1)",
+        "expectedOutput": "1",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "sumToN(0) = 0",
+        "inputDisplay": "",
+        "testScript": "sumToN(0)",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t4",
+        "description": "sumToN(10) = 55",
+        "inputDisplay": "",
+        "testScript": "sumToN(10)",
+        "expectedOutput": "55",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function sumToN(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) total += i;\n  return total;\n}",
+    "solutionExplanation": "A loop accumulates each integer; for huge `n`, `(n * (n + 1)) / 2` computes it in O(1)!",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch06",
+    "title": "Fix the Arrow Return Bug",
+    "difficulty": "BEGINNER",
+    "category": "FIND_ERROR",
+    "moduleId": "m6",
+    "xpReward": 75,
+    "problemStatement": "This `square` function returns `undefined` instead of `n * n`. Fix the bug!",
+    "exampleInput": "square(5)",
+    "expectedOutput": "25",
+    "starterCode": "const square = (n) => {\n  n * n;\n};",
+    "hints": [
+      "Arrow functions with `{ }` curly braces need an explicit `return` keyword."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "square(5) = 25",
+        "inputDisplay": "",
+        "testScript": "square(5)",
+        "expectedOutput": "25",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "square(-3) = 9",
+        "inputDisplay": "",
+        "testScript": "square(-3)",
+        "expectedOutput": "9",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "const square = (n) => n * n;",
+    "solutionExplanation": "Either drop the curly braces for an implicit return, or add `return n * n;` inside them.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch07",
+    "title": "Reverse a String",
+    "difficulty": "BEGINNER",
+    "category": "LOGIC",
+    "moduleId": "m8",
+    "xpReward": 75,
+    "problemStatement": "Write `reverseStr(s)` returning the string reversed.",
+    "exampleInput": "reverseStr(\"code\")",
+    "expectedOutput": "edoc",
+    "starterCode": "function reverseStr(s) {\n  // Return reversed string\n}",
+    "hints": [
+      "Convert to an array with `.split(\"\")`, call `.reverse()`, then `.join(\"\")`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "code -> edoc",
+        "inputDisplay": "",
+        "testScript": "reverseStr(\"code\")",
+        "expectedOutput": "edoc",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "JS -> SJ",
+        "inputDisplay": "",
+        "testScript": "reverseStr(\"JS\")",
+        "expectedOutput": "SJ",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty string",
+        "inputDisplay": "",
+        "testScript": "reverseStr(\"\")",
+        "expectedOutput": "",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function reverseStr(s) {\n  return s.split(\"\").reverse().join(\"\");\n}",
+    "solutionExplanation": "Chaining split/reverse/join is clean for ASCII strings (use `[...s].reverse().join(\"\")` for full emoji support).",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch08",
+    "title": "Count Vowels",
+    "difficulty": "BEGINNER",
+    "category": "LOGIC",
+    "moduleId": "m8",
+    "xpReward": 75,
+    "problemStatement": "Write `countVowels(str)` counting vowels (`a, e, i, o, u`) case-insensitively.",
+    "exampleInput": "countVowels(\"JS Academy\")",
+    "expectedOutput": "3",
+    "starterCode": "function countVowels(str) {\n  // Count a, e, i, o, u regardless of case\n}",
+    "hints": [
+      "Lowercase the string first with `.toLowerCase()`.",
+      "Check `\"aeiou\".includes(ch)` inside a `for...of` loop."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "JS Academy -> 3",
+        "inputDisplay": "",
+        "testScript": "countVowels(\"JS Academy\")",
+        "expectedOutput": "3",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "AEIOU -> 5",
+        "inputDisplay": "",
+        "testScript": "countVowels(\"AEIOU\")",
+        "expectedOutput": "5",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "rhythm -> 0",
+        "inputDisplay": "",
+        "testScript": "countVowels(\"rhythm\")",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function countVowels(str) {\n  let count = 0;\n  for (const ch of str.toLowerCase()) {\n    if (\"aeiou\".includes(ch)) count++;\n  }\n  return count;\n}",
+    "solutionExplanation": "Normalizing case avoids checking 10 characters; `for...of` visits every letter cleanly.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch09",
+    "title": "Find Maximum Number",
+    "difficulty": "BEGINNER",
+    "category": "WRITE_CODE",
+    "moduleId": "m7",
+    "xpReward": 75,
+    "problemStatement": "Write `findMax(nums)` returning the largest number in a non-empty array.",
+    "exampleInput": "findMax([3, 19, 7, 12])",
+    "expectedOutput": "19",
+    "starterCode": "function findMax(nums) {\n  // Return max number\n}",
+    "hints": [
+      "You can track `let max = nums[0]` in a loop or use `Math.max(...nums)`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "positive array",
+        "inputDisplay": "",
+        "testScript": "findMax([3, 19, 7, 12])",
+        "expectedOutput": "19",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "all negative",
+        "inputDisplay": "",
+        "testScript": "findMax([-5, -2, -9])",
+        "expectedOutput": "-2",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "single item",
+        "inputDisplay": "",
+        "testScript": "findMax([42])",
+        "expectedOutput": "42",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function findMax(nums) {\n  return nums.reduce((max, n) => (n > max ? n : max), nums[0]);\n}",
+    "solutionExplanation": "Starting with `nums[0]` works even when all numbers are negative (starting at 0 would fail!).",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch10",
+    "title": "Coercion Output Quiz",
+    "difficulty": "BEGINNER",
+    "category": "OUTPUT_PREDICTION",
+    "moduleId": "m2",
+    "xpReward": 75,
+    "problemStatement": "Predict what `console.log(1 + \"2\" + 3)` prints in JavaScript.",
+    "exampleInput": "1 + \"2\" + 3",
+    "expectedOutput": "123",
+    "starterCode": "// Select the exact output below",
+    "hints": [
+      "Evaluation happens left-to-right.",
+      "`1 + \"2\"` becomes the string `\"12\"` first."
+    ],
+    "testCases": [],
+    "solutionCode": "console.log(1 + \"2\" + 3); // \"123\"",
+    "solutionExplanation": "Left-to-right: `1 + \"2\"` coerces to `\"12\"`, then `\"12\" + 3` concatenates to `\"123\"`.",
+    "options": [
+      "6",
+      "15",
+      "123",
+      "33"
+    ],
+    "correctOption": "123"
+  },
+  {
+    "id": "ch11",
+    "title": "Safe Default with ??",
+    "difficulty": "BEGINNER",
+    "category": "COMPLETE_CODE",
+    "moduleId": "m3",
+    "xpReward": 75,
+    "problemStatement": "Fix `getVolume(v)` so `0` stays `0`, while `null` or `undefined` defaults to `50`.",
+    "exampleInput": "getVolume(0), getVolume(null)",
+    "expectedOutput": "0, 50",
+    "starterCode": "function getVolume(v) {\n  return v || 50;\n}",
+    "hints": [
+      "Replace `||` with the nullish coalescing operator."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "0 stays 0",
+        "inputDisplay": "",
+        "testScript": "getVolume(0)",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "null -> 50",
+        "inputDisplay": "",
+        "testScript": "getVolume(null)",
+        "expectedOutput": "50",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "undefined -> 50",
+        "inputDisplay": "",
+        "testScript": "getVolume(undefined)",
+        "expectedOutput": "50",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t4",
+        "description": "75 stays 75",
+        "inputDisplay": "",
+        "testScript": "getVolume(75)",
+        "expectedOutput": "75",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function getVolume(v) {\n  return v ?? 50;\n}",
+    "solutionExplanation": "`??` only triggers for `null` and `undefined`, preserving valid `0`.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch12",
+    "title": "Fix the Array Sort Bug",
+    "difficulty": "BEGINNER",
+    "category": "FIND_ERROR",
+    "moduleId": "m7",
+    "xpReward": 75,
+    "problemStatement": "Fix `sortAsc(nums)` so it sorts numerically ascending WITHOUT mutating the input array.",
+    "exampleInput": "sortAsc([10, 2, 30, 5])",
+    "expectedOutput": "[2, 5, 10, 30]",
+    "starterCode": "function sortAsc(nums) {\n  return nums.sort();\n}",
+    "hints": [
+      "Copy with `[...nums]` first.",
+      "Pass comparator `(a, b) => a - b`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "numeric ascending",
+        "inputDisplay": "",
+        "testScript": "sortAsc([10, 2, 30, 5])",
+        "expectedOutput": "[2, 5, 10, 30]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "negatives included",
+        "inputDisplay": "",
+        "testScript": "sortAsc([3, -1, 0, -10])",
+        "expectedOutput": "[-10, -1, 0, 3]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function sortAsc(nums) {\n  return [...nums].sort((a, b) => a - b);\n}",
+    "solutionExplanation": "Default `.sort()` mutates and sorts lexicographically as strings.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch13",
+    "title": "FizzBuzz",
+    "difficulty": "INTERMEDIATE",
+    "category": "LOGIC",
+    "moduleId": "m5",
+    "xpReward": 125,
+    "problemStatement": "Write `fizzBuzz(n)` returning an array from 1 to `n`: multiples of 3 -> `\"Fizz\"`, 5 -> `\"Buzz\"`, both -> `\"FizzBuzz\"`, otherwise the number.",
+    "exampleInput": "fizzBuzz(5)",
+    "expectedOutput": "[1, 2, \"Fizz\", 4, \"Buzz\"]",
+    "starterCode": "function fizzBuzz(n) {\n  const out = [];\n  // Loop 1..n\n  return out;\n}",
+    "hints": [
+      "Check divisibility by BOTH 3 and 5 (`i % 15 === 0`) FIRST!"
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "fizzBuzz(5)",
+        "inputDisplay": "",
+        "testScript": "fizzBuzz(5)",
+        "expectedOutput": "[1, 2, \"Fizz\", 4, \"Buzz\"]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "15th item is FizzBuzz",
+        "inputDisplay": "",
+        "testScript": "fizzBuzz(15)[14]",
+        "expectedOutput": "FizzBuzz",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "fizzBuzz(3)",
+        "inputDisplay": "",
+        "testScript": "fizzBuzz(3)",
+        "expectedOutput": "[1, 2, \"Fizz\"]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function fizzBuzz(n) {\n  const out = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) out.push(\"FizzBuzz\");\n    else if (i % 3 === 0) out.push(\"Fizz\");\n    else if (i % 5 === 0) out.push(\"Buzz\");\n    else out.push(i);\n  }\n  return out;\n}",
+    "solutionExplanation": "Checking `i % 15 === 0` first ensures multiples of 15 aren't caught early by `% 3`.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch14",
+    "title": "Palindrome Checker",
+    "difficulty": "INTERMEDIATE",
+    "category": "LOGIC",
+    "moduleId": "m8",
+    "xpReward": 125,
+    "problemStatement": "Write `isPalindrome(str)` ignoring spaces, punctuation, and letter casing.",
+    "exampleInput": "isPalindrome(\"A man, a plan, a canal: Panama\")",
+    "expectedOutput": "true",
+    "starterCode": "function isPalindrome(str) {\n  // Clean non-alphanumeric chars and compare reversed\n}",
+    "hints": [
+      "Strip non-alphanumeric characters via `.toLowerCase().replace(/[^a-z0-9]/g, \"\")`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "Panama phrase",
+        "inputDisplay": "",
+        "testScript": "isPalindrome(\"A man, a plan, a canal: Panama\")",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "racecar",
+        "inputDisplay": "",
+        "testScript": "isPalindrome(\"racecar\")",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "hello",
+        "inputDisplay": "",
+        "testScript": "isPalindrome(\"hello\")",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function isPalindrome(str) {\n  const clean = str.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === clean.split(\"\").reverse().join(\"\");\n}",
+    "solutionExplanation": "Cleaning with regex normalizes punctuation and casing in one pass.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch15",
+    "title": "Remove Duplicates",
+    "difficulty": "INTERMEDIATE",
+    "category": "WRITE_CODE",
+    "moduleId": "m7",
+    "xpReward": 125,
+    "problemStatement": "Write `unique(arr)` returning a new array with duplicate values removed, preserving first-seen order.",
+    "exampleInput": "unique([1, 2, 2, 3, 1, 4])",
+    "expectedOutput": "[1, 2, 3, 4]",
+    "starterCode": "function unique(arr) {\n  // Return unique items\n}",
+    "hints": [
+      "ES6 `Set` preserves insertion order automatically!"
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "numbers",
+        "inputDisplay": "",
+        "testScript": "unique([1, 2, 2, 3, 1, 4])",
+        "expectedOutput": "[1, 2, 3, 4]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "strings",
+        "inputDisplay": "",
+        "testScript": "unique([\"a\", \"b\", \"a\"])",
+        "expectedOutput": "[\"a\", \"b\"]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty",
+        "inputDisplay": "",
+        "testScript": "unique([])",
+        "expectedOutput": "[]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function unique(arr) {\n  return [...new Set(arr)];\n}",
+    "solutionExplanation": "`Set` provides O(1) uniqueness checks and preserves insertion order.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch16",
+    "title": "Shopping Cart Total",
+    "difficulty": "INTERMEDIATE",
+    "category": "REAL_WORLD",
+    "moduleId": "m7",
+    "xpReward": 125,
+    "problemStatement": "Write `cartTotal(items, taxRate = 0)` where each item is `{ price, qty }`. Return total rounded to 2 decimals as a Number.",
+    "exampleInput": "cartTotal([{ price: 10, qty: 2 }, { price: 5, qty: 1 }], 0.1)",
+    "expectedOutput": "27.5",
+    "starterCode": "function cartTotal(items, taxRate = 0) {\n  // Use reduce()\n}",
+    "hints": [
+      "Sum `item.price * item.qty` with `reduce`, multiply by `1 + taxRate`, then `Number(total.toFixed(2))`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "with 10% tax",
+        "inputDisplay": "",
+        "testScript": "cartTotal([{ price: 10, qty: 2 }, { price: 5, qty: 1 }], 0.1)",
+        "expectedOutput": "27.5",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "empty cart",
+        "inputDisplay": "",
+        "testScript": "cartTotal([], 0.18)",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "no tax",
+        "inputDisplay": "",
+        "testScript": "cartTotal([{ price: 19.99, qty: 2 }])",
+        "expectedOutput": "39.98",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function cartTotal(items, taxRate = 0) {\n  const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);\n  return Number((subtotal * (1 + taxRate)).toFixed(2));\n}",
+    "solutionExplanation": "Using `reduce` with initial value `0` handles empty carts cleanly; `Number(x.toFixed(2))` avoids floating-point noise.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch17",
+    "title": "Closure Counter Factory",
+    "difficulty": "INTERMEDIATE",
+    "category": "WRITE_CODE",
+    "moduleId": "m6",
+    "xpReward": 125,
+    "problemStatement": "Write `createCounter(start = 0)` returning an object `{ inc(), dec(), value() }` backed by private closure state.",
+    "exampleInput": "const c = createCounter(10); c.inc(); c.inc(); c.dec(); c.value()",
+    "expectedOutput": "11",
+    "starterCode": "function createCounter(start = 0) {\n  let count = start;\n  return {\n    // inc, dec, value\n  };\n}",
+    "hints": [
+      "Each method reads or updates the closed-over `count` variable."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "inc and dec",
+        "inputDisplay": "",
+        "testScript": "const c = createCounter(10); c.inc(); c.inc(); c.dec(); c.value()",
+        "expectedOutput": "11",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "default start 0",
+        "inputDisplay": "",
+        "testScript": "const c = createCounter(); c.inc(); c.value()",
+        "expectedOutput": "1",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "independent instances",
+        "inputDisplay": "",
+        "testScript": "const a = createCounter(0); const b = createCounter(5); a.inc(); a.value() + b.value()",
+        "expectedOutput": "6",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function createCounter(start = 0) {\n  let count = start;\n  return {\n    inc() { return ++count; },\n    dec() { return --count; },\n    value() { return count; }\n  };\n}",
+    "solutionExplanation": "Closures encapsulate `count` so external code cannot mutate it directly.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch18",
+    "title": "Word Frequency Map",
+    "difficulty": "INTERMEDIATE",
+    "category": "REAL_WORLD",
+    "moduleId": "m9",
+    "xpReward": 125,
+    "problemStatement": "Write `wordCount(sentence)` returning an object counting each lowercased word (split on whitespace, ignore empty strings).",
+    "exampleInput": "wordCount(\"JS is fun and js is fast\")",
+    "expectedOutput": "{ js: 2, is: 2, fun: 1, and: 1, fast: 1 }",
+    "starterCode": "function wordCount(sentence) {\n  const counts = {};\n  // split, lowercase, count\n  return counts;\n}",
+    "hints": [
+      "Use `counts[word] = (counts[word] ?? 0) + 1;`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "counts words case-insensitively",
+        "inputDisplay": "",
+        "testScript": "wordCount(\"JS is fun and js is fast\").js",
+        "expectedOutput": "2",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "fun count",
+        "inputDisplay": "",
+        "testScript": "wordCount(\"JS is fun and js is fast\").fun",
+        "expectedOutput": "1",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty input",
+        "inputDisplay": "",
+        "testScript": "Object.keys(wordCount(\"   \")).length",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function wordCount(sentence) {\n  const counts = {};\n  for (const raw of sentence.toLowerCase().trim().split(/\\s+/)) {\n    if (raw) counts[raw] = (counts[raw] ?? 0) + 1;\n  }\n  return counts;\n}",
+    "solutionExplanation": "Regex `/\\s+/` handles multiple spaces cleanly; guarding `if (raw)` handles blank strings.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch19",
+    "title": "Event Loop Order Quiz",
+    "difficulty": "INTERMEDIATE",
+    "category": "OUTPUT_PREDICTION",
+    "moduleId": "m13",
+    "xpReward": 125,
+    "problemStatement": "What order does this async snippet print?",
+    "exampleInput": "sync -> Promise -> setTimeout",
+    "expectedOutput": "1,3,2",
+    "starterCode": "// Select exact comma-separated output order",
+    "hints": [
+      "Microtasks (Promise.then) run BEFORE macrotasks (setTimeout)."
+    ],
+    "testCases": [],
+    "solutionCode": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));",
+    "solutionExplanation": "1 runs sync, 3 runs in the microtask queue right after sync ends, and 2 runs last as a macrotask.",
+    "options": [
+      "1,2,3",
+      "1,3,2",
+      "3,2,1",
+      "2,3,1"
+    ],
+    "correctOption": "1,3,2"
+  },
+  {
+    "id": "ch20",
+    "title": "Flatten One Level",
+    "difficulty": "INTERMEDIATE",
+    "category": "COMPLETE_CODE",
+    "moduleId": "m7",
+    "xpReward": 125,
+    "problemStatement": "Write `flattenDeep(arr)` that flattens arbitrarily nested arrays into a single flat array.",
+    "exampleInput": "flattenDeep([1, [2, [3, 4], 5]])",
+    "expectedOutput": "[1, 2, 3, 4, 5]",
+    "starterCode": "function flattenDeep(arr) {\n  // Hint: arr.flat(Infinity) or recursion\n}",
+    "hints": [
+      "`arr.flat(Infinity)` flattens nested arrays cleanly in modern JS!"
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "deeply nested",
+        "inputDisplay": "",
+        "testScript": "flattenDeep([1, [2, [3, 4], 5]])",
+        "expectedOutput": "[1, 2, 3, 4, 5]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "already flat",
+        "inputDisplay": "",
+        "testScript": "flattenDeep([1, 2])",
+        "expectedOutput": "[1, 2]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty nested",
+        "inputDisplay": "",
+        "testScript": "flattenDeep([[], [1, []]])",
+        "expectedOutput": "[1]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function flattenDeep(arr) {\n  return arr.flat(Infinity);\n}",
+    "solutionExplanation": "Modern ES2019 `Array.prototype.flat(Infinity)` replaces messy recursive boilerplate.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch21",
+    "title": "Safe JSON Parser",
+    "difficulty": "INTERMEDIATE",
+    "category": "REAL_WORLD",
+    "moduleId": "m14",
+    "xpReward": 125,
+    "problemStatement": "Write `safeJsonParse(str, fallback = null)` returning parsed data or `fallback` if JSON is invalid.",
+    "exampleInput": "safeJsonParse(\"{bad\", {})",
+    "expectedOutput": "{ }",
+    "starterCode": "function safeJsonParse(str, fallback = null) {\n  // Use try/catch\n}",
+    "hints": [
+      "Return `JSON.parse(str)` inside `try` and `fallback` inside `catch`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "valid json",
+        "inputDisplay": "",
+        "testScript": "safeJsonParse('{\"a\":1}').a",
+        "expectedOutput": "1",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "invalid returns default null",
+        "inputDisplay": "",
+        "testScript": "safeJsonParse(\"{bad\")",
+        "expectedOutput": "null",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "invalid returns custom fallback",
+        "inputDisplay": "",
+        "testScript": "safeJsonParse(\"nope\", -1)",
+        "expectedOutput": "-1",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function safeJsonParse(str, fallback = null) {\n  try {\n    return JSON.parse(str);\n  } catch {\n    return fallback;\n  }\n}",
+    "solutionExplanation": "Never let untrusted JSON text crash your app\u2014guard with `try/catch`!",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch22",
+    "title": "Fix `this` Inside Method",
+    "difficulty": "INTERMEDIATE",
+    "category": "FIND_ERROR",
+    "moduleId": "m9",
+    "xpReward": 125,
+    "problemStatement": "Fix `user.greet()` so it returns `\"Hi, Sam\"` instead of `\"Hi, undefined\"`.",
+    "exampleInput": "user.greet()",
+    "expectedOutput": "Hi, Sam",
+    "starterCode": "const user = {\n  name: \"Sam\",\n  greet: () => `Hi, ${this.name}`\n};",
+    "hints": [
+      "Replace the arrow function with shorthand method syntax `greet() { ... }`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "returns Hi, Sam",
+        "inputDisplay": "",
+        "testScript": "user.greet()",
+        "expectedOutput": "Hi, Sam",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "const user = {\n  name: \"Sam\",\n  greet() {\n    return `Hi, ${this.name}`;\n  }\n};",
+    "solutionExplanation": "Arrow functions inherit `this` from the outer scope instead of binding to `user`.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch23",
+    "title": "Group By Key",
+    "difficulty": "ADVANCED",
+    "category": "REAL_WORLD",
+    "moduleId": "m7",
+    "xpReward": 200,
+    "problemStatement": "Write `groupBy(items, keyFn)` returning an object mapping each computed key to an array of matching items.",
+    "exampleInput": "groupBy([\"ant\", \"ape\", \"bat\"], s => s[0])",
+    "expectedOutput": "{ a: [\"ant\", \"ape\"], b: [\"bat\"] }",
+    "starterCode": "function groupBy(items, keyFn) {\n  // Build grouped object using reduce\n}",
+    "hints": [
+      "Inside `reduce`, compute `const k = keyFn(item);`, initialize `(acc[k] ??= []).push(item);`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "group by first letter",
+        "inputDisplay": "",
+        "testScript": "groupBy([\"ant\", \"ape\", \"bat\"], s => s[0]).a",
+        "expectedOutput": "[\"ant\", \"ape\"]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "group numbers even/odd",
+        "inputDisplay": "",
+        "testScript": "groupBy([1, 2, 3, 4], n => n % 2 === 0 ? \"even\" : \"odd\").even",
+        "expectedOutput": "[2, 4]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty array",
+        "inputDisplay": "",
+        "testScript": "Object.keys(groupBy([], x => x)).length",
+        "expectedOutput": "0",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function groupBy(items, keyFn) {\n  return items.reduce((acc, item) => {\n    const key = keyFn(item);\n    (acc[key] ??= []).push(item);\n    return acc;\n  }, {});\n}",
+    "solutionExplanation": "This mirrors ES2024's built-in `Object.groupBy()`!",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch24",
+    "title": "Memoize Any Function",
+    "difficulty": "ADVANCED",
+    "category": "WRITE_CODE",
+    "moduleId": "m10",
+    "xpReward": 200,
+    "problemStatement": "Write `memoize(fn)` caching results by `JSON.stringify(args)` so duplicate calls don't recompute.",
+    "exampleInput": "const fast = memoize(n => n * 2); fast(5)",
+    "expectedOutput": "10",
+    "starterCode": "function memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    // Check cache before calling fn\n  };\n}",
+    "hints": [
+      "Use `const key = JSON.stringify(args);` and `if (cache.has(key)) return cache.get(key);`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "caches duplicate call",
+        "inputDisplay": "",
+        "testScript": "let c=0; const f=memoize(x=>{c++; return x*2;}); f(5); f(5); c",
+        "expectedOutput": "1",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "returns right answer",
+        "inputDisplay": "",
+        "testScript": "const f=memoize((a,b)=>a+b); f(3,4) + f(10,1)",
+        "expectedOutput": "18",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function memoize(fn) {\n  const cache = new Map();\n  return (...args) => {\n    const key = JSON.stringify(args);\n    if (cache.has(key)) return cache.get(key);\n    const result = fn(...args);\n    cache.set(key, result);\n    return result;\n  };\n}",
+    "solutionExplanation": "Checking `cache.has(key)` (not `if (cache.get(key))`) properly caches falsy results like `0` or `false`.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch25",
+    "title": "Anagram Check",
+    "difficulty": "ADVANCED",
+    "category": "LOGIC",
+    "moduleId": "m8",
+    "xpReward": 200,
+    "problemStatement": "Write `isAnagram(a, b)` returning `true` if two strings use the exact same letters (ignore spaces & casing).",
+    "exampleInput": "isAnagram(\"Listen\", \"Silent\")",
+    "expectedOutput": "true",
+    "starterCode": "function isAnagram(a, b) {\n  // Compare sorted normalized characters\n}",
+    "hints": [
+      "Normalize: remove spaces, lowercase, sort letters, join, and compare `===`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "Listen / Silent",
+        "inputDisplay": "",
+        "testScript": "isAnagram(\"Listen\", \"Silent\")",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "Dormitory / Dirty room",
+        "inputDisplay": "",
+        "testScript": "isAnagram(\"Dormitory\", \"Dirty room\")",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "hello / world",
+        "inputDisplay": "",
+        "testScript": "isAnagram(\"hello\", \"world\")",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function isAnagram(a, b) {\n  const norm = (s) => s.toLowerCase().replace(/\\s+/g, \"\").split(\"\").sort().join(\"\");\n  return norm(a) === norm(b);\n}",
+    "solutionExplanation": "Two strings are anagrams iff their sorted normalized character sequences match.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch26",
+    "title": "Chunk an Array",
+    "difficulty": "ADVANCED",
+    "category": "LOGIC",
+    "moduleId": "m7",
+    "xpReward": 200,
+    "problemStatement": "Write `chunk(arr, size)` splitting `arr` into subarrays of length `size` (throw Error if `size <= 0`).",
+    "exampleInput": "chunk([1, 2, 3, 4, 5], 2)",
+    "expectedOutput": "[[1, 2], [3, 4], [5]]",
+    "starterCode": "function chunk(arr, size) {\n  if (size <= 0) throw new Error(\"size must be > 0\");\n  const result = [];\n  // Step by size using slice\n  return result;\n}",
+    "hints": [
+      "Loop `for (let i = 0; i < arr.length; i += size)` and push `arr.slice(i, i + size)`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "size 2 on 5 items",
+        "inputDisplay": "",
+        "testScript": "chunk([1, 2, 3, 4, 5], 2)",
+        "expectedOutput": "[[1, 2], [3, 4], [5]]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "size larger than array",
+        "inputDisplay": "",
+        "testScript": "chunk([1, 2], 5)",
+        "expectedOutput": "[[1, 2]]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty array",
+        "inputDisplay": "",
+        "testScript": "chunk([], 3)",
+        "expectedOutput": "[]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function chunk(arr, size) {\n  if (size <= 0) throw new Error(\"size must be > 0\");\n  const result = [];\n  for (let i = 0; i < arr.length; i += size) {\n    result.push(arr.slice(i, i + size));\n  }\n  return result;\n}",
+    "solutionExplanation": "Stepping by `size` with non-mutating `.slice()` handles uneven trailing chunks effortlessly.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch27",
+    "title": "Pipe Functions",
+    "difficulty": "ADVANCED",
+    "category": "WRITE_CODE",
+    "moduleId": "m10",
+    "xpReward": 200,
+    "problemStatement": "Write `pipe(...fns)` returning a function that feeds its initial input left-to-right through every function in `fns`.",
+    "exampleInput": "pipe(x => x + 1, x => x * 2)(3)",
+    "expectedOutput": "8",
+    "starterCode": "function pipe(...fns) {\n  return (initial) => {\n    // reduce fns left-to-right\n  };\n}",
+    "hints": [
+      "`fns.reduce((val, fn) => fn(val), initial)`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "(3 + 1) * 2 = 8",
+        "inputDisplay": "",
+        "testScript": "pipe(x => x + 1, x => x * 2)(3)",
+        "expectedOutput": "8",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "trim then upper",
+        "inputDisplay": "",
+        "testScript": "pipe(s => s.trim(), s => s.toUpperCase())(\"  js  \")",
+        "expectedOutput": "JS",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "no functions identity",
+        "inputDisplay": "",
+        "testScript": "pipe()(42)",
+        "expectedOutput": "42",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function pipe(...fns) {\n  return (initial) => fns.reduce((value, fn) => fn(value), initial);\n}",
+    "solutionExplanation": "Function composition via `pipe` turns nested calls into clean readable left-to-right pipelines.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch28",
+    "title": "Fix the Proxy Set Trap",
+    "difficulty": "ADVANCED",
+    "category": "FIND_ERROR",
+    "moduleId": "m19",
+    "xpReward": 200,
+    "problemStatement": "In strict mode, assigning to `user.name = \"Aria\"` throws a TypeError because the Proxy `set` trap forgot to return success.",
+    "exampleInput": "user.name = \"Aria\"; user.name",
+    "expectedOutput": "Aria",
+    "starterCode": "\"use strict\";\nconst user = new Proxy({ name: \"Guest\" }, {\n  set(target, prop, value, receiver) {\n    target[prop] = value;\n  }\n});",
+    "hints": [
+      "Return `Reflect.set(target, prop, value, receiver)` (or `return true;`)."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "updates name without throwing",
+        "inputDisplay": "",
+        "testScript": "user.name = \"Aria\"; user.name",
+        "expectedOutput": "Aria",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "\"use strict\";\nconst user = new Proxy({ name: \"Guest\" }, {\n  set(target, prop, value, receiver) {\n    return Reflect.set(target, prop, value, receiver);\n  }\n});",
+    "solutionExplanation": "Strict-mode Proxy `set` traps must return a truthy boolean confirming the write succeeded.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch29",
+    "title": "Custom Range Generator",
+    "difficulty": "ADVANCED",
+    "category": "WRITE_CODE",
+    "moduleId": "m19",
+    "xpReward": 200,
+    "problemStatement": "Write a generator `function* range(start, end, step = 1)` yielding numbers from `start` up to (not including) `end`.",
+    "exampleInput": "[...range(0, 10, 2)]",
+    "expectedOutput": "[0, 2, 4, 6, 8]",
+    "starterCode": "function* range(start, end, step = 1) {\n  // yield values lazily\n}",
+    "hints": [
+      "Use `for (let i = start; i < end; i += step) yield i;`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "step 2",
+        "inputDisplay": "",
+        "testScript": "[...range(0, 10, 2)]",
+        "expectedOutput": "[0, 2, 4, 6, 8]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "default step 1",
+        "inputDisplay": "",
+        "testScript": "[...range(1, 4)]",
+        "expectedOutput": "[1, 2, 3]",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "empty when start >= end",
+        "inputDisplay": "",
+        "testScript": "[...range(5, 5)]",
+        "expectedOutput": "[]",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function* range(start, end, step = 1) {\n  for (let i = start; i < end; i += step) {\n    yield i;\n  }\n}",
+    "solutionExplanation": "Generators compute values lazily with minimal memory footprint.",
+    "options": [],
+    "correctOption": ""
+  },
+  {
+    "id": "ch30",
+    "title": "Email Validator",
+    "difficulty": "ADVANCED",
+    "category": "REAL_WORLD",
+    "moduleId": "m20",
+    "xpReward": 200,
+    "problemStatement": "Write `isValidEmail(email)` returning `true` only for non-empty strings matching basic `local@domain.tld` (no spaces, domain has dot after `@`).",
+    "exampleInput": "isValidEmail(\"dev@jsacademy.app\")",
+    "expectedOutput": "true",
+    "starterCode": "function isValidEmail(email) {\n  if (typeof email !== \"string\") return false;\n  // Validate format\n}",
+    "hints": [
+      "Use regex `/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/` on `email.trim()`."
+    ],
+    "testCases": [
+      {
+        "id": "t1",
+        "description": "valid email",
+        "inputDisplay": "",
+        "testScript": "isValidEmail(\"dev@jsacademy.app\")",
+        "expectedOutput": "true",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t2",
+        "description": "missing @",
+        "inputDisplay": "",
+        "testScript": "isValidEmail(\"dev.jsacademy.app\")",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t3",
+        "description": "missing tld",
+        "inputDisplay": "",
+        "testScript": "isValidEmail(\"dev@localhost\")",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t4",
+        "description": "contains space",
+        "inputDisplay": "",
+        "testScript": "isValidEmail(\"dev @js.app\")",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      },
+      {
+        "id": "t5",
+        "description": "non-string",
+        "inputDisplay": "",
+        "testScript": "isValidEmail(null)",
+        "expectedOutput": "false",
+        "isStdoutMatch": false
+      }
+    ],
+    "solutionCode": "function isValidEmail(email) {\n  if (typeof email !== \"string\") return false;\n  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email.trim());\n}",
+    "solutionExplanation": "Always guard input type first, then verify structure cleanly (and send a confirmation link for real verification).",
+    "options": [],
+    "correctOption": ""
+  }
+]

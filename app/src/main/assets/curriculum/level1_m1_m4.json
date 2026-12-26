@@ -1,0 +1,1333 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m1",
+      "number": 1,
+      "level": 1,
+      "title": "Introduction to JavaScript",
+      "subtitle": "History, engines, runtimes & your first script",
+      "introduction": "JavaScript is the programming language that brings the web to life. In this module you will learn what JavaScript is, how it evolved since 1995, how engines like V8 and QuickJS execute it, and the difference between browser and server-side JavaScript.",
+      "iconKey": "rocket",
+      "estimatedMinutes": 25,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "What is JavaScript?",
+        "History of JavaScript",
+        "Features and applications",
+        "JavaScript vs Java",
+        "How JavaScript works",
+        "JavaScript engines",
+        "Client-side vs server-side JavaScript",
+        "Setting up a development environment"
+      ],
+      "keyTakeaways": [
+        "JavaScript (ECMAScript) is a high-level, dynamic, single-threaded language used in browsers, servers, mobile apps, and tools.",
+        "JavaScript is completely distinct from Java\u2014the name was a 1995 marketing decision.",
+        "Engines like V8 (Chrome/Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari), and QuickJS (embedded) parse and execute JS.",
+        "Browser JS has DOM & Web APIs; Node.js has file system, OS, and HTTP server APIs."
+      ],
+      "lessons": [
+        {
+          "id": "m1_l1",
+          "moduleId": "m1",
+          "orderIndex": 1,
+          "title": "What Is JavaScript & Its History",
+          "subtitle": "From a 10-day prototype to the world's most used language",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Every interactive button, live chat box, map, and web dashboard you use relies on JavaScript. Let's meet the language and run your very first line of code.",
+          "simpleExplanation": "HTML builds the skeleton of a web page, CSS paints the colors and layout, and JavaScript makes it think and react. Created in 1995 by Brendan Eich in just 10 days, JavaScript is now standardized as ECMAScript (ES6, ES2020, ES2024+).",
+          "detailedExplanation": "JavaScript is a multi-paradigm (imperative, object-oriented, functional), dynamically typed, garbage-collected scripting language conforming to the ECMAScript specification maintained by TC39. Key milestones include Netscape's LiveScript (1995), ECMAScript 1 (1997), Node.js (2009), ES6/ES2015 (which introduced let/const, classes, promises, modules, arrow functions), and yearly ECMAScript releases adding modern features like optional chaining, top-level await, and new array helpers.\n\nMajor features: lightweight, cross-platform, first-class functions, event-driven asynchronous I/O, and a massive ecosystem via npm. Applications span web frontends (React/Vue), backends (Node.js/Deno/Bun), mobile (React Native), desktop (Electron), games, and automation.",
+          "syntax": "console.log(\"Hello, JavaScript!\");",
+          "codeExample": {
+            "title": "Your First JavaScript Program",
+            "code": "const language = \"JavaScript\";\nconst yearCreated = 1995;\nconsole.log(\"Hello from \" + language + \"!\");\nconsole.log(\"Born in:\", yearCreated);",
+            "expectedOutput": "Hello from JavaScript!\nBorn in: 1995",
+            "lineExplanations": [
+              {
+                "line": "const language = \"JavaScript\";",
+                "explanation": "Creates a constant variable holding text (a string)."
+              },
+              {
+                "line": "const yearCreated = 1995;",
+                "explanation": "Creates a constant variable holding a whole number."
+              },
+              {
+                "line": "console.log(\"Hello from \" + language + \"!\");",
+                "explanation": "Joins text together with + and prints it to the output console."
+              },
+              {
+                "line": "console.log(\"Born in:\", yearCreated);",
+                "explanation": "Passing comma-separated values prints them with a space between."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Interactive web apps and single-page applications (SPAs).",
+            "REST & GraphQL backend APIs with Node.js.",
+            "Cross-platform mobile and desktop applications.",
+            "Browser extensions and developer CLI tools."
+          ],
+          "commonMistakes": [
+            "Confusing JavaScript with Java\u2014they have different syntax models, type systems, and runtimes.",
+            "Assuming JavaScript only runs inside web browsers."
+          ],
+          "importantNotes": [
+            "JavaScript and ECMAScript refer to the same core language; ECMAScript is the official standard name.",
+            "JavaScript is case-sensitive: console.log works, Console.Log fails."
+          ],
+          "terminology": {
+            "ECMAScript": "The official specification that standardizes how JavaScript behaves.",
+            "Console": "A tool panel that displays text output, warnings, and errors from your code.",
+            "Dynamic Typing": "Variables can hold any kind of value and types are checked at runtime."
+          },
+          "practiceTask": {
+            "prompt": "Print a greeting introducing yourself and stating what you want to build with JavaScript.",
+            "starterCode": "console.log(\"Hello, JS Academy!\");\n// Add another console.log below",
+            "hint": "Use console.log(\"I want to build ...\"); on line 3.",
+            "expectedOutput": "Hello, JS Academy!\nReady to code!",
+            "validationExpression": "",
+            "solutionCode": "console.log(\"Hello, JS Academy!\");\nconsole.log(\"Ready to code!\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m1_l1_q",
+            "moduleId": "m1",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which organization maintains the official ECMAScript standard?",
+            "codeSnippet": "",
+            "options": [
+              "Oracle Corporation",
+              "TC39 (Ecma International)",
+              "Microsoft Only",
+              "W3C CSS Group"
+            ],
+            "correctAnswer": "TC39 (Ecma International)",
+            "arrangeLines": [],
+            "explanation": "TC39 under Ecma International evolves the ECMAScript specification each year."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m1_l2",
+          "moduleId": "m1",
+          "orderIndex": 2,
+          "title": "JavaScript vs Java & How Engines Work",
+          "subtitle": "Parsing, JIT compilation, V8, SpiderMonkey, and QuickJS",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "People often ask: is JavaScript a smaller version of Java? No! Let's debunk that myth and peek inside the engine executing your code right now.",
+          "simpleExplanation": "Saying 'JavaScript is short for Java' is like saying 'car is short for carpet'. Java is strictly typed and compiled to JVM bytecode; JavaScript is dynamically typed and runs inside JS engines like V8 (Chrome/Node.js), SpiderMonkey (Firefox), JavaScriptCore (Safari), and QuickJS (the lightweight engine inside this app!).",
+          "detailedExplanation": "Java vs JavaScript key differences:\n\u2022 Typing: Java is statically typed; JavaScript is dynamically typed.\n\u2022 Concurrency: Java uses multi-threaded shared memory; JavaScript uses a single-threaded event loop with non-blocking asynchronous callbacks/Promises.\n\u2022 Object model: Java is class-based; JavaScript is prototype-based (with ES6 class syntax over prototypes).\n\nHow a JavaScript engine works:\n1. Parser reads your source text and builds an Abstract Syntax Tree (AST).\n2. Interpreter (e.g., V8's Ignition) converts the AST to bytecode and starts executing quickly.\n3. Profiler tracks 'hot' functions called repeatedly.\n4. Optimizing JIT compiler (e.g., V8's TurboFan) compiles hot paths to fast machine code, falling back (deoptimizing) if types change.\n5. Garbage collector automatically frees memory no longer referenced.\n\nQuickJS (used inside JS Academy) is a tiny, ultra-accurate C engine compiling JS straight to compact bytecode with full modern ECMAScript support, isolated memory, and safe execution timeouts.",
+          "syntax": "// Engines execute expressions step by step:\nconst result = (10 + 5) * 2;\nconsole.log(result);",
+          "codeExample": {
+            "title": "Checking JavaScript's Runtime Behavior",
+            "code": "let value = 42;\nconsole.log(\"Type first:\", typeof value);\nvalue = \"Now I am text\";\nconsole.log(\"Type later:\", typeof value);\nconsole.log(\"Math works:\", 10 + 20);",
+            "expectedOutput": "Type first: number\nType later: string\nMath works: 30",
+            "lineExplanations": [
+              {
+                "line": "let value = 42;",
+                "explanation": "Declares a reassignable variable initialized with a number."
+              },
+              {
+                "line": "console.log(\"Type first:\", typeof value);",
+                "explanation": "The typeof operator inspects the current value's type at runtime."
+              },
+              {
+                "line": "value = \"Now I am text\";",
+                "explanation": "Because JS is dynamically typed, the same variable can later hold a string."
+              },
+              {
+                "line": "console.log(\"Type later:\", typeof value);",
+                "explanation": "Prints 'string'\u2014Java would reject this reassignment at compile time."
+              },
+              {
+                "line": "console.log(\"Math works:\", 10 + 20);",
+                "explanation": "Evaluates 10 + 20 before printing 30."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Understanding why consistent types help engines optimize hot loops.",
+            "Choosing runtimes like V8 (Node.js) vs QuickJS (embedded mobile sandboxes)."
+          ],
+          "commonMistakes": [
+            "Assuming Java code runs in a JavaScript engine.",
+            "Calling JavaScript 'only interpreted'\u2014modern engines like V8 use Just-In-Time (JIT) compilation."
+          ],
+          "importantNotes": [
+            "QuickJS inside JS Academy isolates every run so your phone stays safe and offline.",
+            "Static typing can be added on top of JavaScript using TypeScript in larger projects."
+          ],
+          "terminology": {
+            "AST": "Abstract Syntax Tree \u2014 a structured tree representation of your parsed code.",
+            "JIT Compiler": "Just-In-Time compiler that translates frequently run code into machine code at runtime.",
+            "Engine": "Software that parses, compiles, and runs JavaScript (V8, SpiderMonkey, QuickJS)."
+          },
+          "practiceTask": {
+            "prompt": "Create a variable `x` with value 100, log its `typeof`, then reassign it to true and log its `typeof` again.",
+            "starterCode": "let x = 100;\n// log typeof x\n// reassign x to true\n// log typeof x",
+            "hint": "Use console.log(typeof x); before and after x = true;",
+            "expectedOutput": "number\nboolean",
+            "validationExpression": "",
+            "solutionCode": "let x = 100;\nconsole.log(typeof x);\nx = true;\nconsole.log(typeof x);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m1_l2_q",
+            "moduleId": "m1",
+            "type": "TRUE_FALSE",
+            "prompt": "JavaScript and Java share the same runtime engine and static type system.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "arrangeLines": [],
+            "explanation": "They are completely different languages with separate engines and type systems."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m1_l3",
+          "moduleId": "m1",
+          "orderIndex": 3,
+          "title": "Client-Side vs Server-Side & Dev Setup",
+          "subtitle": "Where JavaScript runs and how pros set up their workspace",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "The same JavaScript language powers both what users tap on screen (client) and the APIs storing data behind the scenes (server).",
+          "simpleExplanation": "Client-side JS runs inside the user's browser and can touch the web page (DOM), handle clicks, and store small data in localStorage. Server-side JS runs on a server (using Node.js, Deno, or Bun) and can read files, talk to databases, and answer HTTP requests.",
+          "detailedExplanation": "Comparison of environments:\n\u2022 Core JS (ECMAScript): Variables, functions, arrays, objects, Promises, JSON, Math, Date\u2014works everywhere (Browser, Node.js, QuickJS).\n\u2022 Client-side (Browser only): window, document (DOM), CSS styles, click/keyboard events, Cookies, Geolocation, Canvas.\n\u2022 Server-side (Node.js only): fs (file system), path, http server, process.env, database drivers, OS access.\n\nSetting up a real dev environment on desktop:\n1. Install VS Code (free code editor with IntelliSense, Prettier, ESLint).\n2. Install Node.js LTS from nodejs.org (includes npm package manager).\n3. Use browser DevTools (F12 -> Console/Sources/Network).\n4. Use Git + GitHub for version control.\n5. Right here on Android, JS Academy gives you an offline QuickJS sandbox with zero setup!",
+          "syntax": "// Universal JS works identically everywhere:\nconst env = { engine: \"QuickJS\", hasDOM: false, hasFS: false };\nconsole.log(env);",
+          "codeExample": {
+            "title": "Detecting Environment Safely",
+            "code": "const hasDocument = typeof document !== \"undefined\";\nconst hasProcess = typeof process !== \"undefined\";\nconsole.log(\"Browser DOM available:\", hasDocument);\nconsole.log(\"Node.js process available:\", hasProcess);\nconsole.log(\"Core JSON works everywhere:\", JSON.stringify({ ready: true }));",
+            "expectedOutput": "Browser DOM available: false\nNode.js process available: false\nCore JSON works everywhere: {\"ready\":true}",
+            "lineExplanations": [
+              {
+                "line": "const hasDocument = typeof document !== \"undefined\";",
+                "explanation": "Safely checks for the browser's document object without throwing ReferenceError."
+              },
+              {
+                "line": "const hasProcess = typeof process !== \"undefined\";",
+                "explanation": "Checks for Node.js's global process object."
+              },
+              {
+                "line": "console.log(\"Browser DOM available:\", hasDocument);",
+                "explanation": "False inside QuickJS standalone sandbox; true in a browser."
+              },
+              {
+                "line": "console.log(\"Node.js process available:\", hasProcess);",
+                "explanation": "False here; true when running under Node.js."
+              },
+              {
+                "line": "console.log(\"Core JSON works everywhere:\", JSON.stringify({ ready: true }));",
+                "explanation": "Standard ECMAScript utilities work across every JS environment."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Writing shared validation logic that runs on both browser and Node.js server.",
+            "Guarding platform-specific code when building universal libraries."
+          ],
+          "commonMistakes": [
+            "Calling `document.querySelector()` inside a Node.js script (throws ReferenceError).",
+            "Calling `require('fs')` inside a browser script (browsers block raw disk access for security)."
+          ],
+          "importantNotes": [
+            "JS Academy labels every lesson with its runtime badge: JS (Universal), Browser DOM, or Node.js.",
+            "Never trust client-side checks alone for security\u2014always validate on the server too."
+          ],
+          "terminology": {
+            "Client-Side": "Code executed on the user's device inside the web browser.",
+            "Server-Side": "Code executed on a remote machine to handle APIs, auth, and databases.",
+            "Node.js": "A server runtime built on Chrome's V8 engine for running JavaScript outside browsers."
+          },
+          "practiceTask": {
+            "prompt": "Use `typeof window` and log whether `window` is defined in this sandbox.",
+            "starterCode": "const isBrowser = typeof window !== \"undefined\";\nconsole.log(isBrowser);",
+            "hint": "Simply run the code\u2014typeof never crashes on missing globals!",
+            "expectedOutput": "false",
+            "validationExpression": "",
+            "solutionCode": "const isBrowser = typeof window !== \"undefined\";\nconsole.log(isBrowser);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m1_l3_q",
+            "moduleId": "m1",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which API is available ONLY in Node.js (not inside standard browsers)?",
+            "codeSnippet": "",
+            "options": [
+              "JSON.parse()",
+              "Array.prototype.map()",
+              "fs (File System)",
+              "Math.max()"
+            ],
+            "correctAnswer": "fs (File System)",
+            "arrangeLines": [],
+            "explanation": "Browsers prohibit direct disk access via fs for user security."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m1_q1",
+          "moduleId": "m1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Who created JavaScript in 1995?",
+          "codeSnippet": "",
+          "options": [
+            "James Gosling",
+            "Brendan Eich",
+            "Guido van Rossum",
+            "Ryan Dahl"
+          ],
+          "correctAnswer": "Brendan Eich",
+          "arrangeLines": [],
+          "explanation": "Brendan Eich created the first version of JavaScript (LiveScript) at Netscape in 1995."
+        },
+        {
+          "id": "m1_q2",
+          "moduleId": "m1",
+          "type": "TRUE_FALSE",
+          "prompt": "JavaScript can run outside a browser using runtimes like Node.js and QuickJS.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Modern JS runs on servers, phones, desktops, and embedded devices."
+        },
+        {
+          "id": "m1_q3",
+          "moduleId": "m1",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which JavaScript engine powers Google Chrome and Node.js?",
+          "codeSnippet": "",
+          "options": [
+            "SpiderMonkey",
+            "V8",
+            "JVM",
+            "ChakraCore"
+          ],
+          "correctAnswer": "V8",
+          "arrangeLines": [],
+          "explanation": "V8 is Google's high-performance open-source JavaScript engine."
+        },
+        {
+          "id": "m1_q4",
+          "moduleId": "m1",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log(typeof \"Hello\");",
+          "options": [
+            "text",
+            "String",
+            "string",
+            "char"
+          ],
+          "correctAnswer": "string",
+          "arrangeLines": [],
+          "explanation": "typeof \"Hello\" evaluates to the string \"string\"."
+        },
+        {
+          "id": "m1_q5",
+          "moduleId": "m1",
+          "type": "FIND_ERROR",
+          "prompt": "What is wrong with this code?",
+          "codeSnippet": "Console.log(\"Hi!\");",
+          "options": [
+            "Missing semicolon",
+            "Console is capitalized (must be console)",
+            "Quotes must be single",
+            "log takes two arguments"
+          ],
+          "correctAnswer": "Console is capitalized (must be console)",
+          "arrangeLines": [],
+          "explanation": "JavaScript is case-sensitive. The global object is lowercase `console`."
+        },
+        {
+          "id": "m1_q6",
+          "moduleId": "m1",
+          "type": "FILL_BLANK",
+          "prompt": "Complete the statement to print 2026 to the output console.",
+          "codeSnippet": "_____",
+          "options": [
+            "print(2026);",
+            "echo(2026);",
+            "console.log(2026);",
+            "log.console(2026);"
+          ],
+          "correctAnswer": "console.log(2026);",
+          "arrangeLines": [],
+          "explanation": "console.log() sends output values to the console."
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "number": 2,
+      "level": 1,
+      "title": "JavaScript Basics",
+      "subtitle": "Syntax, variables, data types, coercion & strict mode",
+      "introduction": "Master the building blocks of every JavaScript program: how statements are written, choosing between let, const, and var, understanding primitive vs reference types, converting data safely, and enabling strict mode.",
+      "iconKey": "code",
+      "estimatedMinutes": 35,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Syntax and statements",
+        "Variables",
+        "var, let and const",
+        "Data types",
+        "Primitive and reference types",
+        "Comments",
+        "Identifiers",
+        "Type conversion",
+        "Type coercion",
+        "Strict mode"
+      ],
+      "keyTakeaways": [
+        "Always default to `const`, switch to `let` when reassignment is needed, and avoid `var`.",
+        "7 primitives (string, number, bigint, boolean, undefined, symbol, null) are copied by value; objects/arrays/functions are copied by reference.",
+        "Prefer explicit type conversion (Number(), String(), Boolean()) over accidental implicit coercion.",
+        "\"use strict\" catches silent mistakes like assigning to undeclared variables."
+      ],
+      "lessons": [
+        {
+          "id": "m2_l1",
+          "moduleId": "m2",
+          "orderIndex": 1,
+          "title": "Syntax, Statements & Variables (var, let, const)",
+          "subtitle": "Naming rules, blocks, and why modern JS prefers const/let",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Variables are labeled boxes that store data so your program can remember and reuse values. Choosing the right keyword prevents nasty bugs.",
+          "simpleExplanation": "A program is a list of statements (instructions). Use `const` for values that shouldn't be reassigned, `let` for values that will change (like scores or counters), and avoid the older `var` keyword because it ignores `{ }` blocks and leaks outside them.",
+          "detailedExplanation": "Syntax rules:\n\u2022 Statements end with semicolons (`;`)\u2014recommended for clarity even though Automatic Semicolon Insertion (ASI) exists.\n\u2022 Identifiers (variable names) start with a letter, `_`, or `$`, can contain digits after the first character, are case-sensitive, and cannot be reserved keywords (`class`, `return`, `let`).\n\u2022 Convention: `camelCase` for variables/functions, `UPPER_SNAKE_CASE` for true constants.\n\u2022 Comments: `// single line` and `/* multi-line */`.\n\n`var` vs `let` vs `const`:\n\u2022 `var`: function-scoped, allows redeclaration, hoisted as `undefined` (legacy).\n\u2022 `let`: block-scoped (`{ }`), no redeclaration in same scope, reassignable.\n\u2022 `const`: block-scoped, must be initialized immediately, cannot be reassigned (note: contents of a `const` object/array can still be mutated!).",
+          "syntax": "const appName = \"JS Academy\";\nlet score = 0;\nscore = 10; // allowed",
+          "codeExample": {
+            "title": "Block Scope with let and const",
+            "code": "const siteName = \"JS Academy\";\nlet points = 10;\npoints += 5;\n{\n  const insideOnly = \"scoped\";\n  console.log(insideOnly);\n}\nconsole.log(siteName, \"points:\", points);",
+            "expectedOutput": "scoped\nJS Academy points: 15",
+            "lineExplanations": [
+              {
+                "line": "const siteName = \"JS Academy\";",
+                "explanation": "Declares a constant binding that cannot be reassigned."
+              },
+              {
+                "line": "let points = 10;",
+                "explanation": "Declares a mutable variable initialized to 10."
+              },
+              {
+                "line": "points += 5;",
+                "explanation": "Adds 5 to points (now 15)."
+              },
+              {
+                "line": "{ const insideOnly = \"scoped\"; ... }",
+                "explanation": "insideOnly exists only inside these curly braces."
+              },
+              {
+                "line": "console.log(siteName, \"points:\", points);",
+                "explanation": "Both outer variables remain accessible here."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Storing user profile details, cart counts, config values, and API URLs.",
+            "Keeping loop counters isolated inside blocks."
+          ],
+          "commonMistakes": [
+            "Trying to reassign a `const` variable (throws TypeError).",
+            "Using `var` inside a `for` loop causing unexpected closure bugs.",
+            "Starting an identifier with a number like `let 2fast = true;` (SyntaxError)."
+          ],
+          "importantNotes": [
+            "Always start with `const`; change to `let` only when you know the binding changes.",
+            "Modern IDEs use camelCase for variables (`userAge`, `totalPrice`)."
+          ],
+          "terminology": {
+            "Identifier": "The name you give a variable, function, or parameter.",
+            "Block Scope": "Variables declared inside `{ }` cannot be accessed outside them.",
+            "Statement": "A single complete instruction JavaScript executes."
+          },
+          "practiceTask": {
+            "prompt": "Declare a constant `course` with \"JavaScript\" and a `let progress` starting at 0, update `progress` to 25, then log both.",
+            "starterCode": "const course = \"JavaScript\";\nlet progress = 0;\n// Update progress and print both",
+            "hint": "Set progress = 25; then console.log(course, progress);",
+            "expectedOutput": "JavaScript 25",
+            "validationExpression": "",
+            "solutionCode": "const course = \"JavaScript\";\nlet progress = 0;\nprogress = 25;\nconsole.log(course, progress);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m2_l1_q",
+            "moduleId": "m2",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which keyword creates a block-scoped variable that CANNOT be reassigned?",
+            "codeSnippet": "",
+            "options": [
+              "var",
+              "let",
+              "const",
+              "static"
+            ],
+            "correctAnswer": "const",
+            "arrangeLines": [],
+            "explanation": "`const` is block-scoped and disallows reassignment."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m2_l2",
+          "moduleId": "m2",
+          "orderIndex": 2,
+          "title": "Data Types: Primitive vs Reference",
+          "subtitle": "The 7 primitives, objects, arrays, and how memory copying works",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Every piece of data in JavaScript has a type\u2014knowing whether it's a primitive or reference explains why changing one object can unexpectedly change another.",
+          "simpleExplanation": "JavaScript has 7 primitive types: `string` (text), `number` (ints & decimals), `bigint` (huge integers), `boolean` (true/false), `undefined` (not assigned yet), `null` (intentionally empty), and `symbol` (unique key). Objects, arrays, and functions are reference types.",
+          "detailedExplanation": "Memory behavior is crucial:\n\u2022 Primitives are immutable and **copied by value**: copying `a` into `b` makes two independent boxes.\n\u2022 Reference types (Objects, Arrays, Functions, Dates, Maps, Sets) are **copied by reference**: two variables point to the SAME object in heap memory. Mutating through one variable is visible through the other!\n\nFamous JS quirk: `typeof null` returns `\"object\"` (a bug from 1995 kept for backwards compatibility). Always check for null using `value === null`. Check arrays with `Array.isArray(val)` because `typeof []` is also `\"object\"`.",
+          "syntax": "const name = \"Ava\"; // primitive\nconst scores = [90, 95]; // reference",
+          "codeExample": {
+            "title": "Value Copy vs Reference Copy",
+            "code": "let a = 10;\nlet b = a;\nb = 20;\nconsole.log(\"Primitives:\", a, b);\n\nconst obj1 = { count: 1 };\nconst obj2 = obj1;\nobj2.count = 99;\nconsole.log(\"Objects:\", obj1.count, obj2.count);\nconsole.log(\"typeof null:\", typeof null, \"isArray:\", Array.isArray([1, 2]));",
+            "expectedOutput": "Primitives: 10 20\nObjects: 99 99\ntypeof null: object isArray: true",
+            "lineExplanations": [
+              {
+                "line": "let a = 10; let b = a; b = 20;",
+                "explanation": "Primitives copy the value, so changing b leaves a as 10."
+              },
+              {
+                "line": "const obj1 = { count: 1 }; const obj2 = obj1;",
+                "explanation": "Both variables reference the SAME object in memory."
+              },
+              {
+                "line": "obj2.count = 99;",
+                "explanation": "Mutating via obj2 also changes obj1.count to 99!"
+              },
+              {
+                "line": "typeof null / Array.isArray([1, 2])",
+                "explanation": "Demonstrates the classic typeof null quirk and safe array check."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Avoiding accidental shared-state mutations in React/UI state.",
+            "Checking types safely before parsing user inputs."
+          ],
+          "commonMistakes": [
+            "Expecting `typeof []` to return `\"array\"` (it returns `\"object\"`\u2014use `Array.isArray()`).",
+            "Using `typeof x === \"null\"` instead of `x === null`."
+          ],
+          "importantNotes": [
+            "`undefined` means JS hasn't given a variable a value yet; `null` means YOU intentionally set it to empty.",
+            "Use spread `{ ...obj }` or `structuredClone(obj)` when you need a copy instead of sharing a reference."
+          ],
+          "terminology": {
+            "Primitive": "Simple immutable single value copied by value.",
+            "Reference Type": "Object/Array/Function stored in heap memory and accessed via reference pointer.",
+            "BigInt": "Arbitrary-precision integer written with trailing n, like 9007199254740993n."
+          },
+          "practiceTask": {
+            "prompt": "Log the types of `\"hi\"`, `3.14`, `true`, `undefined`, and check if `[1, 2, 3]` is an array.",
+            "starterCode": "console.log(typeof \"hi\");\n// Log remaining types and Array.isArray([1, 2, 3])",
+            "hint": "Use typeof for each primitive and Array.isArray([1, 2, 3]) for the array.",
+            "expectedOutput": "string\nnumber\nboolean\nundefined\ntrue",
+            "validationExpression": "",
+            "solutionCode": "console.log(typeof \"hi\");\nconsole.log(typeof 3.14);\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(Array.isArray([1, 2, 3]));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m2_l2_q",
+            "moduleId": "m2",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does this snippet output?",
+            "codeSnippet": "console.log(typeof null);",
+            "options": [
+              "null",
+              "undefined",
+              "object",
+              "boolean"
+            ],
+            "correctAnswer": "object",
+            "arrangeLines": [],
+            "explanation": "Due to a legacy 1995 quirk, typeof null returns \"object\"."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m2_l3",
+          "moduleId": "m2",
+          "orderIndex": 3,
+          "title": "Type Conversion, Coercion & Strict Mode",
+          "subtitle": "Turning strings into numbers safely and avoiding silent errors",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Input from a user form always arrives as text (string). Knowing how JavaScript converts values explicitly\u2014and when it sneaks in automatic coercion\u2014will save you hours of debugging.",
+          "simpleExplanation": "**Type conversion** is when YOU deliberately convert a value (`Number(\"42\")`, `String(99)`, `Boolean(1)`). **Type coercion** is when JS automatically converts values behind your back (like `\"5\" + 2` becoming `\"52\"`, while `\"5\" - 2` becomes `3`!).",
+          "detailedExplanation": "Explicit conversion tools:\n\u2022 `Number(\"42\")` -> `42`, `Number(\"abc\")` -> `NaN` (check with `Number.isNaN()`).\n\u2022 `parseInt(\"42px\", 10)` -> `42` (always pass radix 10!).\n\u2022 `parseFloat(\"3.14m\")` -> `3.14`.\n\u2022 `String(123)` -> `\"123\"`.\n\u2022 `Boolean(val)` -> `false` only for the 7+1 falsy values (`false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, `NaN`).\n\nStrict Mode (`\"use strict\";`):\nAdding `\"use strict\";` at the top of a script opts into safer rules: assigning to an undeclared variable throws a ReferenceError instead of silently creating a global leak, duplicate parameter names fail fast, and `this` in plain functions is `undefined` rather than the global object. Note: ES modules and `class` bodies are automatically strict!",
+          "syntax": "\"use strict\";\nconst price = Number(\"19.99\");",
+          "codeExample": {
+            "title": "Explicit Conversion vs Tricky Coercion",
+            "code": "\"use strict\";\nconsole.log(\"5\" + 2);          // string concatenation!\nconsole.log(\"5\" - 2);          // numeric subtraction!\nconsole.log(Number(\"42\") + 8); // explicit and clear\nconsole.log(Boolean(\"\"), Boolean(\"hi\"));\nconsole.log(parseInt(\"150px\", 10), Number.isNaN(Number(\"oops\")));",
+            "expectedOutput": "52\n3\n50\nfalse true\n150 true",
+            "lineExplanations": [
+              {
+                "line": "\"use strict\";",
+                "explanation": "Enables strict mode to prevent accidental global variables and silent failures."
+              },
+              {
+                "line": "console.log(\"5\" + 2);",
+                "explanation": "With +, if either side is a string, JS joins them as text -> \"52\"."
+              },
+              {
+                "line": "console.log(\"5\" - 2);",
+                "explanation": "With -, JS converts \"5\" to number 5 -> 3."
+              },
+              {
+                "line": "console.log(Number(\"42\") + 8);",
+                "explanation": "Explicit conversion makes intent crystal clear -> 50."
+              },
+              {
+                "line": "console.log(Boolean(\"\"), Boolean(\"hi\"));",
+                "explanation": "Empty string is falsy; any non-empty string is truthy."
+              },
+              {
+                "line": "parseInt(\"150px\", 10)",
+                "explanation": "Parses leading integer in base 10 -> 150; Number(\"oops\") is NaN."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Parsing form inputs, URL query params, and CSV strings into numbers.",
+            "Catching typoed variable names immediately with strict mode."
+          ],
+          "commonMistakes": [
+            "Adding raw prompt/input strings expecting math (`\"10\" + \"20\"` gives `\"1020\"`).",
+            "Checking `x === NaN` (always false! Use `Number.isNaN(x)`)."
+          ],
+          "importantNotes": [
+            "NaN is the only JS value not equal to itself (`NaN === NaN` is false).",
+            "ES Modules (`import`/`export`) enable strict mode automatically."
+          ],
+          "terminology": {
+            "Coercion": "Automatic type conversion performed by JavaScript operators.",
+            "NaN": "Not-a-Number \u2014 returned when a numeric operation fails.",
+            "Strict Mode": "A safer execution mode enabled with \"use strict\"."
+          },
+          "practiceTask": {
+            "prompt": "Convert `\"25\"` and `\"15\"` explicitly to numbers, add them, and print the sum (40).",
+            "starterCode": "const a = \"25\";\nconst b = \"15\";\n// Convert and log the numeric sum",
+            "hint": "Wrap both variables with Number(...) before adding.",
+            "expectedOutput": "40",
+            "validationExpression": "",
+            "solutionCode": "const a = \"25\";\nconst b = \"15\";\nconsole.log(Number(a) + Number(b));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m2_l3_q",
+            "moduleId": "m2",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `console.log(\"10\" + 5);` print?",
+            "codeSnippet": "console.log(\"10\" + 5);",
+            "options": [
+              "15",
+              "105",
+              "NaN",
+              "TypeError"
+            ],
+            "correctAnswer": "105",
+            "arrangeLines": [],
+            "explanation": "Because + prefers string concatenation when one operand is a string."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m2_q1",
+          "moduleId": "m2",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which of the following is NOT a primitive data type?",
+          "codeSnippet": "",
+          "options": [
+            "string",
+            "boolean",
+            "array",
+            "symbol"
+          ],
+          "correctAnswer": "array",
+          "arrangeLines": [],
+          "explanation": "Arrays are reference objects in JavaScript."
+        },
+        {
+          "id": "m2_q2",
+          "moduleId": "m2",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What is printed?",
+          "codeSnippet": "console.log(\"10\" - 3);",
+          "options": [
+            "103",
+            "7",
+            "NaN",
+            "Error"
+          ],
+          "correctAnswer": "7",
+          "arrangeLines": [],
+          "explanation": "The subtraction operator coerces \"10\" to the number 10, yielding 7."
+        },
+        {
+          "id": "m2_q3",
+          "moduleId": "m2",
+          "type": "TRUE_FALSE",
+          "prompt": "You can still push items into an array declared with `const`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "`const` prevents reassigning the variable reference, not mutating the array contents."
+        },
+        {
+          "id": "m2_q4",
+          "moduleId": "m2",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "How should you accurately check if a value is NaN?",
+          "codeSnippet": "",
+          "options": [
+            "val === NaN",
+            "typeof val === \"nan\"",
+            "Number.isNaN(val)",
+            "val.isNaN()"
+          ],
+          "correctAnswer": "Number.isNaN(val)",
+          "arrangeLines": [],
+          "explanation": "`val === NaN` is always false; `Number.isNaN()` checks strictly without coercing strings."
+        },
+        {
+          "id": "m2_q5",
+          "moduleId": "m2",
+          "type": "FIND_ERROR",
+          "prompt": "What error occurs here?",
+          "codeSnippet": "const pi = 3.14;\npi = 3.14159;",
+          "options": [
+            "SyntaxError",
+            "TypeError: Assignment to constant variable",
+            "No error",
+            "ReferenceError"
+          ],
+          "correctAnswer": "TypeError: Assignment to constant variable",
+          "arrangeLines": [],
+          "explanation": "`pi` was declared with `const`, so reassigning it throws a TypeError."
+        },
+        {
+          "id": "m2_q6",
+          "moduleId": "m2",
+          "type": "ARRANGE_CODE",
+          "prompt": "Arrange these lines so strict mode is enabled and prints 12.",
+          "codeSnippet": "",
+          "options": [],
+          "correctAnswer": "0,1,2",
+          "arrangeLines": [
+            "\"use strict\";",
+            "const total = Number(\"10\") + 2;",
+            "console.log(total);"
+          ],
+          "explanation": "Strict mode must be at the top, followed by declarations and console.log."
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "number": 3,
+      "level": 1,
+      "title": "Operators",
+      "subtitle": "Arithmetic, comparison, logic, ternary, ?? and ?.",
+      "introduction": "Operators let you compute values, compare data, make quick decisions, and safely access deeply nested properties without crashing.",
+      "iconKey": "calculate",
+      "estimatedMinutes": 28,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Arithmetic operators",
+        "Assignment operators",
+        "Comparison operators",
+        "Logical operators",
+        "Increment and decrement",
+        "Ternary operator",
+        "String operators",
+        "Nullish coalescing",
+        "Optional chaining",
+        "Operator precedence"
+      ],
+      "keyTakeaways": [
+        "Always prefer strict equality (`===` and `!==`) over loose equality (`==` and `!=`).",
+        "Use `??` (nullish coalescing) when `0`, `\"\"`, or `false` are valid values and only `null`/`undefined` should trigger the fallback.",
+        "Use `?.` (optional chaining) to safely read nested properties that might not exist.",
+        "Use parentheses `( )` whenever operator precedence could be unclear to humans."
+      ],
+      "lessons": [
+        {
+          "id": "m3_l1",
+          "moduleId": "m3",
+          "orderIndex": 1,
+          "title": "Arithmetic, Assignment & Comparison Operators",
+          "subtitle": "Doing math and comparing values strictly without coercion traps",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Math and comparisons are the core of calculators, games, prices, and sorting algorithms.",
+          "simpleExplanation": "Use `+`, `-`, `*`, `/`, `%` (remainder), and `**` (exponent). Compound assignment (`+=`, `-=`, `*=`) updates variables cleanly. For comparisons, **always use `===` and `!==`** so JavaScript checks both value AND type.",
+          "detailedExplanation": "Arithmetic operators: `+`, `-`, `*`, `/`, `%` (modulo/remainder, great for even/odd checks: `n % 2 === 0`), `**` (power: `2 ** 3 === 8`).\nIncrement/decrement: `count++` (post-increment returns old value then adds 1) vs `++count` (pre-increment adds 1 then returns new value).\nComparison operators: `===`, `!==`, `>`, `<`, `>=`, `<=`. Avoid `==` because `\"0\" == false` and `\"\" == 0` are both `true` due to coercion.\nString operators: `+` concatenates strings; `+=` appends.",
+          "syntax": "const isEven = (n % 2) === 0;\nscore += 10;",
+          "codeExample": {
+            "title": "Math, Remainder & Strict Equality",
+            "code": "let score = 10;\nscore += 5;\nconsole.log(\"Score:\", score);\nconsole.log(\"2^4:\", 2 ** 4, \"17 % 5:\", 17 % 5);\nconsole.log(\"Loose ==:\", \"5\" == 5);\nconsole.log(\"Strict ===:\", \"5\" === 5);\nlet i = 1;\nconsole.log(\"post i++:\", i++, \"after:\", i);",
+            "expectedOutput": "Score: 15\n2^4: 16 17 % 5: 2\nLoose ==: true\nStrict ===: false\npost i++: 1 after: 2",
+            "lineExplanations": [
+              {
+                "line": "score += 5;",
+                "explanation": "Shorthand for score = score + 5."
+              },
+              {
+                "line": "2 ** 4, 17 % 5",
+                "explanation": "Exponentiation gives 16; remainder gives 2."
+              },
+              {
+                "line": "\"5\" == 5 vs \"5\" === 5",
+                "explanation": "Loose == coerces types (true); strict === checks type and value (false)."
+              },
+              {
+                "line": "i++",
+                "explanation": "Post-increment logs 1 first, then increments i to 2."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Calculating cart subtotals, tax, discounts, and pagination offsets.",
+            "Checking even/odd numbers or wrapping array indexes with `%`."
+          ],
+          "commonMistakes": [
+            "Using `=` (assignment) instead of `===` (comparison) inside an `if`.",
+            "Using `==` and getting surprising `true` results for `null == undefined` or `0 == \"\"`."
+          ],
+          "importantNotes": [
+            "Prefer standalone `i += 1;` or `i++;` on its own line rather than mixing `++` into complex expressions."
+          ],
+          "terminology": {
+            "Modulo (%)": "Returns the remainder left over after division.",
+            "Strict Equality (===)": "Returns true only when both value and data type match."
+          },
+          "practiceTask": {
+            "prompt": "Compute `12 % 5`, `3 ** 3`, and verify strict inequality `\"10\" !== 10`.",
+            "starterCode": "console.log(12 % 5);\n// Log 3 ** 3 and \"10\" !== 10",
+            "hint": "Use ** for exponentiation and !== for strict inequality.",
+            "expectedOutput": "2\n27\ntrue",
+            "validationExpression": "",
+            "solutionCode": "console.log(12 % 5);\nconsole.log(3 ** 3);\nconsole.log(\"10\" !== 10);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m3_l1_q",
+            "moduleId": "m3",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What is the output of `console.log(17 % 4);`?",
+            "codeSnippet": "console.log(17 % 4);",
+            "options": [
+              "4",
+              "1",
+              "4.25",
+              "0"
+            ],
+            "correctAnswer": "1",
+            "arrangeLines": [],
+            "explanation": "17 divided by 4 is 4 with remainder 1."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m3_l2",
+          "moduleId": "m3",
+          "orderIndex": 2,
+          "title": "Logical, Ternary, ?? & Optional Chaining (?.)",
+          "subtitle": "Writing concise, crash-proof expressions in modern JS",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Real-world data is often messy or missing fields. Modern operators let you express defaults and nested lookups in a single safe line.",
+          "simpleExplanation": "\u2022 `&&` (AND): true if both sides are true.\n\u2022 `||` (OR): returns the first truthy value.\n\u2022 `!` (NOT): flips boolean.\n\u2022 `cond ? a : b` (Ternary): compact one-line if/else.\n\u2022 `??` (Nullish Coalescing): fallback ONLY if left side is `null` or `undefined` (keeps `0`, `false`, `\"\"`!).\n\u2022 `?.` (Optional Chaining): safely reads properties without crashing if an object is `null`/`undefined`.",
+          "detailedExplanation": "Compare `||` vs `??`: if a game score is `0`, `score || 100` wrongly becomes `100` because `0` is falsy! `score ?? 100` correctly stays `0` because `0` is neither `null` nor `undefined`.\n\nShort-circuiting: `a && b` stops immediately if `a` is falsy. `a || b` stops immediately if `a` is truthy.\nOperator precedence (high -> low): `()` > `?.` > `**` > `* / %` > `+ -` > `< <= > >=` > `=== !==` > `&&` > `||` > `??` > `?:` > `=`. When mixing `??` with `&&`/`||`, JS requires explicit parentheses!",
+          "syntax": "const name = user?.profile?.name ?? \"Guest\";\nconst label = age >= 18 ? \"Adult\" : \"Minor\";",
+          "codeExample": {
+            "title": "Safe Defaults with ?? and ?.",
+            "code": "const score = 0;\nconsole.log(\"With ||:\", score || 100);\nconsole.log(\"With ??:\", score ?? 100);\n\nconst user = { name: \"Meera\" };\nconsole.log(\"City:\", user?.address?.city ?? \"Unknown\");\n\nconst canVote = true;\nconst status = canVote ? \"Eligible\" : \"Not eligible\";\nconsole.log(\"Status:\", status);\nconsole.log(\"Precedence:\", 2 + 3 * 4, (2 + 3) * 4);",
+            "expectedOutput": "With ||: 100\nWith ??: 0\nCity: Unknown\nStatus: Eligible\nPrecedence: 14 20",
+            "lineExplanations": [
+              {
+                "line": "score || 100 vs score ?? 100",
+                "explanation": "|| treats 0 as missing and prints 100; ?? keeps valid 0."
+              },
+              {
+                "line": "user?.address?.city ?? \"Unknown\"",
+                "explanation": "?. short-circuits to undefined instead of throwing TypeError, then ?? supplies \"Unknown\"."
+              },
+              {
+                "line": "canVote ? \"Eligible\" : \"Not eligible\"",
+                "explanation": "Ternary picks the first branch when truthy, second when falsy."
+              },
+              {
+                "line": "2 + 3 * 4 vs (2 + 3) * 4",
+                "explanation": "Multiplication binds tighter than addition; parentheses override precedence."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Reading API JSON safely when optional fields are omitted.",
+            "Rendering UI badges with concise ternary expressions.",
+            "Preserving numeric 0 or boolean false settings with `??`."
+          ],
+          "commonMistakes": [
+            "Using `||` for numeric defaults like port numbers or counts where `0` is valid.",
+            "Deeply nesting ternaries (`a ? b : c ? d : e`) which become unreadable\u2014use `if/else` instead."
+          ],
+          "importantNotes": [
+            "Optional chaining also works for methods (`obj.save?.()`) and arrays (`arr?.[0]`)."
+          ],
+          "terminology": {
+            "Nullish": "Either `null` or `undefined` (and nothing else).",
+            "Short-Circuiting": "Stopping logical evaluation as soon as the outcome is guaranteed.",
+            "Precedence": "The order in which operators are evaluated in an expression."
+          },
+          "practiceTask": {
+            "prompt": "Given `const settings = { volume: 0 };`, log the volume using `??` with fallback 50, and safely read `settings?.theme?.mode ?? \"dark\"`.",
+            "starterCode": "const settings = { volume: 0 };\n// Log volume with ?? and mode with ?. and ??",
+            "hint": "Use settings.volume ?? 50 and settings?.theme?.mode ?? \"dark\".",
+            "expectedOutput": "0\ndark",
+            "validationExpression": "",
+            "solutionCode": "const settings = { volume: 0 };\nconsole.log(settings.volume ?? 50);\nconsole.log(settings?.theme?.mode ?? \"dark\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m3_l2_q",
+            "moduleId": "m3",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `console.log(0 ?? 42);` print?",
+            "codeSnippet": "console.log(0 ?? 42);",
+            "options": [
+              "42",
+              "0",
+              "false",
+              "undefined"
+            ],
+            "correctAnswer": "0",
+            "arrangeLines": [],
+            "explanation": "`??` only falls back for null or undefined, so 0 is preserved."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m3_q1",
+          "moduleId": "m3",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which operator checks both value AND type equality?",
+          "codeSnippet": "",
+          "options": [
+            "==",
+            "===",
+            "=",
+            "!="
+          ],
+          "correctAnswer": "===",
+          "arrangeLines": [],
+          "explanation": "Strict equality (===) avoids implicit type coercion."
+        },
+        {
+          "id": "m3_q2",
+          "moduleId": "m3",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log(2 + 3 * 4);",
+          "options": [
+            "20",
+            "14",
+            "12",
+            "9"
+          ],
+          "correctAnswer": "14",
+          "arrangeLines": [],
+          "explanation": "Multiplication has higher precedence than addition: 3 * 4 = 12, + 2 = 14."
+        },
+        {
+          "id": "m3_q3",
+          "moduleId": "m3",
+          "type": "TRUE_FALSE",
+          "prompt": "Optional chaining (`?.`) prevents a TypeError when accessing a property on `null`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "It returns `undefined` instead of throwing."
+        },
+        {
+          "id": "m3_q4",
+          "moduleId": "m3",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log(\"\" || \"fallback\");",
+          "options": [
+            "\"\"",
+            "(empty)",
+            "fallback",
+            "null"
+          ],
+          "correctAnswer": "fallback",
+          "arrangeLines": [],
+          "explanation": "Empty string is falsy, so `||` returns \"fallback\"."
+        },
+        {
+          "id": "m3_q5",
+          "moduleId": "m3",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "const qty = 0;\nconsole.log(qty ?? 10);",
+          "options": [
+            "10",
+            "0",
+            "false",
+            "null"
+          ],
+          "correctAnswer": "0",
+          "arrangeLines": [],
+          "explanation": "0 is not null or undefined, so `??` returns 0."
+        },
+        {
+          "id": "m3_q6",
+          "moduleId": "m3",
+          "type": "FILL_BLANK",
+          "prompt": "Fill in the operator to compute 5 raised to the power of 3.",
+          "codeSnippet": "console.log(5 ___ 3); // 125",
+          "options": [
+            "^",
+            "**",
+            "pow",
+            "*"
+          ],
+          "correctAnswer": "**",
+          "arrangeLines": [],
+          "explanation": "`**` is the ES2016 exponentiation operator."
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "number": 4,
+      "level": 1,
+      "title": "Conditional Statements",
+      "subtitle": "if, else-if, nested conditions, switch & truthy/falsy",
+      "introduction": "Programs become smart when they make decisions. Learn how to branch execution cleanly with if/else, switch statements, and guard clauses\u2014and master JavaScript's truthy/falsy rules.",
+      "iconKey": "branch",
+      "estimatedMinutes": 25,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "if",
+        "if-else",
+        "else-if ladder",
+        "Nested conditions",
+        "switch",
+        "Truthy and falsy values"
+      ],
+      "keyTakeaways": [
+        "Every condition in JavaScript is coerced to boolean using truthy/falsy rules.",
+        "Know all falsy values: `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, and `NaN`.",
+        "In `switch`, always include `break` (unless fall-through is intentional) and a `default` case.",
+        "Empty arrays `[]` and empty objects `{}` are TRUTHY!"
+      ],
+      "lessons": [
+        {
+          "id": "m4_l1",
+          "moduleId": "m4",
+          "orderIndex": 1,
+          "title": "if, if-else, else-if Ladder & Nesting",
+          "subtitle": "Guiding your code down different paths",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Just like choosing an umbrella if it rains, `if` statements let your app respond differently depending on state or user input.",
+          "simpleExplanation": "Use `if` for a single check, `if / else` for two paths, and `else if` for ordered ranges (like letter grades A/B/C/D). Keep nesting shallow by combining checks with `&&` or returning early.",
+          "detailedExplanation": "In an `else if` ladder, conditions are checked top-to-bottom and **only the first matching branch runs**\u2014so put the strictest or highest threshold first (e.g. `>= 90` before `>= 80`).\nNested conditions check one condition inside another, useful when step 2 only makes sense after step 1 succeeds (e.g., logged in -> check role). In functions, early-return guard clauses flatten deep nesting cleanly.",
+          "syntax": "if (score >= 90) {\n  grade = \"A\";\n} else if (score >= 80) {\n  grade = \"B\";\n} else {\n  grade = \"C\";\n}",
+          "codeExample": {
+            "title": "Grading Ladder & Nested Check",
+            "code": "const score = 84;\nconst submitted = true;\nlet grade = \"F\";\n\nif (submitted) {\n  if (score >= 90) {\n    grade = \"A\";\n  } else if (score >= 80) {\n    grade = \"B\";\n  } else if (score >= 70) {\n    grade = \"C\";\n  } else {\n    grade = \"D\";\n  }\n}\nconsole.log(\"Grade:\", grade);",
+            "expectedOutput": "Grade: B",
+            "lineExplanations": [
+              {
+                "line": "if (submitted)",
+                "explanation": "Outer condition ensures we only assign a passing grade if work was submitted."
+              },
+              {
+                "line": "if (score >= 90) ... else if (score >= 80)",
+                "explanation": "Checks from highest threshold downward; 84 matches >= 80."
+              },
+              {
+                "line": "console.log(\"Grade:\", grade);",
+                "explanation": "Prints \"Grade: B\"."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Calculating shipping fees, discounts, and access permissions.",
+            "Form validation and error banner selection."
+          ],
+          "commonMistakes": [
+            "Putting `score >= 60` before `score >= 90`\u2014then 95 stops at the first branch!",
+            "Forgetting braces `{ }` when adding a second statement to an `if`."
+          ],
+          "importantNotes": [
+            "Always wrap `if` bodies in curly braces `{ }` for readability and safety."
+          ],
+          "terminology": {
+            "Guard Clause": "An early `if (...) return;` check that exits a function before complex logic.",
+            "Branching": "Selecting which block of code executes based on a condition."
+          },
+          "practiceTask": {
+            "prompt": "Write an `if/else if/else` check for `temp = 28`: log `\"Hot\"` if >= 30, `\"Warm\"` if >= 20, else `\"Cool\"`.",
+            "starterCode": "const temp = 28;\n// Add if / else if / else here",
+            "hint": "Check temp >= 30 first, then temp >= 20, then else.",
+            "expectedOutput": "Warm",
+            "validationExpression": "",
+            "solutionCode": "const temp = 28;\nif (temp >= 30) {\n  console.log(\"Hot\");\n} else if (temp >= 20) {\n  console.log(\"Warm\");\n} else {\n  console.log(\"Cool\");\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m4_l1_q",
+            "moduleId": "m4",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "In an `if / else if / else` ladder, how many branches can execute?",
+            "codeSnippet": "",
+            "options": [
+              "All true branches",
+              "At most one",
+              "Always two",
+              "At least two"
+            ],
+            "correctAnswer": "At most one",
+            "arrangeLines": [],
+            "explanation": "Once a matching condition executes, the remaining `else if`/`else` branches are skipped."
+          },
+          "xpReward": 50
+        },
+        {
+          "id": "m4_l2",
+          "moduleId": "m4",
+          "orderIndex": 2,
+          "title": "switch Statements & Truthy / Falsy Values",
+          "subtitle": "Exact value matching and JavaScript's boolean rules",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "When comparing one variable against many exact values (days, roles, commands), `switch` is cleaner than a long `else if` chain.",
+          "simpleExplanation": "`switch` checks your expression with **strict equality (`===`)** against each `case`. Always end cases with `break;` so execution doesn't accidentally fall into the next case. Also remember: `[]` and `{}` are **truthy** in JavaScript\u2014use `.length === 0` to check for an empty array!",
+          "detailedExplanation": "Falsy values (complete list): `false`, `0`, `-0`, `0n`, `\"\"`, `null`, `undefined`, `NaN`.\nEverything else is **truthy**, including `\"0\"`, `\"false\"`, `[]`, `{}`, and `function(){}`!\n\nGrouped cases in `switch` let multiple values share logic cleanly (e.g., `case \"Sat\": case \"Sun\":`). When mapping keys to simple values, a plain object lookup (`const map = { ... }`) is often even cleaner than `switch`.",
+          "syntax": "switch (role) {\n  case \"admin\": ...\n    break;\n  default: ...\n}",
+          "codeExample": {
+            "title": "Switch + Truthy/Falsy Test",
+            "code": "const day = \"Sat\";\nswitch (day) {\n  case \"Sat\":\n  case \"Sun\":\n    console.log(\"Weekend!\");\n    break;\n  case \"Mon\":\n    console.log(\"Start of week\");\n    break;\n  default:\n    console.log(\"Weekday\");\n}\n\nconst samples = [false, 0, \"\", null, undefined, NaN, \"0\", [], {}];\nconst truthy = samples.filter(Boolean);\nconsole.log(\"Truthy count:\", truthy.length);",
+            "expectedOutput": "Weekend!\nTruthy count: 3",
+            "lineExplanations": [
+              {
+                "line": "case \"Sat\": case \"Sun\":",
+                "explanation": "Intentionally groups Saturday and Sunday into the same branch."
+              },
+              {
+                "line": "break;",
+                "explanation": "Stops execution from falling through into case \"Mon\"."
+              },
+              {
+                "line": "samples.filter(Boolean)",
+                "explanation": "Converts each item to boolean\u2014only \"0\", [], and {} survive (3 items)!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Handling Redux/state-machine actions, keyboard shortcuts, and CLI subcommands.",
+            "Checking whether arrays are empty using `items.length > 0` instead of `if (items)`."
+          ],
+          "commonMistakes": [
+            "Forgetting `break;` inside a `switch` causing fall-through bugs.",
+            "Writing `if (arr)` expecting an empty array `[]` to be false."
+          ],
+          "importantNotes": [
+            "`switch` uses `===` comparison, so `case 1:` will NOT match string `\"1\"`."
+          ],
+          "terminology": {
+            "Fall-through": "Continuing into the next `switch` case because `break` was omitted.",
+            "Truthy / Falsy": "How non-boolean values evaluate inside conditions."
+          },
+          "practiceTask": {
+            "prompt": "Use `switch` on `const color = \"blue\"` to log `\"Sky\"` for `\"blue\"`, `\"Grass\"` for `\"green\"`, and `\"Other\"` by default.",
+            "starterCode": "const color = \"blue\";\nswitch (color) {\n  // Add cases and break statements\n}",
+            "hint": "Add case \"blue\": console.log(\"Sky\"); break; and a default branch.",
+            "expectedOutput": "Sky",
+            "validationExpression": "",
+            "solutionCode": "const color = \"blue\";\nswitch (color) {\n  case \"blue\":\n    console.log(\"Sky\");\n    break;\n  case \"green\":\n    console.log(\"Grass\");\n    break;\n  default:\n    console.log(\"Other\");\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m4_l2_q",
+            "moduleId": "m4",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `console.log(Boolean([]));` print?",
+            "codeSnippet": "console.log(Boolean([]));",
+            "options": [
+              "false",
+              "true",
+              "undefined",
+              "0"
+            ],
+            "correctAnswer": "true",
+            "arrangeLines": [],
+            "explanation": "Empty arrays and objects are ALWAYS truthy in JavaScript."
+          },
+          "xpReward": 50
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m4_q1",
+          "moduleId": "m4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which of these values is TRUTHY in JavaScript?",
+          "codeSnippet": "",
+          "options": [
+            "0",
+            "\"\"",
+            "null",
+            "\"false\""
+          ],
+          "correctAnswer": "\"false\"",
+          "arrangeLines": [],
+          "explanation": "Any non-empty string, including \"false\" and \"0\", is truthy."
+        },
+        {
+          "id": "m4_q2",
+          "moduleId": "m4",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which equality check does `switch` use internally?",
+          "codeSnippet": "",
+          "options": [
+            "Loose equality (==)",
+            "Strict equality (===)",
+            "Object.is()",
+            "String match"
+          ],
+          "correctAnswer": "Strict equality (===)",
+          "arrangeLines": [],
+          "explanation": "switch matches cases with `===`, so types must match."
+        },
+        {
+          "id": "m4_q3",
+          "moduleId": "m4",
+          "type": "TRUE_FALSE",
+          "prompt": "Omitting `break` at the end of a `switch` case causes fall-through into the next case.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Without break, return, or throw, JS continues executing the next case body."
+        },
+        {
+          "id": "m4_q4",
+          "moduleId": "m4",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "const x = 1;\nswitch (x) {\n  case 1:\n  case 2: console.log(\"Low\"); break;\n  default: console.log(\"High\");\n}",
+          "options": [
+            "One",
+            "Low",
+            "One\nLow",
+            "Default"
+          ],
+          "correctAnswer": "Low",
+          "arrangeLines": [],
+          "explanation": "Without break after case 1, execution falls into case 2."
+        },
+        {
+          "id": "m4_q5",
+          "moduleId": "m4",
+          "type": "FIND_ERROR",
+          "prompt": "What bug is inside this snippet?",
+          "codeSnippet": "const cart = [];\nif (cart) console.log(\"Has items\");",
+          "options": [
+            "const cannot hold an array",
+            "Checks `if (cart)` instead of `cart.length > 0`",
+            "Missing else branch",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Checks `if (cart)` instead of `cart.length > 0`",
+          "arrangeLines": [],
+          "explanation": "An empty array `[]` is truthy, so the message wrongly prints \"Has items\"."
+        },
+        {
+          "id": "m4_q6",
+          "moduleId": "m4",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the keyword that handles unmatched `switch` values.",
+          "codeSnippet": "switch (x) {\n  case 1: break;\n  ___: console.log(\"None\");\n}",
+          "options": [
+            "else",
+            "otherwise",
+            "default",
+            "fallback"
+          ],
+          "correctAnswer": "default",
+          "arrangeLines": [],
+          "explanation": "`default:` runs when no `case` matches."
+        }
+      ]
+    }
+  ]
+}

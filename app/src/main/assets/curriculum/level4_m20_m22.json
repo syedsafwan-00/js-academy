@@ -1,0 +1,797 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m20",
+      "number": 20,
+      "level": 4,
+      "title": "JavaScript with HTML & CSS",
+      "subtitle": "Semantic HTML, Flexbox/Grid, connecting JS, validation & responsive UI",
+      "introduction": "Bring the entire frontend trio together! Build accessible, responsive interfaces where HTML defines meaning, CSS handles layout, and JavaScript powers interactivity.",
+      "iconKey": "palette",
+      "estimatedMinutes": 30,
+      "runtimeEnv": "HTML_WEB",
+      "topicsCovered": [
+        "HTML fundamentals",
+        "CSS fundamentals",
+        "Connecting JavaScript to HTML",
+        "Interactive websites",
+        "Forms and validation",
+        "Dynamic interfaces",
+        "Responsive web applications"
+      ],
+      "keyTakeaways": [
+        "Use semantic HTML (`<header>`, `<main>`, `<button>`, `<label>`) for accessibility and SEO.",
+        "Load scripts cleanly with `<script type=\"module\" src=\"app.js\"></script>` (deferred automatically!).",
+        "Master CSS Flexbox (1D row/col) and Grid (2D layouts) plus `@media` queries for responsiveness.",
+        "Validate form inputs in JS for instant UX\u2014AND always re-validate on the server for security."
+      ],
+      "lessons": [
+        {
+          "id": "m20_l1",
+          "moduleId": "m20",
+          "orderIndex": 1,
+          "title": "HTML & CSS Fundamentals + Connecting JavaScript",
+          "subtitle": "Semantic markup, Flexbox/Grid & deferred module scripts",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "HTML_WEB",
+          "introduction": "Every web app is three clean layers working together: HTML structure, CSS presentation, and JS behavior.",
+          "simpleExplanation": "Use meaningful tags like `<button>` (not clickable `<div>`!), link CSS in `<head>`, and load JavaScript with `<script type=\"module\" src=\"app.js\"></script>` (or `defer`) so the HTML finishes parsing before JS queries elements.",
+          "detailedExplanation": "CSS Layout Essentials:\n\u2022 **Box Model**: content + padding + border + margin (`box-sizing: border-box;` makes sizing predictable!).\n\u2022 **Flexbox**: ideal for navbars, centered cards, button rows (`display: flex; gap: 12px;`).\n\u2022 **CSS Grid**: ideal for dashboards and galleries (`grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));`).\n\u2022 **Responsive Design**: combine fluid units (`%`, `rem`, `clamp()`) with mobile-first `@media (min-width: 768px)` breakpoints.",
+          "syntax": "<script type=\"module\" src=\"./app.js\"></script>",
+          "codeExample": {
+            "title": "Generating Clean Card Markup (Data -> View)",
+            "code": "function renderCard({ title, level, done }) {\n  const badge = done ? \"Completed\" : \"In Progress\";\n  return `<article class=\"card\"><h3>${title}</h3><span>${level} \u2022 ${badge}</span></article>`;\n}\nconsole.log(renderCard({ title: \"Loops\", level: \"L1\", done: true }));",
+            "expectedOutput": "<article class=\"card\"><h3>Loops</h3><span>L1 \u2022 Completed</span></article>",
+            "lineExplanations": [
+              {
+                "line": "<article class=\"card\">",
+                "explanation": "Semantic HTML tag instead of generic nested divs."
+              },
+              {
+                "line": "renderCard({ ... })",
+                "explanation": "Core pattern used by every modern UI framework: pure function turns state into UI!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "HTML_WEB"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Landing pages, portfolios, admin dashboards, responsive mobile-first web apps."
+          ],
+          "commonMistakes": [
+            "Putting `<script>` inside `<head>` without `defer` or `type=\"module\"` (DOM isn't loaded yet!).",
+            "Using `<div>` instead of `<button>` (breaks keyboard & screen reader accessibility)."
+          ],
+          "importantNotes": [
+            "Always include `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` for mobile screens!"
+          ],
+          "terminology": {
+            "Semantic HTML": "Using tags that describe the meaning of content (`<nav>`, `<main>`, `<button>`)."
+          },
+          "practiceTask": {
+            "prompt": "Write a function `renderBadge(label, active)` returning a clean HTML `<span class=\"badge ...\">` string.",
+            "starterCode": "function renderBadge(label, active) {\n  const cls = active ? \"badge active\" : \"badge\";\n  return `<span class=\"${cls}\">${label}</span>`;\n}\nconsole.log(renderBadge(\"ES6+\", true));",
+            "hint": "Run to inspect dynamic class toggling!",
+            "expectedOutput": "<span class=\"badge active\">ES6+</span>",
+            "validationExpression": "",
+            "solutionCode": "function renderBadge(label, active) {\n  const cls = active ? \"badge active\" : \"badge\";\n  return `<span class=\"${cls}\">${label}</span>`;\n}\nconsole.log(renderBadge(\"ES6+\", true));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m20_l1_q",
+            "moduleId": "m20",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which `<script>` attribute ensures HTML finishes parsing before JS executes (and runs in strict module mode)?",
+            "codeSnippet": "",
+            "options": [
+              "async",
+              "type=\"module\"",
+              "inline",
+              "preload"
+            ],
+            "correctAnswer": "type=\"module\"",
+            "arrangeLines": [],
+            "explanation": "Module scripts are automatically deferred and run in strict mode."
+          },
+          "xpReward": 75
+        },
+        {
+          "id": "m20_l2",
+          "moduleId": "m20",
+          "orderIndex": 2,
+          "title": "Forms, Validation & Dynamic Interfaces",
+          "subtitle": "Checking inputs cleanly and driving UI from state",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "HTML_WEB",
+          "introduction": "The secret to bug-free dynamic UIs: keep ONE source of truth (state) and re-render the view whenever state changes.",
+          "simpleExplanation": "Write small pure validator functions returning `{ valid, errors }` so your UI displays clear inline messages right beneath invalid fields. Combine HTML5 attributes (`required`, `type=\"email\"`, `minlength`) with custom JS checks.",
+          "detailedExplanation": "Client-side validation creates fast, friendly UX\u2014never treat it as security! Attackers can bypass browser checks with curl/DevTools, so your backend MUST always validate again. Also prefer updating state arrays/objects immutably and calling a dedicated `render()` function rather than reading app data back out of DOM text.",
+          "syntax": "function validateSignup({ email, password }) { ... }",
+          "codeExample": {
+            "title": "Pure Form Validator (Reusable Client + Server!)",
+            "code": "function validateSignup({ email, password }) {\n  const errors = [];\n  if (!email?.includes(\"@\") || !email?.includes(\".\")) {\n    errors.push(\"Enter a valid email address.\");\n  }\n  if ((password ?? \"\").length < 8) {\n    errors.push(\"Password must be at least 8 characters.\");\n  }\n  return { valid: errors.length === 0, errors };\n}\nconsole.log(validateSignup({ email: \"bad\", password: \"123\" }));\nconsole.log(validateSignup({ email: \"dev@js.dev\", password: \"strongpass1\" }));",
+            "expectedOutput": "{ valid: false, errors: [\"Enter a valid email address.\", \"Password must be at least 8 characters.\"] }\n{ valid: true, errors: [] }",
+            "lineExplanations": [
+              {
+                "line": "const errors = [];",
+                "explanation": "Collects all errors at once so users don't fix them one reload at a time."
+              },
+              {
+                "line": "return { valid, errors };",
+                "explanation": "Pure validator runs identically in browser AND Node.js backend!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "HTML_WEB"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Signup/login forms, checkout screens, search filters, live calculators."
+          ],
+          "commonMistakes": [
+            "Relying solely on client-side JS validation without server-side validation.",
+            "Storing app truth in hidden DOM strings instead of clean JS state."
+          ],
+          "importantNotes": [
+            "Check out the interactive HTML/CSS/JS live previews inside the Projects tab!"
+          ],
+          "terminology": {
+            "Single Source of Truth": "Keeping application state in one JS structure that drives all UI rendering."
+          },
+          "practiceTask": {
+            "prompt": "Write `isStrongPassword(pw)` returning true if length >= 8 AND it contains a digit (`/\\d/.test(pw)`).",
+            "starterCode": "function isStrongPassword(pw) {\n  // check length >= 8 && /\\d/.test(pw)\n}\nconsole.log(isStrongPassword(\"abc123\"), isStrongPassword(\"secure99\"));",
+            "hint": "return pw.length >= 8 && /\\d/.test(pw);",
+            "expectedOutput": "false true",
+            "validationExpression": "",
+            "solutionCode": "function isStrongPassword(pw) {\n  return pw.length >= 8 && /\\d/.test(pw);\n}\nconsole.log(isStrongPassword(\"abc123\"), isStrongPassword(\"secure99\"));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m20_l2_q",
+            "moduleId": "m20",
+            "type": "TRUE_FALSE",
+            "prompt": "Client-side JavaScript form validation alone is sufficient for security.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "arrangeLines": [],
+            "explanation": "Users can bypass browser validation easily\u2014always validate on the server too."
+          },
+          "xpReward": 75
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m20_q1",
+          "moduleId": "m20",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which CSS layout system excels at 2-dimensional rows AND columns?",
+          "codeSnippet": "",
+          "options": [
+            "Float",
+            "CSS Grid",
+            "Inline-block",
+            "Position fixed"
+          ],
+          "correctAnswer": "CSS Grid",
+          "arrangeLines": [],
+          "explanation": "Flexbox excels at 1D axes; CSS Grid excels at 2D layouts."
+        },
+        {
+          "id": "m20_q2",
+          "moduleId": "m20",
+          "type": "TRUE_FALSE",
+          "prompt": "Using `<button>` instead of `<div onclick=...>` improves keyboard and screen reader accessibility.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Native `<button>` provides focus, Enter/Space handling, and ARIA semantics automatically."
+        },
+        {
+          "id": "m20_q3",
+          "moduleId": "m20",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Why is `box-sizing: border-box` widely recommended?",
+          "codeSnippet": "",
+          "options": [
+            "It disables margins",
+            "Padding and border stay inside the declared width/height",
+            "It forces dark mode",
+            "It compresses images"
+          ],
+          "correctAnswer": "Padding and border stay inside the declared width/height",
+          "arrangeLines": [],
+          "explanation": "It prevents layouts from unexpectedly overflowing."
+        },
+        {
+          "id": "m20_q4",
+          "moduleId": "m20",
+          "type": "TRUE_FALSE",
+          "prompt": "Pure validation functions written in JS can be shared between browser and Node.js.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Core JS logic without DOM references runs in both environments."
+        },
+        {
+          "id": "m20_q5",
+          "moduleId": "m20",
+          "type": "FIND_ERROR",
+          "prompt": "Why might `document.querySelector('#btn')` return `null` here?",
+          "codeSnippet": "<head><script src=\"app.js\"></script></head>\n<body><button id=\"btn\">Go</button></body>",
+          "options": [
+            "Use getElementById",
+            "Script ran in `<head>` before HTML parsed",
+            "Missing quotes",
+            "CSS conflict"
+          ],
+          "correctAnswer": "Script ran in `<head>` before HTML parsed",
+          "arrangeLines": [],
+          "explanation": "Add `defer` or `type=\"module\"`, or move `<script>` to the end of `<body>`."
+        },
+        {
+          "id": "m20_q6",
+          "moduleId": "m20",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the meta name required for responsive mobile scaling.",
+          "codeSnippet": "<meta name=\"___\" content=\"width=device-width, initial-scale=1.0\">",
+          "options": [
+            "screen",
+            "viewport",
+            "mobile",
+            "layout"
+          ],
+          "correctAnswer": "viewport",
+          "arrangeLines": [],
+          "explanation": "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`."
+        }
+      ]
+    },
+    {
+      "id": "m21",
+      "number": 21,
+      "level": 4,
+      "title": "Node.js & Backend Fundamentals",
+      "subtitle": "Runtime, npm, package.json, fs, HTTP server & Express.js",
+      "introduction": "Take your JavaScript skills to the server! Learn how Node.js executes JS outside the browser, manages packages with npm, reads files, and serves REST APIs with HTTP & Express.js. Note: **Node.js APIs run on desktop/server Node.js**, not inside mobile browsers or QuickJS.",
+      "iconKey": "server",
+      "estimatedMinutes": 32,
+      "runtimeEnv": "NODE",
+      "topicsCovered": [
+        "Introduction to Node.js",
+        "Installing Node.js",
+        "npm",
+        "package.json",
+        "Modules",
+        "File system",
+        "HTTP server",
+        "Express.js introduction",
+        "Backend fundamentals"
+      ],
+      "keyTakeaways": [
+        "Node.js combines Chrome's V8 engine with non-blocking OS/network APIs (`fs`, `http`, `path`, `crypto`).",
+        "`package.json` tracks scripts, dependencies, and `\"type\": \"module\"` for ESM.",
+        "NEVER commit `node_modules/` or `.env` secrets to Git!",
+        "Express.js simplifies routing, middleware, JSON body parsing, and error handling."
+      ],
+      "lessons": [
+        {
+          "id": "m21_l1",
+          "moduleId": "m21",
+          "orderIndex": 1,
+          "title": "Node.js Runtime, npm & package.json",
+          "subtitle": "Project setup, scripts, semantic versioning & lockfiles",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "NODE",
+          "introduction": "Node.js lets you build REST APIs, CLI tools, WebSockets, and build scripts using the exact same JavaScript you already know!",
+          "simpleExplanation": "Install the **LTS** (Long-Term Support) release from nodejs.org. Use `npm init -y` to create `package.json`, `npm install express` to add dependencies, and `npm run dev` to run custom scripts. Add `\"type\": \"module\"` in `package.json` to use modern `import`/`export`.",
+          "detailedExplanation": "Semantic Versioning (`MAJOR.MINOR.PATCH`):\n\u2022 `^4.21.0`: allows minor & patch updates (`4.x.x`), never breaking `5.0.0`.\n\u2022 `package-lock.json`: pins exact versions installed so every teammate and CI server builds identically\u2014ALWAYS commit it, while adding `node_modules/` and `.env` to `.gitignore`!\nUse `process.env.PORT ?? 3000` to read configuration safely from environment variables instead of hardcoding secrets.",
+          "syntax": "// package.json:\n{\n  \"type\": \"module\",\n  \"scripts\": { \"start\": \"node src/server.js\" }\n}",
+          "codeExample": {
+            "title": "Inspecting package.json Structure",
+            "code": "const pkg = {\n  name: \"js-academy-api\",\n  version: \"1.0.0\",\n  type: \"module\",\n  scripts: { start: \"node server.js\", test: \"node --test\" },\n  dependencies: { express: \"^5.0.0\" }\n};\nconsole.log(\"Project:\", pkg.name, \"v\" + pkg.version);\nconsole.log(\"Scripts:\", Object.keys(pkg.scripts));",
+            "expectedOutput": "Project: js-academy-api v1.0.0\nScripts: [\"start\", \"test\"]",
+            "lineExplanations": [
+              {
+                "line": "\"type\": \"module\"",
+                "explanation": "Enables standard `import`/`export` syntax in `.js` files."
+              },
+              {
+                "line": "\"test\": \"node --test\"",
+                "explanation": "Node.js even ships a built-in test runner with zero extra packages!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "NODE"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Initializing backend APIs, CLIs, Vite/React frontends, and automated CI test suites."
+          ],
+          "commonMistakes": [
+            "Committing `node_modules/` or `.env` secrets to GitHub.",
+            "Hardcoding API keys in `server.js` instead of reading `process.env`."
+          ],
+          "importantNotes": [
+            "Node.js has NO `document` or `window`; browsers have NO `fs` or `http.createServer`."
+          ],
+          "terminology": {
+            "LTS": "Long-Term Support \u2014 stable production release line of Node.js.",
+            "npm": "Node Package Manager for installing and sharing JavaScript packages."
+          },
+          "practiceTask": {
+            "prompt": "Build a helper `formatSemver(major, minor, patch)` returning `\"v1.2.3\"` and log `formatSemver(2, 4, 1)`.",
+            "starterCode": "const formatSemver = (M, m, p) => `v${M}.${m}.${p}`;\nconsole.log(formatSemver(2, 4, 1));",
+            "hint": "Run it to confirm template formatting.",
+            "expectedOutput": "v2.4.1",
+            "validationExpression": "",
+            "solutionCode": "const formatSemver = (M, m, p) => `v${M}.${m}.${p}`;\nconsole.log(formatSemver(2, 4, 1));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m21_l1_q",
+            "moduleId": "m21",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which files/folders should ALWAYS be added to `.gitignore` in a Node.js project?",
+            "codeSnippet": "",
+            "options": [
+              "package.json",
+              "package-lock.json",
+              "node_modules/ and .env",
+              "src/"
+            ],
+            "correctAnswer": "node_modules/ and .env",
+            "arrangeLines": [],
+            "explanation": "Dependencies reinstall from `package-lock.json`; `.env` contains secrets."
+          },
+          "xpReward": 75
+        },
+        {
+          "id": "m21_l2",
+          "moduleId": "m21",
+          "orderIndex": 2,
+          "title": "Node Modules, File System (fs), HTTP Server & Express.js",
+          "subtitle": "Routing, middleware, JSON APIs & error handling on the backend",
+          "estimatedMinutes": 11,
+          "runtimeEnv": "NODE",
+          "introduction": "Watch how just 12 lines of Express.js create a real REST API server answering JSON requests!",
+          "simpleExplanation": "In Node.js, use `node:fs/promises` (`await readFile(...)`) for async file I/O (avoid blocking `*Sync` methods inside web servers!). Use `node:http` for low-level servers, or **Express.js** for clean routing (`app.get`, `app.post`), middleware (`app.use(express.json())`), and centralized error handling.",
+          "detailedExplanation": "Backend example (run this locally with Node.js\u2014cannot start OS sockets inside QuickJS):\n```js\nimport express from \"express\";\nconst app = express();\napp.use(express.json());\n\napp.get(\"/api/health\", (req, res) => {\n  res.json({ ok: true, uptime: process.uptime() });\n});\n\napp.listen(process.env.PORT ?? 3000);\n```\nMiddleware are functions `(req, res, next)` running in order\u2014perfect for logging, authentication checks, CORS, and rate limiting. Always return proper HTTP status codes (`201`, `400`, `401`, `404`, `500`) and validate every incoming request body!",
+          "syntax": "app.get(\"/api/users/:id\", (req, res) => {\n  res.json({ id: req.params.id });\n});",
+          "codeExample": {
+            "title": "Simulating Express.js Route Matching",
+            "code": "const routes = new Map();\nconst app = {\n  get: (path, fn) => routes.set(`GET ${path}`, fn),\n  handle(method, path) {\n    const fn = routes.get(`${method} ${path}`);\n    if (!fn) return { status: 404, body: { error: \"Not Found\" } };\n    let out = { status: 200, body: null };\n    fn({ method, path }, { json: (data) => { out.body = data; } });\n    return out;\n  }\n};\napp.get(\"/api/lessons\", (req, res) => res.json({ count: 22 }));\nconsole.log(app.handle(\"GET\", \"/api/lessons\"));\nconsole.log(app.handle(\"GET\", \"/api/missing\"));",
+            "expectedOutput": "{ status: 200, body: { count: 22 } }\n{ status: 404, body: { error: \"Not Found\" } }",
+            "lineExplanations": [
+              {
+                "line": "routes.set(`GET ${path}`, fn)",
+                "explanation": "How Express maps HTTP verb + path to handler functions."
+              },
+              {
+                "line": "if (!fn) return { status: 404, ... }",
+                "explanation": "Returns 404 when no matching route exists."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "NODE"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "REST APIs, auth servers, proxies protecting secret API keys, microservices, webhooks."
+          ],
+          "commonMistakes": [
+            "Calling `fs.readFileSync()` inside request handlers (blocks Node's single-threaded event loop!).",
+            "Forgetting `app.use(express.json())` so `req.body` is `undefined`."
+          ],
+          "importantNotes": [
+            "Use `node:` prefix (`import fs from \"node:fs/promises\"`) to clearly identify built-in Node modules."
+          ],
+          "terminology": {
+            "Middleware": "A function receiving `(req, res, next)` that processes or guards HTTP requests."
+          },
+          "practiceTask": {
+            "prompt": "Add a simulated `POST /api/ping` route to the router pattern returning `{ pong: true }` and log its response.",
+            "starterCode": "const routes = {\n  \"POST /api/ping\": () => ({ status: 200, body: { pong: true } })\n};\nconsole.log(routes[\"POST /api/ping\"]());",
+            "hint": "Run it to verify route dispatch.",
+            "expectedOutput": "{ status: 200, body: { pong: true } }",
+            "validationExpression": "",
+            "solutionCode": "const routes = {\n  \"POST /api/ping\": () => ({ status: 200, body: { pong: true } })\n};\nconsole.log(routes[\"POST /api/ping\"]());",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m21_l2_q",
+            "moduleId": "m21",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Why should Node.js HTTP handlers use `fs/promises` instead of `fs.readFileSync`?",
+            "codeSnippet": "",
+            "options": [
+              "Sync reads only work on Windows",
+              "Sync file reads block the single-threaded event loop for all users",
+              "Promises use less RAM",
+              "Sync ignores UTF-8"
+            ],
+            "correctAnswer": "Sync file reads block the single-threaded event loop for all users",
+            "arrangeLines": [],
+            "explanation": "Async I/O keeps Node.js responsive to thousands of concurrent requests."
+          },
+          "xpReward": 75
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m21_q1",
+          "moduleId": "m21",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which file declares a Node.js project's scripts, name, and dependencies?",
+          "codeSnippet": "",
+          "options": [
+            "index.html",
+            "package.json",
+            "node.lock",
+            "config.xml"
+          ],
+          "correctAnswer": "package.json",
+          "arrangeLines": [],
+          "explanation": "`package.json` is the manifest for every Node.js/npm project."
+        },
+        {
+          "id": "m21_q2",
+          "moduleId": "m21",
+          "type": "TRUE_FALSE",
+          "prompt": "Express middleware functions receive `(req, res, next)`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Calling `next()` passes control to the next middleware or route handler."
+        },
+        {
+          "id": "m21_q3",
+          "moduleId": "m21",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which Express middleware parses incoming JSON request bodies?",
+          "codeSnippet": "",
+          "options": [
+            "express.parse()",
+            "express.json()",
+            "express.body()",
+            "app.jsonParse()"
+          ],
+          "correctAnswer": "express.json()",
+          "arrangeLines": [],
+          "explanation": "Without `app.use(express.json())`, `req.body` stays undefined."
+        },
+        {
+          "id": "m21_q4",
+          "moduleId": "m21",
+          "type": "TRUE_FALSE",
+          "prompt": "You should commit your `.env` secrets file so teammates can copy it.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Never commit secrets\u2014commit a blank `.env.example` template instead."
+        },
+        {
+          "id": "m21_q5",
+          "moduleId": "m21",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which built-in prefix clearly marks core Node.js modules?",
+          "codeSnippet": "",
+          "options": [
+            "core:",
+            "std:",
+            "node:",
+            "sys:"
+          ],
+          "correctAnswer": "node:",
+          "arrangeLines": [],
+          "explanation": "Example: `import http from \"node:http\";`."
+        },
+        {
+          "id": "m21_q6",
+          "moduleId": "m21",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the env object used in Node.js to read `PORT` or secrets.",
+          "codeSnippet": "const port = ___.PORT ?? 3000;",
+          "options": [
+            "window.env",
+            "process.env",
+            "global.env",
+            "node.env"
+          ],
+          "correctAnswer": "process.env",
+          "arrangeLines": [],
+          "explanation": "`const port = process.env.PORT ?? 3000;`."
+        }
+      ]
+    },
+    {
+      "id": "m22",
+      "number": 22,
+      "level": 4,
+      "title": "Developer Tools & Testing",
+      "subtitle": "VS Code, DevTools, Debugger, Git/GitHub, Formatting & Unit Testing",
+      "introduction": "Great engineers don't just write code\u2014they inspect, format, version-control, and test it reliably. Master the everyday toolkit used on professional JavaScript teams.",
+      "iconKey": "tools",
+      "estimatedMinutes": 26,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "VS Code",
+        "Browser developer tools",
+        "Console",
+        "Debugger",
+        "Git",
+        "GitHub",
+        "npm packages",
+        "Code formatting",
+        "Testing fundamentals"
+      ],
+      "keyTakeaways": [
+        "Use browser DevTools panels: Elements (DOM/CSS), Console, Sources (breakpoints), Network (APIs), Performance.",
+        "Git workflow: branch -> edit -> `git add` -> `git commit` -> push -> Pull Request review.",
+        "Automate style with **Prettier** and catch bugs statically with **ESLint**.",
+        "Write automated tests using the **Arrange -> Act -> Assert** pattern."
+      ],
+      "lessons": [
+        {
+          "id": "m22_l1",
+          "moduleId": "m22",
+          "orderIndex": 1,
+          "title": "VS Code, DevTools, Console & Debugger",
+          "subtitle": "Working 5x faster with breakpoints and structured logs",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Stop scattering 40 `console.log(\"here 1\")` lines\u2014learn the debugger and DevTools shortcuts professionals swear by!",
+          "simpleExplanation": "In Chrome/Edge/Firefox press **F12** (or Cmd+Opt+I): inspect HTML/CSS in **Elements**, API JSON/status codes in **Network**, and pause code line-by-line with **breakpoints** (or the `debugger;` statement) in **Sources**. Use `console.table()`, `console.group()`, and `console.time()` for cleaner logs.",
+          "detailedExplanation": "Essential VS Code extensions for JS developers:\n\u2022 **ESLint**: flags unreachable code, unused vars, and common pitfalls while typing.\n\u2022 **Prettier**: auto-formats indentation, quotes, and commas on save so teams never argue over style.\n\u2022 **GitLens**: inline blame history and commit inspection.\n\u2022 **REST Client** or Postman: test API endpoints cleanly.\nLearn keyboard shortcuts (`Cmd/Ctrl+P` quick file open, `F2` rename symbol across files, `Cmd/Ctrl+.` quick fixes).",
+          "syntax": "console.time(\"loop\");\n// work...\nconsole.timeEnd(\"loop\");",
+          "codeExample": {
+            "title": "Structured Console Debugging",
+            "code": "console.time(\"sum\");\nconst users = [\n  { name: \"Ana\", score: 90 },\n  { name: \"Ben\", score: 78 }\n];\nconsole.table(users);\nconsole.assert(users.length === 2, \"Expected 2 users\");\nconsole.timeEnd(\"sum\");",
+            "expectedOutput": "0 | { name: \"Ana\", score: 90 }\n1 | { name: \"Ben\", score: 78 }\nsum: 0ms",
+            "lineExplanations": [
+              {
+                "line": "console.table(users)",
+                "explanation": "Prints arrays of objects as clean tabular rows."
+              },
+              {
+                "line": "console.assert(cond, msg)",
+                "explanation": "Logs an error ONLY when your assumption is violated!"
+              },
+              {
+                "line": "console.time / timeEnd",
+                "explanation": "Measures execution duration quickly."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Diagnosing slow loops, broken API payloads, layout bugs, and tricky state updates."
+          ],
+          "commonMistakes": [
+            "Leaving stray `debugger;` statements or sensitive token logs in production commits."
+          ],
+          "importantNotes": [
+            "In DevTools Sources tab, click any line number to set a conditional breakpoint."
+          ],
+          "terminology": {
+            "Breakpoint": "A marker that pauses execution so you can inspect live variables and step line by line."
+          },
+          "practiceTask": {
+            "prompt": "Use `console.assert(2 + 2 === 5, \"Math check failed\")` and `console.table([\"a\", \"b\"])` to inspect output.",
+            "starterCode": "console.table([\"a\", \"b\"]);\nconsole.assert(2 + 2 === 4, \"OK\");\nconsole.assert(2 + 2 === 5, \"Math check failed\");",
+            "hint": "Run it to see assert trigger only on failure!",
+            "expectedOutput": "0 | a\n1 | b\nAssertion failed: Math check failed",
+            "validationExpression": "",
+            "solutionCode": "console.table([\"a\", \"b\"]);\nconsole.assert(2 + 2 === 4, \"OK\");\nconsole.assert(2 + 2 === 5, \"Math check failed\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m22_l1_q",
+            "moduleId": "m22",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which DevTools panel shows HTTP status codes, headers, and API response JSON?",
+            "codeSnippet": "",
+            "options": [
+              "Elements",
+              "Network",
+              "Application",
+              "Memory"
+            ],
+            "correctAnswer": "Network",
+            "arrangeLines": [],
+            "explanation": "Use Network tab to inspect every `fetch()` request and response."
+          },
+          "xpReward": 75
+        },
+        {
+          "id": "m22_l2",
+          "moduleId": "m22",
+          "orderIndex": 2,
+          "title": "Git, GitHub, Prettier, ESLint & Testing Fundamentals",
+          "subtitle": "Safe collaboration and writing automated tests (AAA pattern)",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Automated tests let you refactor with confidence at 2 AM without breaking features users love.",
+          "simpleExplanation": "\u2022 **Git**: tracks every change (`git status`, `git switch -c feat/login`, `git add .`, `git commit -m \"...\"`).\n\u2022 **GitHub**: hosts remotes, Pull Requests, code reviews, and CI checks.\n\u2022 **Testing**: verify functions with **Arrange -> Act -> Assert** using Node's built-in `node:test`, Vitest, or Jest.",
+          "detailedExplanation": "Test Pyramid:\n\u2022 **Unit tests** (many, super fast): test pure functions & logic in isolation.\n\u2022 **Integration tests**: test API routes + database or component + state together.\n\u2022 **End-to-End (E2E) tests** (Playwright): drive real browser flows.\n\nAlways test edge cases too: empty arrays, `0`, `null`, negative numbers, invalid input errors, and boundaries\u2014not just the happy path!",
+          "syntax": "function assertEqual(actual, expected, label) {\n  if (actual !== expected) throw new Error(label);\n}",
+          "codeExample": {
+            "title": "Writing a Mini Unit Test Runner",
+            "code": "function add(a, b) { return a + b; }\nfunction test(name, fn) {\n  try {\n    fn();\n    console.log(\"PASS:\", name);\n  } catch (err) {\n    console.log(\"FAIL:\", name, \"->\", err.message);\n  }\n}\nconst expectEqual = (actual, expected) => {\n  if (actual !== expected) throw new Error(`Expected ${expected}, got ${actual}`);\n};\n\ntest(\"adds positive numbers\", () => expectEqual(add(2, 3), 5));\ntest(\"adds negative numbers\", () => expectEqual(add(-2, 5), 3));\ntest(\"handles zero\", () => expectEqual(add(0, 7), 7));",
+            "expectedOutput": "PASS: adds positive numbers\nPASS: adds negative numbers\nPASS: handles zero",
+            "lineExplanations": [
+              {
+                "line": "function test(name, fn)",
+                "explanation": "Every test framework (Jest, Vitest, node:test) boils down to running assertions inside try/catch!"
+              },
+              {
+                "line": "expectEqual(add(2, 3), 5)",
+                "explanation": "Arrange inputs -> Act (`add(2, 3)`) -> Assert (`5`)."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Preventing regressions, reviewing PRs safely on GitHub, running CI pipelines automatically."
+          ],
+          "commonMistakes": [
+            "Working directly on `main` without feature branches.",
+            "Writing vague commit messages like `\"fix stuff\"` instead of `\"fix: handle empty cart total\"`."
+          ],
+          "importantNotes": [
+            "Conventional commit prefixes (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`) keep Git history readable."
+          ],
+          "terminology": {
+            "AAA Pattern": "Arrange test data, Act by calling the function, Assert the output matches expectations."
+          },
+          "practiceTask": {
+            "prompt": "Add a test verifying `isEven(4) === true` and `isEven(7) === false` using the mini runner.",
+            "starterCode": "const isEven = (n) => n % 2 === 0;\nfunction check(name, cond) {\n  console.log((cond ? \"PASS\" : \"FAIL\") + \": \" + name);\n}\n// Test 4 and 7",
+            "hint": "check(\"4 is even\", isEven(4) === true); check(\"7 is odd\", isEven(7) === false);",
+            "expectedOutput": "PASS: 4 is even\nPASS: 7 is odd",
+            "validationExpression": "",
+            "solutionCode": "const isEven = (n) => n % 2 === 0;\nfunction check(name, cond) {\n  console.log((cond ? \"PASS\" : \"FAIL\") + \": \" + name);\n}\ncheck(\"4 is even\", isEven(4) === true);\ncheck(\"7 is odd\", isEven(7) === false);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m22_l2_q",
+            "moduleId": "m22",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which tool focuses on automatic consistent code formatting on save?",
+            "codeSnippet": "",
+            "options": [
+              "Git",
+              "Prettier",
+              "npm",
+              "Express"
+            ],
+            "correctAnswer": "Prettier",
+            "arrangeLines": [],
+            "explanation": "Prettier formats code style; ESLint catches logic and quality issues."
+          },
+          "xpReward": 75
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m22_q1",
+          "moduleId": "m22",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which tool catches unused variables and potential bugs via static analysis?",
+          "codeSnippet": "",
+          "options": [
+            "Prettier",
+            "ESLint",
+            "Chrome",
+            "JSON"
+          ],
+          "correctAnswer": "ESLint",
+          "arrangeLines": [],
+          "explanation": "ESLint checks code quality rules; Prettier handles formatting."
+        },
+        {
+          "id": "m22_q2",
+          "moduleId": "m22",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What does the AAA testing pattern stand for?",
+          "codeSnippet": "",
+          "options": [
+            "Add, Apply, Alert",
+            "Arrange, Act, Assert",
+            "Async, Await, Assert",
+            "Auto, Audit, Archive"
+          ],
+          "correctAnswer": "Arrange, Act, Assert",
+          "arrangeLines": [],
+          "explanation": "Set up inputs, execute code under test, verify results."
+        },
+        {
+          "id": "m22_q3",
+          "moduleId": "m22",
+          "type": "TRUE_FALSE",
+          "prompt": "`console.assert(cond, msg)` prints an error only when `cond` is falsy.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Assertions stay quiet on success and flag broken invariants."
+        },
+        {
+          "id": "m22_q4",
+          "moduleId": "m22",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which Git command creates AND switches to a new branch?",
+          "codeSnippet": "",
+          "options": [
+            "git push origin",
+            "git commit -a",
+            "git switch -c feat/name",
+            "git init branch"
+          ],
+          "correctAnswer": "git switch -c feat/name",
+          "arrangeLines": [],
+          "explanation": "`git switch -c` is the modern readable command replacing `git checkout -b`."
+        },
+        {
+          "id": "m22_q5",
+          "moduleId": "m22",
+          "type": "TRUE_FALSE",
+          "prompt": "You should test edge cases like empty arrays, 0, and invalid input\u2014not just happy paths.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Most real production bugs hide at boundaries and edge cases."
+        },
+        {
+          "id": "m22_q6",
+          "moduleId": "m22",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the JS keyword that pauses execution when DevTools is open.",
+          "codeSnippet": "function calc(x) {\n  ___;\n  return x * 2;\n}",
+          "options": [
+            "pause",
+            "stop",
+            "debugger",
+            "break"
+          ],
+          "correctAnswer": "debugger",
+          "arrangeLines": [],
+          "explanation": "The `debugger;` statement acts as a programmatic breakpoint."
+        }
+      ]
+    }
+  ]
+}

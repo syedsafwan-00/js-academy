@@ -1,0 +1,1865 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m9",
+      "number": 9,
+      "level": 2,
+      "title": "Objects",
+      "subtitle": "Properties, methods, destructuring, this, Object helpers & spread",
+      "introduction": "Objects model real-world entities\u2014users, products, settings, API payloads\u2014as key-value pairs. Learn to build, inspect, copy, and destructure objects cleanly.",
+      "iconKey": "cube",
+      "estimatedMinutes": 32,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Object creation",
+        "Properties and methods",
+        "Nested objects",
+        "Object destructuring",
+        "Object methods",
+        "this keyword",
+        "Object.keys",
+        "Object.values",
+        "Object.entries",
+        "Spread operator",
+        "Object.assign"
+      ],
+      "keyTakeaways": [
+        "Access properties via dot notation (`user.name`) or bracket notation (`user[key]`).",
+        "Use destructuring `{ name, role = \"user\" } = obj` to unpack properties concisely.",
+        "`this` inside a method refers to the object before the dot (avoid arrow functions for methods needing `this`).",
+        "`{ ...obj }` and `Object.assign({}, obj)` create shallow copies\u2014nested objects remain shared."
+      ],
+      "lessons": [
+        {
+          "id": "m9_l1",
+          "moduleId": "m9",
+          "orderIndex": 1,
+          "title": "Creating Objects, Properties, Methods & Nesting",
+          "subtitle": "Modeling structured data with key-value pairs",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Arrays hold lists; objects hold labeled facts about a single thing (like a student's name, grade, and address).",
+          "simpleExplanation": "Wrap `key: value` pairs inside `{ }`. A function attached to an object is called a **method**, and inside that method **`this`** refers to the object itself.",
+          "detailedExplanation": "Objects can contain other objects or arrays (nested objects). Use dot notation when you know the property name ahead of time, and bracket notation (`obj[dynamicKey]`) when the key lives in a variable or contains spaces/dashes.\nWatch out: Arrow functions do NOT bind their own `this`\u2014so define methods with shorthand method syntax `greet() { return this.name; }`.",
+          "syntax": "const user = {\n  name: \"Sam\",\n  greet() { return `Hi, ${this.name}`; }\n};",
+          "codeExample": {
+            "title": "Nested Object & Method with this",
+            "code": "const student = {\n  name: \"Kiran\",\n  scores: { js: 92, html: 95 },\n  summary() {\n    return `${this.name}: JS ${this.scores.js}`;\n  }\n};\nconst key = \"html\";\nconsole.log(student.summary());\nconsole.log(\"HTML score:\", student.scores[key]);",
+            "expectedOutput": "Kiran: JS 92\nHTML score: 95",
+            "lineExplanations": [
+              {
+                "line": "scores: { js: 92, html: 95 }",
+                "explanation": "Nested object stored inside `student`."
+              },
+              {
+                "line": "summary() { return `${this.name}: JS ${this.scores.js}`; }",
+                "explanation": "Shorthand method using `this` to read sibling properties."
+              },
+              {
+                "line": "student.scores[key]",
+                "explanation": "Bracket notation reads property whose name is stored in variable `key`."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Representing JSON API responses, user profiles, app configuration, and shopping carts."
+          ],
+          "commonMistakes": [
+            "Using an arrow function for an object method that relies on `this` (`this` won't point to the object!).",
+            "Writing `obj.key` when `key` is a variable (reads literal property named \"key\")."
+          ],
+          "importantNotes": [
+            "Delete a property with `delete obj.prop` if needed, or omit it cleanly with destructuring."
+          ],
+          "terminology": {
+            "Property": "A named key-value pair on an object.",
+            "Method": "A function stored as a property on an object."
+          },
+          "practiceTask": {
+            "prompt": "Create `book` with `title: \"Clean JS\"`, `pages: 220`, and method `info()` returning `\"Clean JS (220 pages)\"`.",
+            "starterCode": "const book = {\n  title: \"Clean JS\",\n  pages: 220,\n  // add info() method using this\n};\nconsole.log(book.info());",
+            "hint": "info() { return `${this.title} (${this.pages} pages)`; }",
+            "expectedOutput": "Clean JS (220 pages)",
+            "validationExpression": "",
+            "solutionCode": "const book = {\n  title: \"Clean JS\",\n  pages: 220,\n  info() {\n    return `${this.title} (${this.pages} pages)`;\n  }\n};\nconsole.log(book.info());",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m9_l1_q",
+            "moduleId": "m9",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which notation reads a property name stored in variable `field`?",
+            "codeSnippet": "",
+            "options": [
+              "obj.field",
+              "obj[field]",
+              "obj->field",
+              "obj::field"
+            ],
+            "correctAnswer": "obj[field]",
+            "arrangeLines": [],
+            "explanation": "Bracket notation evaluates the expression inside `[ ]`."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m9_l2",
+          "moduleId": "m9",
+          "orderIndex": 2,
+          "title": "Destructuring, Object.keys/values/entries & Spread",
+          "subtitle": "Unpacking, iterating, and immutably cloning objects",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Stop writing `user.name`, `user.email`, `user.role` repeatedly\u2014destructuring and spread make object code crisp and bug-free.",
+          "simpleExplanation": "\u2022 **Destructuring**: `const { name, role = \"member\" } = user;`\n\u2022 **Inspection**: `Object.keys()`, `Object.values()`, `Object.entries()` turn objects into arrays so you can loop with `map`/`for...of`!\n\u2022 **Cloning/Merging**: `{ ...a, ...b }` (or `Object.assign({}, a, b)`) creates a new object without mutating `a` or `b`.",
+          "detailedExplanation": "Order matters when spreading: properties on the right overwrite matching keys on the left (`{ ...defaults, ...userOverrides }`). Remember that spread and `Object.assign` perform a **shallow copy**\u2014only top-level keys are copied; nested objects stay shared references. For a true deep copy of JSON-safe data, use `structuredClone(obj)` where supported or clone nested levels explicitly.",
+          "syntax": "const merged = { ...defaults, ...overrides };\nObject.entries(obj).forEach(([k, v]) => {});",
+          "codeExample": {
+            "title": "Destructuring, Entries & Immutable Update",
+            "code": "const defaults = { theme: \"dark\", font: 14 };\nconst custom = { font: 16 };\nconst config = { ...defaults, ...custom };\nconst { theme, font, lang = \"en\" } = config;\nconsole.log(theme, font, lang);\nconsole.log(\"Keys:\", Object.keys(config));\nconsole.log(\"Values:\", Object.values(config));\nfor (const [k, v] of Object.entries(config)) {\n  console.log(k, \"=\", v);\n}",
+            "expectedOutput": "dark 16 en\nKeys: [\"theme\", \"font\"]\nValues: [\"dark\", 16]\ntheme = dark\nfont = 16",
+            "lineExplanations": [
+              {
+                "line": "{ ...defaults, ...custom }",
+                "explanation": "Copies defaults, then overrides `font` with 16."
+              },
+              {
+                "line": "const { theme, font, lang = \"en\" } = config;",
+                "explanation": "Unpacks properties with default \"en\" for missing `lang`."
+              },
+              {
+                "line": "Object.keys / values / entries",
+                "explanation": "Returns arrays of keys, values, or `[key, value]` pairs."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Updating UI/Redux state immutably, merging default options with user overrides, rendering tables from objects."
+          ],
+          "commonMistakes": [
+            "Putting `{ ...defaults }` AFTER `{ ...custom }` (defaults accidentally wipe user settings!).",
+            "Expecting spread to deep-clone nested objects."
+          ],
+          "importantNotes": [
+            "Use `Object.assign({}, a, b)` or `{ ...a, ...b }`\u2014never `Object.assign(a, b)` unless you want to mutate `a`."
+          ],
+          "terminology": {
+            "Shallow Copy": "Copies only the first level of properties; nested objects share references."
+          },
+          "practiceTask": {
+            "prompt": "Merge `base = { a: 1, b: 2 }` and `extra = { b: 9, c: 3 }` with spread, and log `Object.values(merged)`.",
+            "starterCode": "const base = { a: 1, b: 2 };\nconst extra = { b: 9, c: 3 };\n// merge and log Object.values",
+            "hint": "const merged = { ...base, ...extra }; console.log(Object.values(merged));",
+            "expectedOutput": "[1, 9, 3]",
+            "validationExpression": "",
+            "solutionCode": "const base = { a: 1, b: 2 };\nconst extra = { b: 9, c: 3 };\nconst merged = { ...base, ...extra };\nconsole.log(Object.values(merged));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m9_l2_q",
+            "moduleId": "m9",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `const { a, b = 5 } = { a: 2 }; console.log(a + b);` print?",
+            "codeSnippet": "const { a, b = 5 } = { a: 2 };\nconsole.log(a + b);",
+            "options": [
+              "2",
+              "7",
+              "NaN",
+              "undefined"
+            ],
+            "correctAnswer": "7",
+            "arrangeLines": [],
+            "explanation": "`a` is 2 and `b` defaults to 5 since it's missing."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m9_q1",
+          "moduleId": "m9",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What does `Object.entries({ x: 1, y: 2 })` return?",
+          "codeSnippet": "",
+          "options": [
+            "[\"x\", \"y\"]",
+            "[1, 2]",
+            "[[\"x\", 1], [\"y\", 2]]",
+            "{ x: 1, y: 2 }"
+          ],
+          "correctAnswer": "[[\"x\", 1], [\"y\", 2]]",
+          "arrangeLines": [],
+          "explanation": "Object.entries returns an array of `[key, value]` tuples."
+        },
+        {
+          "id": "m9_q2",
+          "moduleId": "m9",
+          "type": "TRUE_FALSE",
+          "prompt": "The object spread operator `{ ...obj }` creates a deep copy of all nested objects.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Object spread makes a shallow copy; nested objects remain shared references."
+        },
+        {
+          "id": "m9_q3",
+          "moduleId": "m9",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "const o = { ...{ a: 1 }, ...{ a: 2 } };\nconsole.log(o.a);",
+          "options": [
+            "1",
+            "2",
+            "undefined",
+            "Error"
+          ],
+          "correctAnswer": "2",
+          "arrangeLines": [],
+          "explanation": "Later properties overwrite earlier ones during spread."
+        },
+        {
+          "id": "m9_q4",
+          "moduleId": "m9",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which type of function inherits `this` instead of creating its own?",
+          "codeSnippet": "",
+          "options": [
+            "Constructor function",
+            "Arrow function",
+            "Method shorthand",
+            "Function declaration"
+          ],
+          "correctAnswer": "Arrow function",
+          "arrangeLines": [],
+          "explanation": "Arrow functions capture lexical `this` from the enclosing scope."
+        },
+        {
+          "id": "m9_q5",
+          "moduleId": "m9",
+          "type": "FIND_ERROR",
+          "prompt": "Why does `user.greet()` print `undefined`?",
+          "codeSnippet": "const user = { name: \"Jo\", greet: () => this.name };\nconsole.log(user.greet());",
+          "options": [
+            "name must be let",
+            "Arrow function does not bind `this` to `user`",
+            "Missing semicolon",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Arrow function does not bind `this` to `user`",
+          "arrangeLines": [],
+          "explanation": "Replace the arrow function with `greet() { return this.name; }`."
+        },
+        {
+          "id": "m9_q6",
+          "moduleId": "m9",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the method that returns an object's own enumerable property names.",
+          "codeSnippet": "console.log(Object.___({ a: 1, b: 2 }));",
+          "options": [
+            "names",
+            "keys",
+            "props",
+            "fields"
+          ],
+          "correctAnswer": "keys",
+          "arrangeLines": [],
+          "explanation": "`Object.keys(obj)` returns an array of string keys."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "number": 10,
+      "level": 2,
+      "title": "Advanced Functions",
+      "subtitle": "HOFs, closures, hoisting, execution context, call stack & bind",
+      "introduction": "Go under the hood of how JavaScript actually runs functions: execution contexts, the call stack, hoisting, the Temporal Dead Zone, and controlling `this` with call, apply, and bind.",
+      "iconKey": "bolt",
+      "estimatedMinutes": 34,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Higher-order functions",
+        "Callback functions",
+        "Closures",
+        "Lexical scope",
+        "Hoisting",
+        "Execution context",
+        "Call stack",
+        "Function binding",
+        "call, apply and bind"
+      ],
+      "keyTakeaways": [
+        "A higher-order function accepts a function as an argument or returns a function.",
+        "Every function call pushes a frame onto the Call Stack and pops it when returning.",
+        "`var` hoists as `undefined`; `let`/`const` hoist into the Temporal Dead Zone (TDZ).",
+        "`call(ctx, a, b)` invokes with args; `apply(ctx, [a, b])` takes an array; `bind(ctx)` returns a new bound function."
+      ],
+      "lessons": [
+        {
+          "id": "m10_l1",
+          "moduleId": "m10",
+          "orderIndex": 1,
+          "title": "Higher-Order Functions & Lexical Closures",
+          "subtitle": "Functions that create or transform other functions",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "In JavaScript, functions are values\u2014you can store them in variables, pass them into helpers, and manufacture custom functions on the fly.",
+          "simpleExplanation": "A **higher-order function (HOF)** either takes a function as input (like `array.map`) or returns a new function (like a multiplier factory). Returned functions form **closures** over their birthplace's variables.",
+          "detailedExplanation": "Closures enable powerful real-world patterns:\n\u2022 **Function factories**: `makeTaxCalculator(0.18)`.\n\u2022 **Encapsulation / Data privacy**: hide state without classes.\n\u2022 **Memoization**: cache expensive computations.\n\u2022 **Once / Debounce / Throttle**: wrap functions to control how often they fire.",
+          "syntax": "const multiplyBy = (k) => (x) => x * k;",
+          "codeExample": {
+            "title": "Higher-Order Factory & Memoization",
+            "code": "function makeMultiplier(factor) {\n  return (num) => num * factor;\n}\nconst triple = makeMultiplier(3);\nconsole.log(\"triple(7):\", triple(7));\n\nfunction runOnce(fn) {\n  let done = false;\n  return (...args) => {\n    if (done) return \"Already ran\";\n    done = true;\n    return fn(...args);\n  };\n}\nconst init = runOnce(() => \"Initialized!\");\nconsole.log(init());\nconsole.log(init());",
+            "expectedOutput": "triple(7): 21\nInitialized!\nAlready ran",
+            "lineExplanations": [
+              {
+                "line": "makeMultiplier(3)",
+                "explanation": "Returns an arrow function remembering `factor = 3`."
+              },
+              {
+                "line": "runOnce(fn)",
+                "explanation": "Wraps any function using a closed-over boolean `done` flag."
+              },
+              {
+                "line": "init() called twice",
+                "explanation": "Runs the callback once, then guards subsequent calls."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Middleware pipelines, React HOCs/hooks, caching, rate-limiting API calls."
+          ],
+          "commonMistakes": [
+            "Expecting a classic `for (var i = 0; i < 3; i++)` closure to capture each step's `i` (use `let` so each iteration gets its own binding!)."
+          ],
+          "importantNotes": [
+            "Higher-order functions reduce duplication dramatically compared to copy-pasting loops."
+          ],
+          "terminology": {
+            "HOF": "Higher-Order Function \u2014 accepts or returns a function.",
+            "Memoization": "Caching function results by input to avoid repeating expensive work."
+          },
+          "practiceTask": {
+            "prompt": "Write `makeGreeter(prefix)` returning a function `(name) => ...`. Create `hi = makeGreeter(\"Hey\")` and log `hi(\"Dev\")`.",
+            "starterCode": "function makeGreeter(prefix) {\n  // return function\n}\nconst hi = makeGreeter(\"Hey\");\nconsole.log(hi(\"Dev\"));",
+            "hint": "return (name) => `${prefix}, ${name}!`;",
+            "expectedOutput": "Hey, Dev!",
+            "validationExpression": "",
+            "solutionCode": "function makeGreeter(prefix) {\n  return (name) => `${prefix}, ${name}!`;\n}\nconst hi = makeGreeter(\"Hey\");\nconsole.log(hi(\"Dev\"));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m10_l1_q",
+            "moduleId": "m10",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which of these is a Higher-Order Function?",
+            "codeSnippet": "",
+            "options": [
+              "Math.abs()",
+              "Array.prototype.map()",
+              "JSON.stringify()",
+              "String.length"
+            ],
+            "correctAnswer": "Array.prototype.map()",
+            "arrangeLines": [],
+            "explanation": "`map()` takes a callback function as an argument."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m10_l2",
+          "moduleId": "m10",
+          "orderIndex": 2,
+          "title": "Hoisting, Execution Context, Call Stack & TDZ",
+          "subtitle": "What JS builds before running line 1",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Ever wondered why calling a function above its definition works, while reading a `let` variable above its line crashes? The answer is Execution Context!",
+          "simpleExplanation": "Before executing a script or function, JS runs a **creation phase** that allocates declarations in memory (**hoisting**). Then in the **execution phase**, lines run one by one on the **Call Stack** (Last-In, First-Out).",
+          "detailedExplanation": "\u2022 **Global Execution Context**: created once when your script loads.\n\u2022 **Function Execution Context**: pushed onto the Call Stack each time a function is called; popped on `return`.\n\u2022 **Hoisting summary**:\n  - Function declarations: fully hoisted (callable early).\n  - `var`: hoisted and initialized to `undefined`.\n  - `let` / `const` / `class`: hoisted into the **Temporal Dead Zone (TDZ)** until their declaration line executes (throws `ReferenceError`).",
+          "syntax": "// LIFO Call Stack:\n// first() -> calls second() -> pops second -> pops first",
+          "codeExample": {
+            "title": "Call Stack Order & Hoisting",
+            "code": "function second() {\n  console.log(\"Inside second\");\n}\nfunction first() {\n  console.log(\"Enter first\");\n  second();\n  console.log(\"Exit first\");\n}\nfirst();\nconsole.log(\"hoisted var:\", legacyVar);\nvar legacyVar = \"I was hoisted as undefined\";\nconsole.log(\"after assign:\", legacyVar);",
+            "expectedOutput": "Enter first\nInside second\nExit first\nhoisted var: undefined\nafter assign: I was hoisted as undefined",
+            "lineExplanations": [
+              {
+                "line": "first() -> second()",
+                "explanation": "Stack grows: [global] -> [global, first] -> [global, first, second] then unwinds."
+              },
+              {
+                "line": "console.log(legacyVar)",
+                "explanation": "Because `var` hoists as undefined, it doesn't crash\u2014but hides bugs!"
+              },
+              {
+                "line": "var legacyVar = ...",
+                "explanation": "Assignment happens only during the execution phase."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Reading stack traces in error logs from top frame to bottom frame.",
+            "Understanding TDZ ReferenceErrors immediately."
+          ],
+          "commonMistakes": [
+            "Relying on `var` hoisting\u2014always declare variables before using them."
+          ],
+          "importantNotes": [
+            "JavaScript has only ONE Call Stack (single-threaded)."
+          ],
+          "terminology": {
+            "TDZ": "Temporal Dead Zone \u2014 the region before a `let`/`const` line where accessing it throws ReferenceError.",
+            "Call Stack": "LIFO data structure tracking currently executing functions."
+          },
+          "practiceTask": {
+            "prompt": "Call `greet()` on line 1, then define `function greet() { console.log(\"Hoisted!\"); }` below it.",
+            "starterCode": "// Call greet() first\n// Define function greet below",
+            "hint": "Function declarations are hoisted above their calls!",
+            "expectedOutput": "Hoisted!",
+            "validationExpression": "",
+            "solutionCode": "greet();\nfunction greet() {\n  console.log(\"Hoisted!\");\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m10_l2_q",
+            "moduleId": "m10",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Accessing a `let` variable before its declaration line throws:",
+            "codeSnippet": "",
+            "options": [
+              "TypeError",
+              "undefined",
+              "ReferenceError",
+              "SyntaxError"
+            ],
+            "correctAnswer": "ReferenceError",
+            "arrangeLines": [],
+            "explanation": "Variables in the Temporal Dead Zone throw a ReferenceError when accessed."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m10_l3",
+          "moduleId": "m10",
+          "orderIndex": 3,
+          "title": "Function Binding: call, apply & bind",
+          "subtitle": "Borrowing methods and locking `this` explicitly",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "When you pull a method off an object into a standalone variable, it forgets what `this` was. `call`, `apply`, and `bind` restore it!",
+          "simpleExplanation": "\u2022 **`fn.call(obj, arg1, arg2)`**: runs immediately with `this = obj` and comma-separated args.\n\u2022 **`fn.apply(obj, [arg1, arg2])`**: runs immediately with `this = obj` and an array of args.\n\u2022 **`fn.bind(obj, arg1)`**: does NOT run now\u2014returns a **new function** with `this` permanently locked.",
+          "detailedExplanation": "Remember this mnemonic:\n\u2022 **C**all = **C**omma-separated args (runs now).\n\u2022 **A**pply = **A**rray of args (runs now).\n\u2022 **B**ind = **B**ound copy (call later).\nYou can also use `bind` for partial application (pre-filling the first argument of a function).",
+          "syntax": "const bound = greet.bind(user, \"Hello\");\nbound(\"!\");",
+          "codeExample": {
+            "title": "Explicit Binding with call, apply & bind",
+            "code": "function introduce(greeting, mark) {\n  return `${greeting}, I am ${this.name}${mark}`;\n}\nconst person = { name: \"Tara\" };\nconsole.log(introduce.call(person, \"Hi\", \"!\"));\nconsole.log(introduce.apply(person, [\"Hey\", \".\"]));\nconst taraIntro = introduce.bind(person, \"Welcome\");\nconsole.log(taraIntro(\"!!\"));",
+            "expectedOutput": "Hi, I am Tara!\nHey, I am Tara.\nWelcome, I am Tara!!",
+            "lineExplanations": [
+              {
+                "line": "introduce.call(person, \"Hi\", \"!\")",
+                "explanation": "Calls immediately with `this = person` and individual arguments."
+              },
+              {
+                "line": "introduce.apply(person, [\"Hey\", \".\"])",
+                "explanation": "Calls immediately with arguments in an array."
+              },
+              {
+                "line": "introduce.bind(person, \"Welcome\")",
+                "explanation": "Returns a new function with `this` and first arg locked in."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Borrowing utility methods, preserving `this` in callbacks, creating partially applied helpers."
+          ],
+          "commonMistakes": [
+            "Expecting `.bind()` to execute the function immediately (it returns a new function!).",
+            "Trying to override `this` on an arrow function with `.call()` (arrow functions ignore `call`/`apply`/`bind` for `this`)."
+          ],
+          "importantNotes": [
+            "Modern spread (`fn.call(obj, ...args)`) often replaces `.apply(obj, args)`."
+          ],
+          "terminology": {
+            "Explicit Binding": "Manually specifying what `this` points to using call, apply, or bind."
+          },
+          "practiceTask": {
+            "prompt": "Use `.call()` to invoke `showRole` on `{ role: \"Admin\" }` with prefix `\"Role:\"`.",
+            "starterCode": "function showRole(prefix) { return `${prefix} ${this.role}`; }\nconst user = { role: \"Admin\" };\n// Use .call() and log",
+            "hint": "console.log(showRole.call(user, \"Role:\"));",
+            "expectedOutput": "Role: Admin",
+            "validationExpression": "",
+            "solutionCode": "function showRole(prefix) { return `${prefix} ${this.role}`; }\nconst user = { role: \"Admin\" };\nconsole.log(showRole.call(user, \"Role:\"));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m10_l3_q",
+            "moduleId": "m10",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which method returns a NEW function with `this` bound instead of running it right away?",
+            "codeSnippet": "",
+            "options": [
+              "call()",
+              "apply()",
+              "bind()",
+              "exec()"
+            ],
+            "correctAnswer": "bind()",
+            "arrangeLines": [],
+            "explanation": "`call` and `apply` invoke immediately; `bind` returns a bound function."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m10_q1",
+          "moduleId": "m10",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which method invokes a function immediately with arguments passed as an array?",
+          "codeSnippet": "",
+          "options": [
+            "call()",
+            "apply()",
+            "bind()",
+            "map()"
+          ],
+          "correctAnswer": "apply()",
+          "arrangeLines": [],
+          "explanation": "**A**pply takes an **A**rray."
+        },
+        {
+          "id": "m10_q2",
+          "moduleId": "m10",
+          "type": "TRUE_FALSE",
+          "prompt": "Arrow functions allow changing their `this` value using `.bind()`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Arrow functions have lexical `this` which cannot be rebound."
+        },
+        {
+          "id": "m10_q3",
+          "moduleId": "m10",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What data structure tracks active function invocations?",
+          "codeSnippet": "",
+          "options": [
+            "Heap Queue",
+            "Call Stack (LIFO)",
+            "Hash Map",
+            "DOM Tree"
+          ],
+          "correctAnswer": "Call Stack (LIFO)",
+          "arrangeLines": [],
+          "explanation": "Last-In, First-Out stack tracks active execution contexts."
+        },
+        {
+          "id": "m10_q4",
+          "moduleId": "m10",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does `console.log(x); var x = 5;` print?",
+          "codeSnippet": "console.log(x);\nvar x = 5;",
+          "options": [
+            "5",
+            "undefined",
+            "ReferenceError",
+            "null"
+          ],
+          "correctAnswer": "undefined",
+          "arrangeLines": [],
+          "explanation": "`var` declarations are hoisted and initialized to `undefined`."
+        },
+        {
+          "id": "m10_q5",
+          "moduleId": "m10",
+          "type": "FIND_ERROR",
+          "prompt": "Why does this fail at runtime?",
+          "codeSnippet": "console.log(a);\nlet a = 10;",
+          "options": [
+            "Missing semicolon",
+            "TDZ ReferenceError: `let` cannot be read before declaration",
+            "Wrong log syntax",
+            "No error"
+          ],
+          "correctAnswer": "TDZ ReferenceError: `let` cannot be read before declaration",
+          "arrangeLines": [],
+          "explanation": "`let` stays in the Temporal Dead Zone until line 2."
+        },
+        {
+          "id": "m10_q6",
+          "moduleId": "m10",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the method that creates a reusable function locked to `user`.",
+          "codeSnippet": "const f = greet.___(user);",
+          "options": [
+            "call",
+            "apply",
+            "bind",
+            "lock"
+          ],
+          "correctAnswer": "bind",
+          "arrangeLines": [],
+          "explanation": "`bind()` creates a permanently bound function."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "number": 11,
+      "level": 2,
+      "title": "DOM Manipulation",
+      "subtitle": "DOM tree, selecting, editing HTML/CSS, creating nodes & delegation",
+      "introduction": "The Document Object Model (DOM) is how JavaScript reads and updates live web pages inside a browser. Note: DOM APIs are **Browser-only** (not built into Node.js or pure QuickJS).",
+      "iconKey": "web",
+      "estimatedMinutes": 32,
+      "runtimeEnv": "BROWSER",
+      "topicsCovered": [
+        "Introduction to DOM",
+        "DOM tree",
+        "Selecting elements",
+        "getElementById",
+        "querySelector",
+        "querySelectorAll",
+        "Changing HTML",
+        "Changing CSS",
+        "Creating elements",
+        "Removing elements",
+        "Event listeners",
+        "Event bubbling",
+        "Event delegation"
+      ],
+      "keyTakeaways": [
+        "Use `querySelector` (first match) and `querySelectorAll` (NodeList of all matches) with any CSS selector.",
+        "Prefer `textContent` over `innerHTML` for untrusted user text to prevent XSS attacks!",
+        "Toggle styling cleanly with `element.classList.add/remove/toggle()`.",
+        "Event delegation attaches ONE listener to a parent to handle many dynamic children via bubbling."
+      ],
+      "lessons": [
+        {
+          "id": "m11_l1",
+          "moduleId": "m11",
+          "orderIndex": 1,
+          "title": "The DOM Tree & Selecting Elements",
+          "subtitle": "getElementById, querySelector & querySelectorAll",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "BROWSER",
+          "introduction": "When a browser loads HTML, it converts every tag into a living tree of JavaScript objects called the DOM.",
+          "simpleExplanation": "`document` is the root of the page. Use `document.getElementById('id')` for fast ID lookups, `document.querySelector('.card')` for the first CSS match, and `document.querySelectorAll('li')` for all matches (a NodeList you can loop with `.forEach()`).",
+          "detailedExplanation": "Remember the runtime boundary: **DOM APIs exist inside web browsers**, NOT in Node.js or bare QuickJS. In the sandbox below, we simulate a tiny mock DOM node so you can practice the pattern safely\u2014and inside the **Projects** tab you can preview real HTML/CSS/DOM apps live!\n\nNodeList vs Array: `querySelectorAll` returns a static `NodeList` supporting `.forEach()`. Convert to a real array with `Array.from(list)` or `[...list]` if you need `.map()` or `.filter()`.",
+          "syntax": "const btn = document.querySelector(\"#submit\");\nconst items = document.querySelectorAll(\".item\");",
+          "codeExample": {
+            "title": "Simulated DOM Selection (Browser Pattern)",
+            "code": "// Browser JS: document.querySelector(\"#title\")\n// Simulated DOM tree for offline QuickJS practice:\nconst mockDocument = {\n  nodes: [\n    { id: \"title\", tag: \"h1\", textContent: \"JS Academy\" },\n    { id: \"cta\", tag: \"button\", textContent: \"Start\" }\n  ],\n  getElementById(id) {\n    return this.nodes.find(n => n.id === id) ?? null;\n  }\n};\nconst heading = mockDocument.getElementById(\"title\");\nconsole.log(\"Selected:\", heading?.tag, \"->\", heading?.textContent);",
+            "expectedOutput": "Selected: h1 -> JS Academy",
+            "lineExplanations": [
+              {
+                "line": "mockDocument.getElementById(\"title\")",
+                "explanation": "Demonstrates the exact lookup pattern browsers perform on real HTML elements."
+              },
+              {
+                "line": "heading?.tag",
+                "explanation": "Optional chaining safely reads properties in case no matching element exists."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Updating counters, highlighting form errors, toggling dark mode, populating feeds dynamically."
+          ],
+          "commonMistakes": [
+            "Including `#` in `getElementById(\"#title\")` (pass `\"title\"`, only `querySelector` uses `#`!).",
+            "Assuming `querySelector` always finds a node (it returns `null` if missing)."
+          ],
+          "importantNotes": [
+            "Real DOM code runs inside `<script>` tags in browsers\u2014see the live HTML previews in the Projects tab!"
+          ],
+          "terminology": {
+            "DOM": "Document Object Model \u2014 tree of objects representing HTML elements.",
+            "XSS": "Cross-Site Scripting \u2014 security flaw caused by injecting raw untrusted HTML."
+          },
+          "practiceTask": {
+            "prompt": "Simulate querying a node list for tag `\"li\"` using `.filter()` and print their `textContent`.",
+            "starterCode": "const nodes = [\n  { tag: \"h1\", textContent: \"Menu\" },\n  { tag: \"li\", textContent: \"Home\" },\n  { tag: \"li\", textContent: \"Learn\" }\n];\n// Filter li nodes and log their textContent",
+            "hint": "nodes.filter(n => n.tag === \"li\").forEach(n => console.log(n.textContent));",
+            "expectedOutput": "Home\nLearn",
+            "validationExpression": "",
+            "solutionCode": "const nodes = [\n  { tag: \"h1\", textContent: \"Menu\" },\n  { tag: \"li\", textContent: \"Home\" },\n  { tag: \"li\", textContent: \"Learn\" }\n];\nnodes.filter(n => n.tag === \"li\").forEach(n => console.log(n.textContent));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m11_l1_q",
+            "moduleId": "m11",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which call correctly selects `<div id=\"app\">`?",
+            "codeSnippet": "",
+            "options": [
+              "document.getElementById(\"#app\")",
+              "document.getElementById(\"app\")",
+              "document.querySelector(\"app\")",
+              "window.find(\"#app\")"
+            ],
+            "correctAnswer": "document.getElementById(\"app\")",
+            "arrangeLines": [],
+            "explanation": "getElementById takes the plain ID string without `#`; querySelector takes `#app`."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m11_l2",
+          "moduleId": "m11",
+          "orderIndex": 2,
+          "title": "Updating HTML, CSS, Creating & Removing Elements",
+          "subtitle": "Safe textContent, classList & dynamic DOM builders",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "BROWSER",
+          "introduction": "Learn how web apps add new to-do items, highlight errors, and delete cards dynamically without reloading the page.",
+          "simpleExplanation": "\u2022 **Text**: `el.textContent = \"Safe text\"` (escapes HTML automatically!).\n\u2022 **Styles**: prefer `el.classList.toggle(\"active\")` over lots of `el.style.color = ...`.\n\u2022 **Create/Append**: `document.createElement(\"li\")` -> `list.append(li)`.\n\u2022 **Remove**: `el.remove()`.",
+          "detailedExplanation": "Security rule: **NEVER assign untrusted user input to `innerHTML`**. Attackers can inject `<script>` or `<img onerror=...>` payloads (XSS). Always use `textContent` when displaying plain text.\nWhen adding 100 items at once, build them in a `DocumentFragment` first and append once to minimize browser layout reflows.",
+          "syntax": "const li = document.createElement(\"li\");\nli.textContent = task;\nlist.append(li);",
+          "codeExample": {
+            "title": "Simulating Create / Update / Remove",
+            "code": "const list = [];\nfunction addItem(text) {\n  const el = { tag: \"li\", textContent: text, classes: [] };\n  el.classes.push(\"item\");\n  list.push(el);\n}\naddItem(\"Learn DOM\");\naddItem(\"Build To-Do App\");\nlist[0].classes.push(\"done\");\nconsole.log(\"Items:\", list.map(i => `${i.textContent} [${i.classes.join(\",\")}]`));\nlist.shift(); // mimics el.remove()\nconsole.log(\"Remaining:\", list.length);",
+            "expectedOutput": "Items: [\"Learn DOM [item,done]\", \"Build To-Do App [item]\"]\nRemaining: 1",
+            "lineExplanations": [
+              {
+                "line": "textContent: text",
+                "explanation": "Safely stores text without parsing HTML."
+              },
+              {
+                "line": "classes.push(\"done\")",
+                "explanation": "Mirrors `el.classList.add(\"done\")`."
+              },
+              {
+                "line": "list.shift()",
+                "explanation": "Mirrors removing an element with `el.remove()`."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Building dynamic to-do lists, notifications, shopping cart rows, and modal dialogs."
+          ],
+          "commonMistakes": [
+            "Using `innerHTML` with user-supplied text (major XSS vulnerability).",
+            "Modifying styles inline instead of toggling reusable CSS classes."
+          ],
+          "importantNotes": [
+            "Use `append()` instead of older `appendChild()` when adding text or multiple nodes at once."
+          ],
+          "terminology": {
+            "Reflow": "When the browser recalculates layout geometry after DOM/CSS changes."
+          },
+          "practiceTask": {
+            "prompt": "Write a pure JS helper `escapeHtml(text)` replacing `<` with `&lt;` and `>` with `&gt;` (showing why `textContent` saves you!).",
+            "starterCode": "const escapeHtml = (s) => s.replaceAll(\"<\", \"&lt;\").replaceAll(\">\", \"&gt;\");\nconsole.log(escapeHtml(\"<b>hi</b>\"));",
+            "hint": "Simply run to inspect how raw HTML tags get neutralized!",
+            "expectedOutput": "&lt;b&gt;hi&lt;/b&gt;",
+            "validationExpression": "",
+            "solutionCode": "const escapeHtml = (s) => s.replaceAll(\"<\", \"&lt;\").replaceAll(\">\", \"&gt;\");\nconsole.log(escapeHtml(\"<b>hi</b>\"));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m11_l2_q",
+            "moduleId": "m11",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which property safely inserts plain user text without risking XSS?",
+            "codeSnippet": "",
+            "options": [
+              "innerHTML",
+              "outerHTML",
+              "textContent",
+              "document.write"
+            ],
+            "correctAnswer": "textContent",
+            "arrangeLines": [],
+            "explanation": "`textContent` inserts literal text and never parses HTML tags."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m11_l3",
+          "moduleId": "m11",
+          "orderIndex": 3,
+          "title": "Event Listeners, Bubbling & Event Delegation",
+          "subtitle": "Handling clicks efficiently even on future elements",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "BROWSER",
+          "introduction": "Instead of attaching 500 click listeners to 500 list items, attach ONE listener to their parent!",
+          "simpleExplanation": "Events bubble upward from the clicked child to its parent, then `body`, then `document`. **Event delegation** puts one `addEventListener` on the parent and checks `event.target.closest('.delete-btn')` to see which item was clicked.",
+          "detailedExplanation": "Event flow phases:\n1. **Capturing phase**: travels top-down from `window` -> target.\n2. **Target phase**: hits the exact element clicked.\n3. **Bubbling phase**: rises back up from target -> `window`.\n\nWhy delegation wins:\n\u2022 Less memory (1 listener instead of 1,000).\n\u2022 Works automatically for items added dynamically later!\nCall `event.stopPropagation()` only when you truly want to stop bubbling (overusing it breaks global analytics/dropdown handlers).",
+          "syntax": "list.addEventListener(\"click\", (e) => {\n  const btn = e.target.closest(\".btn\");\n  if (btn) handleClick(btn);\n});",
+          "codeExample": {
+            "title": "Simulating Event Bubbling & Delegation",
+            "code": "const events = [];\nfunction triggerClick(targetClass) {\n  // Bubbling child -> parent -> document\n  const chain = [targetClass, \".todo-list\", \"document\"];\n  for (const node of chain) {\n    if (node === \".todo-list\" && targetClass === \".delete-btn\") {\n      events.push(`Delegated handler caught ${targetClass}`);\n    }\n  }\n}\ntriggerClick(\".delete-btn\");\ntriggerClick(\".label\");\nconsole.log(events);",
+            "expectedOutput": "[\"Delegated handler caught .delete-btn\"]",
+            "lineExplanations": [
+              {
+                "line": "const chain = [targetClass, \".todo-list\", \"document\"];",
+                "explanation": "Models the browser bubbling path upward through ancestor nodes."
+              },
+              {
+                "line": "if (node === \".todo-list\" && targetClass === \".delete-btn\")",
+                "explanation": "Parent listens once and filters by target selector."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Todo lists, data tables with Edit/Delete buttons, navigation menus, drag-and-drop boards."
+          ],
+          "commonMistakes": [
+            "Attaching listeners inside loops for dynamic items that get recreated.",
+            "Forgetting `if (!btn) return;` when using `e.target.closest(...)`."
+          ],
+          "importantNotes": [
+            "`e.currentTarget` is the element the listener is attached to; `e.target` is what was actually clicked."
+          ],
+          "terminology": {
+            "Event Bubbling": "Events propagating upward from the target element through its ancestors.",
+            "Event Delegation": "Handling child events via a single listener on a shared parent."
+          },
+          "practiceTask": {
+            "prompt": "Filter an array of simulated clicks to handle only `\".buy-btn\"` events using delegation logic.",
+            "starterCode": "const clicks = [\".card\", \".buy-btn\", \".title\", \".buy-btn\"];\n// Count how many .buy-btn clicks are handled",
+            "hint": "clicks.filter(c => c === \".buy-btn\").length",
+            "expectedOutput": "2",
+            "validationExpression": "",
+            "solutionCode": "const clicks = [\".card\", \".buy-btn\", \".title\", \".buy-btn\"];\nconsole.log(clicks.filter(c => c === \".buy-btn\").length);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m11_l3_q",
+            "moduleId": "m11",
+            "type": "TRUE_FALSE",
+            "prompt": "Event delegation works for child elements added to the DOM AFTER the listener was attached.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "arrangeLines": [],
+            "explanation": "Because the listener sits on the parent, events from newly added children bubble up to it."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m11_q1",
+          "moduleId": "m11",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which method returns ALL elements matching a CSS selector?",
+          "codeSnippet": "",
+          "options": [
+            "getElementById()",
+            "querySelector()",
+            "querySelectorAll()",
+            "getFirst()"
+          ],
+          "correctAnswer": "querySelectorAll()",
+          "arrangeLines": [],
+          "explanation": "`querySelectorAll()` returns a static NodeList of all matching elements."
+        },
+        {
+          "id": "m11_q2",
+          "moduleId": "m11",
+          "type": "TRUE_FALSE",
+          "prompt": "The DOM (`document`) is built into standalone Node.js and QuickJS by default.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "The DOM is a Browser Web API, not part of core ECMAScript or Node.js."
+        },
+        {
+          "id": "m11_q3",
+          "moduleId": "m11",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which property prevents XSS when inserting user-provided text?",
+          "codeSnippet": "",
+          "options": [
+            "innerHTML",
+            "textContent",
+            "outerHTML",
+            "eval"
+          ],
+          "correctAnswer": "textContent",
+          "arrangeLines": [],
+          "explanation": "textContent renders text literally without parsing HTML."
+        },
+        {
+          "id": "m11_q4",
+          "moduleId": "m11",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What is attaching one listener to a parent element to handle child clicks called?",
+          "codeSnippet": "",
+          "options": [
+            "Event capturing",
+            "Event delegation",
+            "Hoisting",
+            "Currying"
+          ],
+          "correctAnswer": "Event delegation",
+          "arrangeLines": [],
+          "explanation": "Event delegation leverages bubbling for efficiency and dynamic items."
+        },
+        {
+          "id": "m11_q5",
+          "moduleId": "m11",
+          "type": "FIND_ERROR",
+          "prompt": "What is wrong with this browser call?",
+          "codeSnippet": "document.getElementById(\"#header\");",
+          "options": [
+            "Wrong quotes",
+            "Remove `#` when calling getElementById",
+            "Use window.getElementById",
+            "Missing new"
+          ],
+          "correctAnswer": "Remove `#` when calling getElementById",
+          "arrangeLines": [],
+          "explanation": "Pass `\"header\"` instead of `\"#header\"`."
+        },
+        {
+          "id": "m11_q6",
+          "moduleId": "m11",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the DOM property that represents the clicked innermost element.",
+          "codeSnippet": "const clicked = event.___;",
+          "options": [
+            "source",
+            "target",
+            "owner",
+            "parent"
+          ],
+          "correctAnswer": "target",
+          "arrangeLines": [],
+          "explanation": "`event.target` is the element clicked; `event.currentTarget` owns the listener."
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "number": 12,
+      "level": 2,
+      "title": "Events",
+      "subtitle": "Mouse, keyboard, form/input events, event objects & preventDefault",
+      "introduction": "Great apps feel responsive. Learn every major browser event family, inspect the Event object, manage propagation, and intercept form submits safely.",
+      "iconKey": "touch",
+      "estimatedMinutes": 24,
+      "runtimeEnv": "BROWSER",
+      "topicsCovered": [
+        "Mouse events",
+        "Keyboard events",
+        "Form events",
+        "Input events",
+        "Event objects",
+        "Event propagation",
+        "Preventing default behaviour"
+      ],
+      "keyTakeaways": [
+        "Listen with `addEventListener(type, handler)` instead of inline `onclick=` HTML.",
+        "Form `submit` events reload the page unless you call `event.preventDefault()`.",
+        "Use `input` event for instant keystroke updates and `change` after focus leaves/commits.",
+        "Check `event.key` (e.g., `\"Enter\"`, `\"Escape\"`) instead of deprecated `keyCode`."
+      ],
+      "lessons": [
+        {
+          "id": "m12_l1",
+          "moduleId": "m12",
+          "orderIndex": 1,
+          "title": "Mouse, Keyboard, Form & Input Events",
+          "subtitle": "Reacting to every user interaction cleanly",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "BROWSER",
+          "introduction": "Every click, tap, keystroke, and form submission creates an event in the browser.",
+          "simpleExplanation": "\u2022 **Mouse**: `click`, `dblclick`, `mouseenter`, `mouseleave`, `mousemove`.\n\u2022 **Keyboard**: `keydown`, `keyup` (read `event.key` like `\"Enter\"` or `\"Escape\"`).\n\u2022 **Input**: `input` fires on every character typed; `change` fires when committed.\n\u2022 **Form**: `submit`, `focus`, `blur`.",
+          "detailedExplanation": "Always prefer `addEventListener` over `el.onclick = fn` because `addEventListener` lets multiple listeners coexist and accepts options like `{ once: true }` or `{ passive: true }`. Note: For touch/mobile UIs, `pointerdown`/`pointerup` unify mouse, touch, and stylus input nicely.",
+          "syntax": "input.addEventListener(\"input\", (e) => update(e.target.value));",
+          "codeExample": {
+            "title": "Event Dispatcher Simulation",
+            "code": "const listeners = {};\nfunction on(type, fn) {\n  (listeners[type] ??= []).push(fn);\n}\nfunction emit(type, event) {\n  (listeners[type] ?? []).forEach(fn => fn(event));\n}\non(\"keydown\", (e) => {\n  if (e.key === \"Enter\") console.log(\"Submitted search!\");\n});\non(\"input\", (e) => console.log(\"Typing:\", e.target.value));\nemit(\"input\", { target: { value: \"JS\" } });\nemit(\"keydown\", { key: \"Enter\" });",
+            "expectedOutput": "Typing: JS\nSubmitted search!",
+            "lineExplanations": [
+              {
+                "line": "on(type, fn) / emit(type, event)",
+                "explanation": "Implements the exact observer pattern used internally by EventTarget in browsers."
+              },
+              {
+                "line": "if (e.key === \"Enter\")",
+                "explanation": "Uses modern `event.key` instead of deprecated numeric `keyCode`."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Instant search filtering, keyboard shortcuts (Ctrl+K, Esc to close modals), live form validation."
+          ],
+          "commonMistakes": [
+            "Using deprecated `event.keyCode` instead of `event.key`.",
+            "Forgetting `keyup`/`keydown` listeners on `window` should be cleaned up when unmounting views."
+          ],
+          "importantNotes": [
+            "`e.target.value` gives the current text of an `<input>` or `<textarea>`."
+          ],
+          "terminology": {
+            "Observer Pattern": "Objects register listeners to be notified whenever named events fire."
+          },
+          "practiceTask": {
+            "prompt": "Register a handler that prints `\"Escape pressed\"` only when `event.key === \"Escape\"`.",
+            "starterCode": "const handleKey = (e) => {\n  // check e.key === \"Escape\"\n};\nhandleKey({ key: \"a\" });\nhandleKey({ key: \"Escape\" });",
+            "hint": "if (e.key === \"Escape\") console.log(\"Escape pressed\");",
+            "expectedOutput": "Escape pressed",
+            "validationExpression": "",
+            "solutionCode": "const handleKey = (e) => {\n  if (e.key === \"Escape\") console.log(\"Escape pressed\");\n};\nhandleKey({ key: \"a\" });\nhandleKey({ key: \"Escape\" });",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m12_l1_q",
+            "moduleId": "m12",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which property should you check for which key was pressed?",
+            "codeSnippet": "",
+            "options": [
+              "event.keyCode",
+              "event.charNum",
+              "event.key",
+              "event.which"
+            ],
+            "correctAnswer": "event.key",
+            "arrangeLines": [],
+            "explanation": "`event.key` is the modern, readable standard replacing `keyCode`."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m12_l2",
+          "moduleId": "m12",
+          "orderIndex": 2,
+          "title": "Event Objects, Propagation & preventDefault()",
+          "subtitle": "Stopping full-page reloads and steering event flow",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "BROWSER",
+          "introduction": "By default, submitting an HTML `<form>` refreshes the entire web page. One line stops it so JavaScript can handle the data smoothly.",
+          "simpleExplanation": "`event.preventDefault()` cancels the browser's built-in action (like refreshing on form submit or following an `<a>` link). `event.stopPropagation()` stops the event from bubbling up to ancestor elements.",
+          "detailedExplanation": "Never confuse the two!\n\u2022 `preventDefault()` -> stops browser default action (form reload, link jump, right-click menu). Event still bubbles.\n\u2022 `stopPropagation()` -> stops bubbling to parent handlers. Browser default action still happens.\nAlso inspect `event.type`, `event.target`, `event.currentTarget`, and `event.timeStamp` when debugging complex interactions.",
+          "syntax": "form.addEventListener(\"submit\", (e) => {\n  e.preventDefault();\n  handleSubmit();\n});",
+          "codeExample": {
+            "title": "Simulating preventDefault on Form Submit",
+            "code": "function submitForm(event, email) {\n  event.preventDefault();\n  if (!email.includes(\"@\")) {\n    console.log(\"Error: invalid email\");\n    return;\n  }\n  console.log(\"Saved email:\", email);\n}\nlet defaultPrevented = false;\nconst fakeEvent = { preventDefault() { defaultPrevented = true; } };\nsubmitForm(fakeEvent, \"dev@jsacademy.app\");\nconsole.log(\"Page reloaded:\", !defaultPrevented);",
+            "expectedOutput": "Saved email: dev@jsacademy.app\nPage reloaded: false",
+            "lineExplanations": [
+              {
+                "line": "event.preventDefault();",
+                "explanation": "Cancels default form submission refresh."
+              },
+              {
+                "line": "if (!email.includes(\"@\")) return;",
+                "explanation": "Validates inline before saving."
+              },
+              {
+                "line": "Page reloaded: false",
+                "explanation": "Confirms default browser navigation was prevented."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "SPA login/signup forms, custom dropdowns, confirmation links, modal overlays."
+          ],
+          "commonMistakes": [
+            "Calling `stopPropagation()` thinking it stops a form from reloading (it doesn't\u2014call `preventDefault()`!)."
+          ],
+          "importantNotes": [
+            "Attach submit listeners to the `<form>` element, NOT just the submit button click, so Enter key works too!"
+          ],
+          "terminology": {
+            "preventDefault()": "Cancels the browser's default action for that event."
+          },
+          "practiceTask": {
+            "prompt": "Write `onFormSubmit(e, value)` that calls `e.preventDefault()` and logs `\"Submitted: \" + value` if non-empty.",
+            "starterCode": "function onFormSubmit(e, value) {\n  // preventDefault and log if value.trim() is non-empty\n}\nonFormSubmit({ preventDefault() {} }, \"Hello\");",
+            "hint": "Call e.preventDefault(); then if (value.trim()) console.log(\"Submitted: \" + value);",
+            "expectedOutput": "Submitted: Hello",
+            "validationExpression": "",
+            "solutionCode": "function onFormSubmit(e, value) {\n  e.preventDefault();\n  if (value.trim()) console.log(\"Submitted: \" + value);\n}\nonFormSubmit({ preventDefault() {} }, \"Hello\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m12_l2_q",
+            "moduleId": "m12",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which call stops a `<form>` submit from reloading the browser page?",
+            "codeSnippet": "",
+            "options": [
+              "event.stopPropagation()",
+              "event.preventDefault()",
+              "event.cancelBubble()",
+              "return false"
+            ],
+            "correctAnswer": "event.preventDefault()",
+            "arrangeLines": [],
+            "explanation": "preventDefault() cancels the native form navigation."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m12_q1",
+          "moduleId": "m12",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which event fires on every character typed inside an `<input>`?",
+          "codeSnippet": "",
+          "options": [
+            "submit",
+            "blur",
+            "input",
+            "load"
+          ],
+          "correctAnswer": "input",
+          "arrangeLines": [],
+          "explanation": "`input` fires immediately as text changes; `change` fires after blur/commit."
+        },
+        {
+          "id": "m12_q2",
+          "moduleId": "m12",
+          "type": "TRUE_FALSE",
+          "prompt": "`stopPropagation()` prevents a form from reloading the page.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Only `preventDefault()` stops the browser's default form submit behavior."
+        },
+        {
+          "id": "m12_q3",
+          "moduleId": "m12",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Why is attaching `submit` on `<form>` better than `click` on the submit button?",
+          "codeSnippet": "",
+          "options": [
+            "It prevents XSS",
+            "It handles pressing Enter inside inputs too",
+            "It disables CSS",
+            "It runs faster"
+          ],
+          "correctAnswer": "It handles pressing Enter inside inputs too",
+          "arrangeLines": [],
+          "explanation": "Forms submit via both button clicks and the Enter key."
+        },
+        {
+          "id": "m12_q4",
+          "moduleId": "m12",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which phase travels DOWN from `window` to the target element?",
+          "codeSnippet": "",
+          "options": [
+            "Bubbling phase",
+            "Capturing phase",
+            "Idle phase",
+            "Hoisting phase"
+          ],
+          "correctAnswer": "Capturing phase",
+          "arrangeLines": [],
+          "explanation": "Capturing goes down; bubbling rises back up."
+        },
+        {
+          "id": "m12_q5",
+          "moduleId": "m12",
+          "type": "FIND_ERROR",
+          "prompt": "What deprecated API should be replaced?",
+          "codeSnippet": "if (e.keyCode === 13) submit();",
+          "options": [
+            "Use e.target",
+            "Use `e.key === \"Enter\"` instead of `keyCode`",
+            "Missing break",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Use `e.key === \"Enter\"` instead of `keyCode`",
+          "arrangeLines": [],
+          "explanation": "`event.keyCode` is deprecated in modern browsers."
+        },
+        {
+          "id": "m12_q6",
+          "moduleId": "m12",
+          "type": "FILL_BLANK",
+          "prompt": "Complete the standard listener registration method.",
+          "codeSnippet": "btn.___(\"click\", handler);",
+          "options": [
+            "onEvent",
+            "addEventListener",
+            "attachEvent",
+            "watch"
+          ],
+          "correctAnswer": "addEventListener",
+          "arrangeLines": [],
+          "explanation": "`element.addEventListener(type, handler)` is the standard API."
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "number": 13,
+      "level": 2,
+      "title": "Asynchronous JavaScript",
+      "subtitle": "Timers, Promises, async/await, Event Loop, microtasks & macrotasks",
+      "introduction": "JavaScript stays fast and responsive even while waiting on timers, network calls, or disk I/O\u2014thanks to Promises, `async`/`await`, and the Event Loop.",
+      "iconKey": "async",
+      "estimatedMinutes": 36,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Synchronous vs asynchronous",
+        "setTimeout",
+        "setInterval",
+        "Callbacks",
+        "Callback hell",
+        "Promises",
+        "Promise chaining",
+        "async and await",
+        "try and catch",
+        "Event loop",
+        "Microtasks and macrotasks"
+      ],
+      "keyTakeaways": [
+        "Promises have 3 states: pending, fulfilled, or rejected.",
+        "`async`/`await` builds cleaner syntax directly on top of Promises\u2014wrap `await` in `try/catch`.",
+        "Microtasks (`Promise.then`, `queueMicrotask`) ALWAYS run before the next macrotask (`setTimeout`).",
+        "Use `Promise.all([...])` to run independent async tasks concurrently."
+      ],
+      "lessons": [
+        {
+          "id": "m13_l1",
+          "moduleId": "m13",
+          "orderIndex": 1,
+          "title": "Sync vs Async, Timers & Callback Hell",
+          "subtitle": "Why JS doesn't freeze while waiting",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Synchronous code runs line by line, waiting for each line to finish. Asynchronous code starts slow work (timers, HTTP requests) and continues immediately!",
+          "simpleExplanation": "`setTimeout(fn, ms)` runs `fn` once after a delay. `setInterval(fn, ms)` repeats until you call `clearInterval(id)`. Nesting many async callbacks inside each other creates the infamous pyramid called **Callback Hell**\u2014which Promises solve cleanly.",
+          "detailedExplanation": "Always save the timer ID returned by `setTimeout`/`setInterval` if you might need to cancel it (e.g., when a user navigates away). Note: JS Academy's QuickJS sandbox caps `setTimeout` delays safely and stops `setInterval` after 20 ticks so exercises finish cleanly.",
+          "syntax": "const id = setTimeout(() => console.log(\"Later!\"), 50);\nclearTimeout(id);",
+          "codeExample": {
+            "title": "Non-Blocking setTimeout Execution",
+            "code": "console.log(\"1: Start\");\nsetTimeout(() => {\n  console.log(\"3: Timer fired\");\n}, 20);\nconsole.log(\"2: End of sync code\");",
+            "expectedOutput": "1: Start\n2: End of sync code\n3: Timer fired",
+            "lineExplanations": [
+              {
+                "line": "console.log(\"1: Start\");",
+                "explanation": "Runs synchronously first."
+              },
+              {
+                "line": "setTimeout(..., 20);",
+                "explanation": "Schedules the callback without pausing execution."
+              },
+              {
+                "line": "console.log(\"2: End of sync code\");",
+                "explanation": "Runs immediately before the timer fires!"
+              },
+              {
+                "line": "console.log(\"3: Timer fired\");",
+                "explanation": "Runs once the timer finishes and the call stack is free."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Debouncing search input, auto-save timers, polling status, animations."
+          ],
+          "commonMistakes": [
+            "Expecting `setTimeout(fn, 0)` to run synchronously before the next line.",
+            "Forgetting `clearInterval(id)` causing memory leaks."
+          ],
+          "importantNotes": [
+            "`setTimeout(fn, ms)` means 'at LEAST ms milliseconds later', not an exact real-time guarantee."
+          ],
+          "terminology": {
+            "Non-Blocking": "Continuing other work while waiting for a slow operation to finish."
+          },
+          "practiceTask": {
+            "prompt": "Log `\"A\"`, schedule `\"C\"` via `setTimeout(..., 10)`, and immediately log `\"B\"`.",
+            "starterCode": "console.log(\"A\");\n// schedule C\nconsole.log(\"B\");",
+            "hint": "setTimeout(() => console.log(\"C\"), 10);",
+            "expectedOutput": "A\nB\nC",
+            "validationExpression": "",
+            "solutionCode": "console.log(\"A\");\nsetTimeout(() => console.log(\"C\"), 10);\nconsole.log(\"B\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m13_l1_q",
+            "moduleId": "m13",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What order do these lines print?",
+            "codeSnippet": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
+            "options": [
+              "A\nB\nC",
+              "A\nC\nB",
+              "B\nA\nC",
+              "C\nA\nB"
+            ],
+            "correctAnswer": "A\nC\nB",
+            "arrangeLines": [],
+            "explanation": "Synchronous code runs first; the setTimeout callback runs after."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m13_l2",
+          "moduleId": "m13",
+          "orderIndex": 2,
+          "title": "Promises, Chaining & async/await with try/catch",
+          "subtitle": "Writing readable async code with proper error handling",
+          "estimatedMinutes": 11,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Promises replaced messy nested callbacks with flat chains\u2014and `async`/`await` made async code read almost like normal synchronous lines!",
+          "simpleExplanation": "A **Promise** represents a future value (`pending` -> `fulfilled` or `rejected`). Chain `.then()` for success and `.catch()` for errors\u2014or mark a function `async` and use `await` inside `try { ... } catch (err) { ... }`.",
+          "detailedExplanation": "Concurrency tip: If two async operations don't depend on each other, don't `await` them one-by-one! Start both together with `const [a, b] = await Promise.all([taskA(), taskB()]);` (or `Promise.allSettled()` if you want partial successes even when one fails).",
+          "syntax": "async function load() {\n  try {\n    const data = await fetchMock();\n    return data;\n  } catch (err) {\n    console.error(err.message);\n  }\n}",
+          "codeExample": {
+            "title": "Promise Chain & async/await",
+            "code": "const doubleAsync = (n) => Promise.resolve(n * 2);\n\nasync function run() {\n  try {\n    const first = await doubleAsync(5);\n    const both = await Promise.all([doubleAsync(first), doubleAsync(3)]);\n    console.log(\"First:\", first, \"Both:\", both);\n  } catch (err) {\n    console.log(\"Caught:\", err.message);\n  }\n}\nrun();",
+            "expectedOutput": "First: 10 Both: [20, 6]",
+            "lineExplanations": [
+              {
+                "line": "Promise.resolve(n * 2)",
+                "explanation": "Creates an immediately fulfilled Promise."
+              },
+              {
+                "line": "await doubleAsync(5)",
+                "explanation": "Pauses `run()` until the Promise fulfills with 10."
+              },
+              {
+                "line": "Promise.all([...])",
+                "explanation": "Runs both Promises concurrently and waits for both results."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Fetching REST APIs, reading files in Node.js, database queries, parallel uploads."
+          ],
+          "commonMistakes": [
+            "Forgetting `await` (you get `[object Promise]` instead of the value!).",
+            "Using `await` without `try/catch`, leaving rejections unhandled."
+          ],
+          "importantNotes": [
+            "Every `async` function automatically wraps its return value inside a Promise."
+          ],
+          "terminology": {
+            "Promise": "An object representing the eventual completion or failure of an async operation."
+          },
+          "practiceTask": {
+            "prompt": "Create an `async function greet()` that awaits `Promise.resolve(\"Async Ready!\")` and logs the value.",
+            "starterCode": "async function greet() {\n  // await Promise.resolve(\"Async Ready!\") and log it\n}\ngreet();",
+            "hint": "const msg = await Promise.resolve(\"Async Ready!\"); console.log(msg);",
+            "expectedOutput": "Async Ready!",
+            "validationExpression": "",
+            "solutionCode": "async function greet() {\n  const msg = await Promise.resolve(\"Async Ready!\");\n  console.log(msg);\n}\ngreet();",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m13_l2_q",
+            "moduleId": "m13",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "What are the three states of a JavaScript Promise?",
+            "codeSnippet": "",
+            "options": [
+              "start, running, done",
+              "pending, fulfilled, rejected",
+              "open, closed, error",
+              "sync, async, idle"
+            ],
+            "correctAnswer": "pending, fulfilled, rejected",
+            "arrangeLines": [],
+            "explanation": "Once fulfilled or rejected, a Promise is settled and cannot change state again."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m13_l3",
+          "moduleId": "m13",
+          "orderIndex": 3,
+          "title": "Event Loop, Microtasks & Macrotasks",
+          "subtitle": "The exact priority order JavaScript executes async work",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Classic interview question: if BOTH `setTimeout(..., 0)` AND `Promise.resolve().then(...)` are ready, which runs first? Always the Promise!",
+          "simpleExplanation": "When the Call Stack finishes synchronous code, the **Event Loop** drains **ALL microtasks** (`Promise.then`, `queueMicrotask`, `await` continuations) BEFORE picking the next **macrotask** (`setTimeout`, `setInterval`, UI events).",
+          "detailedExplanation": "Exact tick order:\n1. Run all synchronous code on the Call Stack.\n2. Drain the entire **Microtask Queue** (including new microtasks queued by microtasks!).\n3. Run one task from the **Macrotask Queue** (e.g., `setTimeout`).\n4. Repeat steps 2\u20133.\nUnderstanding this prevents subtle UI timing bugs and explains why heavy synchronous loops starve timers and clicks.",
+          "syntax": "console.log(\"sync\");\nsetTimeout(() => console.log(\"macro\"), 0);\nPromise.resolve().then(() => console.log(\"micro\"));",
+          "codeExample": {
+            "title": "Microtask vs Macrotask Order",
+            "code": "console.log(\"1: sync start\");\nsetTimeout(() => console.log(\"4: macrotask (setTimeout)\"), 0);\nPromise.resolve().then(() => console.log(\"3: microtask (Promise)\"));\nqueueMicrotask(() => console.log(\"3b: microtask (queueMicrotask)\"));\nconsole.log(\"2: sync end\");",
+            "expectedOutput": "1: sync start\n2: sync end\n3: microtask (Promise)\n3b: microtask (queueMicrotask)\n4: macrotask (setTimeout)",
+            "lineExplanations": [
+              {
+                "line": "1: sync start / 2: sync end",
+                "explanation": "Synchronous code always runs first."
+              },
+              {
+                "line": "Promise.then & queueMicrotask",
+                "explanation": "Both enter the high-priority Microtask Queue and drain completely next."
+              },
+              {
+                "line": "setTimeout(..., 0)",
+                "explanation": "Enters the Macrotask Queue and runs only after microtasks finish."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Debugging UI paint timing, writing responsive schedulers, acing JS interviews."
+          ],
+          "commonMistakes": [
+            "Assuming `setTimeout(fn, 0)` runs ahead of a resolved Promise."
+          ],
+          "importantNotes": [
+            "Infinite microtask recursion starves the event loop completely!"
+          ],
+          "terminology": {
+            "Microtask": "High-priority async job (Promise callbacks, queueMicrotask).",
+            "Macrotask": "Standard queued task (setTimeout, setInterval, I/O, UI events)."
+          },
+          "practiceTask": {
+            "prompt": "Predict and run the order of `sync`, `timeout`, and `promise` logs.",
+            "starterCode": "setTimeout(() => console.log(\"timeout\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+            "hint": "Press Run and verify sync -> promise -> timeout!",
+            "expectedOutput": "sync\npromise\ntimeout",
+            "validationExpression": "",
+            "solutionCode": "setTimeout(() => console.log(\"timeout\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m13_l3_q",
+            "moduleId": "m13",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "Which prints first after `sync`?",
+            "codeSnippet": "setTimeout(() => console.log(\"macro\"), 0);\nPromise.resolve().then(() => console.log(\"micro\"));\nconsole.log(\"sync\");",
+            "options": [
+              "macro",
+              "micro",
+              "Random order",
+              "Error"
+            ],
+            "correctAnswer": "micro",
+            "arrangeLines": [],
+            "explanation": "Microtasks (Promises) always run before macrotasks (setTimeout)."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m13_q1",
+          "moduleId": "m13",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which runs immediately AFTER synchronous code finishes?",
+          "codeSnippet": "",
+          "options": [
+            "Macrotask Queue (setTimeout)",
+            "Microtask Queue (Promises)",
+            "Garbage Collector",
+            "setInterval"
+          ],
+          "correctAnswer": "Microtask Queue (Promises)",
+          "arrangeLines": [],
+          "explanation": "The Event Loop drains all microtasks before running the next macrotask."
+        },
+        {
+          "id": "m13_q2",
+          "moduleId": "m13",
+          "type": "TRUE_FALSE",
+          "prompt": "Every `async` function returns a Promise.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Even returning a plain number from an `async` function wraps it in a resolved Promise."
+        },
+        {
+          "id": "m13_q3",
+          "moduleId": "m13",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "How do you run multiple independent Promises in parallel?",
+          "codeSnippet": "",
+          "options": [
+            "await p1; await p2;",
+            "Promise.all([p1, p2])",
+            "Promise.sync()",
+            "setInterval()"
+          ],
+          "correctAnswer": "Promise.all([p1, p2])",
+          "arrangeLines": [],
+          "explanation": "Promise.all awaits all Promises concurrently and rejects if any fails."
+        },
+        {
+          "id": "m13_q4",
+          "moduleId": "m13",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does `typeof (async () => 1)()` return?",
+          "codeSnippet": "console.log(typeof (async () => 1)());",
+          "options": [
+            "number",
+            "promise",
+            "object",
+            "undefined"
+          ],
+          "correctAnswer": "object",
+          "arrangeLines": [],
+          "explanation": "Calling an async function returns a Promise object."
+        },
+        {
+          "id": "m13_q5",
+          "moduleId": "m13",
+          "type": "FIND_ERROR",
+          "prompt": "What happens when `await` is forgotten here?",
+          "codeSnippet": "const getData = async () => \"ok\";\nconsole.log(getData());",
+          "options": [
+            "SyntaxError",
+            "Logs a Promise object instead of \"ok\"",
+            "TypeError",
+            "Prints null"
+          ],
+          "correctAnswer": "Logs a Promise object instead of \"ok\"",
+          "arrangeLines": [],
+          "explanation": "Without `await`, `getData()` returns the pending/resolved Promise itself."
+        },
+        {
+          "id": "m13_q6",
+          "moduleId": "m13",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the keyword that pauses an `async` function until a Promise settles.",
+          "codeSnippet": "const data = ___ fetchUser();",
+          "options": [
+            "wait",
+            "await",
+            "yield",
+            "pause"
+          ],
+          "correctAnswer": "await",
+          "arrangeLines": [],
+          "explanation": "`await` unwraps a Promise's resolved value (or throws on rejection)."
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "number": 14,
+      "level": 2,
+      "title": "Error Handling",
+      "subtitle": "Error types, try/catch/finally, throw, custom errors & debugging",
+      "introduction": "Bugs happen to every developer\u2014what separates pros is handling failures gracefully and diagnosing root causes fast.",
+      "iconKey": "bug",
+      "estimatedMinutes": 24,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Syntax errors",
+        "Runtime errors",
+        "Logical errors",
+        "try and catch",
+        "finally",
+        "throw",
+        "Custom errors",
+        "Debugging techniques"
+      ],
+      "keyTakeaways": [
+        "3 bug classes: Syntax (won't parse), Runtime (crashes while running), Logical (runs but wrong answer).",
+        "`finally` always executes whether an error occurred or not\u2014ideal for cleanup.",
+        "Throw `new Error(...)` or custom `class ValidationError extends Error` for structured recovery."
+      ],
+      "lessons": [
+        {
+          "id": "m14_l1",
+          "moduleId": "m14",
+          "orderIndex": 1,
+          "title": "Syntax, Runtime, Logical Errors & try/catch/finally",
+          "subtitle": "Catching crashes safely without hiding real bugs",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Trying to `JSON.parse()` corrupt text crashes your whole script\u2014unless you guard it with `try/catch`!",
+          "simpleExplanation": "\u2022 **SyntaxError**: invalid grammar (`const x = ;`).\n\u2022 **Runtime Error**: valid syntax that fails while running (`TypeError`, `ReferenceError`).\n\u2022 **Logical Error**: no crash, just wrong result (e.g., `+` instead of `*`).\nWrap risky operations in `try { ... } catch (err) { ... } finally { ... }`.",
+          "detailedExplanation": "Only wrap code that can genuinely fail outside your control (JSON parsing, network/API calls, storage quotas). Do NOT swallow errors silently with an empty `catch {}`\u2014always log context or surface a clear message to the user! `finally` runs regardless of success, failure, or `return`, making it perfect for hiding loading spinners or releasing locks.",
+          "syntax": "try {\n  JSON.parse(badText);\n} catch (err) {\n  console.error(err.name, err.message);\n} finally {\n  cleanup();\n}",
+          "codeExample": {
+            "title": "Guarding JSON.parse with try/catch/finally",
+            "code": "function safeParse(text) {\n  try {\n    return JSON.parse(text);\n  } catch (err) {\n    console.log(\"Handled:\", err.name);\n    return null;\n  } finally {\n    console.log(\"Parse finished\");\n  }\n}\nconsole.log(\"Valid:\", safeParse('{\"ok\":true}'));\nconsole.log(\"Broken:\", safeParse(\"{bad json\"));",
+            "expectedOutput": "Parse finished\nValid: { ok: true }\nHandled: SyntaxError\nParse finished\nBroken: null",
+            "lineExplanations": [
+              {
+                "line": "JSON.parse(\"{bad json\")",
+                "explanation": "Throws a SyntaxError at runtime because JSON requires quoted keys."
+              },
+              {
+                "line": "catch (err)",
+                "explanation": "Catches the error and safely returns `null`."
+              },
+              {
+                "line": "finally",
+                "explanation": "Executes on BOTH valid and invalid inputs, even before `return` hands back the value."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Safe JSON/config parsing, fallback UIs, closing database/file handles."
+          ],
+          "commonMistakes": [
+            "Swallowing exceptions inside an empty `catch (e) {}`.",
+            "Assuming `try/catch` catches syntax errors in the same file before parsing."
+          ],
+          "importantNotes": [
+            "Every Error object has `err.name`, `err.message`, and `err.stack`."
+          ],
+          "terminology": {
+            "Logical Error": "Code runs with zero exceptions but produces the wrong output."
+          },
+          "practiceTask": {
+            "prompt": "Wrap `JSON.parse(\"invalid\")` in `try/catch` and print `\"Fallback\"` in `catch` and `\"Done\"` in `finally`.",
+            "starterCode": "try {\n  JSON.parse(\"invalid\");\n} catch (e) {\n  // log Fallback\n} finally {\n  // log Done\n}",
+            "hint": "console.log(\"Fallback\"); in catch and console.log(\"Done\"); in finally.",
+            "expectedOutput": "Fallback\nDone",
+            "validationExpression": "",
+            "solutionCode": "try {\n  JSON.parse(\"invalid\");\n} catch (e) {\n  console.log(\"Fallback\");\n} finally {\n  console.log(\"Done\");\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m14_l1_q",
+            "moduleId": "m14",
+            "type": "TRUE_FALSE",
+            "prompt": "The `finally` block runs even when the `try` block returns a value.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "True",
+            "arrangeLines": [],
+            "explanation": "`finally` always runs before control leaves the try/catch statement."
+          },
+          "xpReward": 60
+        },
+        {
+          "id": "m14_l2",
+          "moduleId": "m14",
+          "orderIndex": 2,
+          "title": "throw, Custom Error Classes & Debugging",
+          "subtitle": "Fail loudly with clear domain errors and find bugs fast",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "When a caller passes a negative age or empty password, throwing a descriptive custom error stops bugs immediately at the source.",
+          "simpleExplanation": "Use `throw new Error(\"reason\")` to signal invalid state. Extend `Error` (`class ValidationError extends Error`) so callers can check `err instanceof ValidationError`.",
+          "detailedExplanation": "Debugging toolkit:\n1. Reproduce the smallest failing case.\n2. Read error type, message, and line number carefully.\n3. Inspect types & values (`console.log({ x, type: typeof x })`, `console.table()`).\n4. Use `debugger;` / DevTools breakpoints in browsers & VS Code.\n5. Check assumptions one line at a time (binary search commenting).",
+          "syntax": "class ValidationError extends Error {\n  constructor(msg) {\n    super(msg);\n    this.name = \"ValidationError\";\n  }\n}",
+          "codeExample": {
+            "title": "Custom ValidationError Class",
+            "code": "class ValidationError extends Error {\n  constructor(message) {\n    super(message);\n    this.name = \"ValidationError\";\n  }\n}\nfunction divide(a, b) {\n  if (b === 0) throw new ValidationError(\"Cannot divide by zero\");\n  return a / b;\n}\ntry {\n  console.log(divide(10, 0));\n} catch (err) {\n  console.log(err instanceof ValidationError, err.name + \":\", err.message);\n}",
+            "expectedOutput": "true ValidationError: Cannot divide by zero",
+            "lineExplanations": [
+              {
+                "line": "class ValidationError extends Error",
+                "explanation": "Inherits stack traces and Error behavior."
+              },
+              {
+                "line": "super(message); this.name = \"ValidationError\";",
+                "explanation": "Sets the message and readable error name."
+              },
+              {
+                "line": "err instanceof ValidationError",
+                "explanation": "Lets callers handle domain errors differently from unexpected bugs."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "API input validation, auth checks (`AuthError`), payment failures, graceful retries."
+          ],
+          "commonMistakes": [
+            "Throwing plain strings (`throw \"bad\"`) instead of `Error` objects (loses stack trace!)."
+          ],
+          "importantNotes": [
+            "Re-throw unexpected errors inside `catch` if you don't know how to recover from them."
+          ],
+          "terminology": {
+            "Stack Trace": "The list of active function calls leading up to where an error occurred."
+          },
+          "practiceTask": {
+            "prompt": "Write `checkAge(age)` that throws `new Error(\"Too young\")` if `age < 18`, catch it for `checkAge(15)`, and log `err.message`.",
+            "starterCode": "function checkAge(age) {\n  if (age < 18) throw new Error(\"Too young\");\n  return \"OK\";\n}\ntry {\n  checkAge(15);\n} catch (err) {\n  // log err.message\n}",
+            "hint": "console.log(err.message);",
+            "expectedOutput": "Too young",
+            "validationExpression": "",
+            "solutionCode": "function checkAge(age) {\n  if (age < 18) throw new Error(\"Too young\");\n  return \"OK\";\n}\ntry {\n  checkAge(15);\n} catch (err) {\n  console.log(err.message);\n}",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m14_l2_q",
+            "moduleId": "m14",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Why should you throw `new Error(\"msg\")` instead of a plain string?",
+            "codeSnippet": "",
+            "options": [
+              "Strings are slower",
+              "Error objects preserve stack traces and standard `name`/`message` fields",
+              "throw only accepts objects",
+              "Strings trigger SyntaxError"
+            ],
+            "correctAnswer": "Error objects preserve stack traces and standard `name`/`message` fields",
+            "arrangeLines": [],
+            "explanation": "Plain strings lose stack traces and fail `instanceof Error` checks."
+          },
+          "xpReward": 60
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m14_q1",
+          "moduleId": "m14",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Code runs without crashing but outputs `2 + 2 = 5`. What error type is this?",
+          "codeSnippet": "",
+          "options": [
+            "Syntax error",
+            "Runtime error",
+            "Logical error",
+            "Range error"
+          ],
+          "correctAnswer": "Logical error",
+          "arrangeLines": [],
+          "explanation": "Logical errors produce wrong answers without throwing exceptions."
+        },
+        {
+          "id": "m14_q2",
+          "moduleId": "m14",
+          "type": "TRUE_FALSE",
+          "prompt": "The `finally` block runs whether or not an error was thrown.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "`finally` always runs for guaranteed cleanup."
+        },
+        {
+          "id": "m14_q3",
+          "moduleId": "m14",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "try {\n  throw new Error(\"boom\");\n} catch {\n  console.log(\"caught\");\n} finally {\n  console.log(\"done\");\n}",
+          "options": [
+            "ok\ndone",
+            "caught\ndone",
+            "caught",
+            "Error"
+          ],
+          "correctAnswer": "caught\ndone",
+          "arrangeLines": [],
+          "explanation": "throw jumps to catch, then finally executes."
+        },
+        {
+          "id": "m14_q4",
+          "moduleId": "m14",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which method must a custom error constructor call before setting `this.name`?",
+          "codeSnippet": "",
+          "options": [
+            "init()",
+            "super(message)",
+            "this.call()",
+            "new Error()"
+          ],
+          "correctAnswer": "super(message)",
+          "arrangeLines": [],
+          "explanation": "Subclasses in JS must call `super()` before referencing `this`."
+        },
+        {
+          "id": "m14_q5",
+          "moduleId": "m14",
+          "type": "FIND_ERROR",
+          "prompt": "What practice makes debugging harder here?",
+          "codeSnippet": "try { JSON.parse(data); } catch (e) {}",
+          "options": [
+            "parse needs let",
+            "Swallowing the error silently in an empty catch",
+            "try needs finally",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Swallowing the error silently in an empty catch",
+          "arrangeLines": [],
+          "explanation": "Always log or handle errors meaningfully."
+        },
+        {
+          "id": "m14_q6",
+          "moduleId": "m14",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the keyword used to raise a custom error.",
+          "codeSnippet": "if (n < 0) ___ new RangeError(\"Must be positive\");",
+          "options": [
+            "raise",
+            "throw",
+            "emit",
+            "error"
+          ],
+          "correctAnswer": "throw",
+          "arrangeLines": [],
+          "explanation": "`throw` raises an exception to the nearest enclosing `catch`."
+        }
+      ]
+    }
+  ]
+}

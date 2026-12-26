@@ -1,0 +1,1434 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "m15",
+      "number": 15,
+      "level": 3,
+      "title": "Modern JavaScript (ES6+)",
+      "subtitle": "Enhanced literals, destructuring, spread/rest, classes, ?. & ??",
+      "introduction": "ES6 (ES2015) and later releases transformed JavaScript into an expressive, clean, modern language. Learn the idioms every professional codebase uses daily.",
+      "iconKey": "sparkles",
+      "estimatedMinutes": 28,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "let and const",
+        "Arrow functions",
+        "Template literals",
+        "Destructuring",
+        "Spread and rest",
+        "Modules",
+        "Classes",
+        "Enhanced object literals",
+        "Optional chaining",
+        "Nullish coalescing"
+      ],
+      "keyTakeaways": [
+        "Shorthand properties (`{ name }`), method shorthand (`save() {}`), and computed keys (`{ [id]: val }`) eliminate boilerplate.",
+        "Combine destructuring + renaming + defaults (`const { title: heading = \"Untitled\" } = doc`).",
+        "Use spread (`...`) for immutable updates; rest (`...`) to collect extras.",
+        "Combine `?.` and `??` to read deeply nested API JSON safely."
+      ],
+      "lessons": [
+        {
+          "id": "m15_l1",
+          "moduleId": "m15",
+          "orderIndex": 1,
+          "title": "Enhanced Object Literals, Destructuring & Spread/Rest",
+          "subtitle": "Write half the code with twice the clarity",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Modern JS eliminates repetitive `x: x` assignments and verbose temporary variables.",
+          "simpleExplanation": "When a variable name matches the object key, write `{ name, age }` instead of `{ name: name, age: age }`. Use `[dynamicKey]: value` for computed property names, and destructure arrays/objects cleanly with defaults and renaming.",
+          "detailedExplanation": "Combining ES6+ features turns 12 lines of ES5 into 3 crystal-clear lines. Notice you can destructure right inside function parameters (`function render({ title, count = 0 })`), making required inputs self-documenting! Spread (`...`) works on arrays, objects, and function calls; Rest (`...`) collects remaining values in destructuring or parameters.",
+          "syntax": "const key = \"role\";\nconst user = { name, [key]: \"pro\", greet() {} };",
+          "codeExample": {
+            "title": "Modern ES6+ Syntax Showcase",
+            "code": "const name = \"Nia\";\nconst dynKey = \"track\";\nconst learner = {\n  name,\n  [dynKey]: \"ES6+\",\n  badge() { return `${this.name} (${this[dynKey]})`; }\n};\nconst { name: displayName, level = 1, ...meta } = learner;\nconsole.log(displayName, level, Object.keys(meta));\nconsole.log(learner.badge());\nconst [first, ...others] = [10, 20, 30, 40];\nconsole.log(\"first:\", first, \"others:\", others);",
+            "expectedOutput": "Nia 1 [\"track\", \"badge\"]\nNia (ES6+)\nfirst: 10 others: [20, 30, 40]",
+            "lineExplanations": [
+              {
+                "line": "name, [dynKey]: \"ES6+\"",
+                "explanation": "Property shorthand + computed property key."
+              },
+              {
+                "line": "const { name: displayName, level = 1, ...meta }",
+                "explanation": "Renames `name`, supplies default for `level`, collects rest into `meta`."
+              },
+              {
+                "line": "const [first, ...others] = [...]",
+                "explanation": "Array destructuring with rest element."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "React props destructuring, Redux immutable reducers, clean API request builders."
+          ],
+          "commonMistakes": [
+            "Putting a rest element (`...rest`) anywhere except LAST in destructuring."
+          ],
+          "importantNotes": [
+            "ES2023+ keeps adding helpful non-mutating methods: `toSorted`, `toReversed`, `with`, `Object.groupBy`."
+          ],
+          "terminology": {
+            "Computed Property": "Using `[expression]` as an object key determined at runtime."
+          },
+          "practiceTask": {
+            "prompt": "Create an object using shorthand for `const lang = \"JS\"` and computed key `[prop]` where `const prop = \"score\"` with value `100`.",
+            "starterCode": "const lang = \"JS\";\nconst prop = \"score\";\n// build obj and log it",
+            "hint": "const obj = { lang, [prop]: 100 }; console.log(obj);",
+            "expectedOutput": "{ lang: \"JS\", score: 100 }",
+            "validationExpression": "",
+            "solutionCode": "const lang = \"JS\";\nconst prop = \"score\";\nconst obj = { lang, [prop]: 100 };\nconsole.log(obj);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m15_l1_q",
+            "moduleId": "m15",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `const [a, ...b] = [1, 2, 3]; console.log(b);` print?",
+            "codeSnippet": "const [a, ...b] = [1, 2, 3];\nconsole.log(b);",
+            "options": [
+              "2",
+              "[2, 3]",
+              "[1, 2]",
+              "undefined"
+            ],
+            "correctAnswer": "[2, 3]",
+            "arrangeLines": [],
+            "explanation": "Rest element collects remaining array items into a new array."
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m15_l2",
+          "moduleId": "m15",
+          "orderIndex": 2,
+          "title": "ES6 Classes, Modules, ?. & ?? in Real Apps",
+          "subtitle": "Putting modern JavaScript features together cleanly",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Classes, ES modules, optional chaining, and nullish coalescing form the backbone of modern web and Node.js apps.",
+          "simpleExplanation": "Use `let`/`const`, arrow functions, template literals, `class` blueprints, `import`/`export` modules, `?.` safe access, and `??` exact nullish defaults together for maintainable production code.",
+          "detailedExplanation": "Notice how readable modern config loading is: `const timeout = cfg?.network?.timeoutMs ?? 3000;`. Even when `cfg` is `{}` or `timeoutMs` is `0`, behavior is exact and never throws `TypeError: Cannot read properties of undefined`. ES6+ also added `Map`, `Set`, `Symbol`, `BigInt`, Promises, `async`/`await`, and numeric separators (`1_000_000`).",
+          "syntax": "const retries = cfg?.api?.retries ?? 3;",
+          "codeExample": {
+            "title": "Combining Modern ES6+ Features",
+            "code": "class Task {\n  constructor(title, done = false) {\n    this.title = title;\n    this.done = done;\n  }\n  label = () => `${this.done ? \"[x]\" : \"[ ]\"} ${this.title}`;\n}\nconst t = new Task(\"Learn ES6+\", true);\nconst cfg = { retries: 0 };\nconst budget = 1_000_000;\nconsole.log(t.label());\nconsole.log(\"Retries:\", cfg?.retries ?? 3, \"Budget:\", budget);",
+            "expectedOutput": "[x] Learn ES6+\nRetries: 0 Budget: 1000000",
+            "lineExplanations": [
+              {
+                "line": "class Task { ... label = () => ... }",
+                "explanation": "ES6 class with modern class field arrow method bound to instance."
+              },
+              {
+                "line": "1_000_000",
+                "explanation": "Numeric separator makes large literals readable\u2014ignored at runtime."
+              },
+              {
+                "line": "cfg?.retries ?? 3",
+                "explanation": "Safely keeps 0 instead of replacing it with 3."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Configuration parsing, clean domain models, readable large numbers (`1_000_000`), modular apps."
+          ],
+          "commonMistakes": [
+            "Mixing `??` and `||` without parentheses (SyntaxError)."
+          ],
+          "importantNotes": [
+            "Use `Set` to deduplicate arrays in one line: `[...new Set(arr)]`."
+          ],
+          "terminology": {
+            "Numeric Separator": "Underscores inside number literals (like `1_000`) for human readability."
+          },
+          "practiceTask": {
+            "prompt": "Deduplicate `[1, 2, 2, 3, 3, 3]` using `Set` and spread syntax, then log the array.",
+            "starterCode": "const raw = [1, 2, 2, 3, 3, 3];\n// deduplicate using [...new Set(raw)]",
+            "hint": "console.log([...new Set(raw)]);",
+            "expectedOutput": "[1, 2, 3]",
+            "validationExpression": "",
+            "solutionCode": "const raw = [1, 2, 2, 3, 3, 3];\nconsole.log([...new Set(raw)]);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m15_l2_q",
+            "moduleId": "m15",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which one-liner removes duplicate values from array `arr`?",
+            "codeSnippet": "",
+            "options": [
+              "arr.unique()",
+              "[...new Set(arr)]",
+              "Object.keys(arr)",
+              "arr.filter(Boolean)"
+            ],
+            "correctAnswer": "[...new Set(arr)]",
+            "arrangeLines": [],
+            "explanation": "A `Set` stores only unique values; spreading converts it back to an array."
+          },
+          "xpReward": 70
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m15_q1",
+          "moduleId": "m15",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "How do you rename `title` to `heading` while destructuring `doc`?",
+          "codeSnippet": "",
+          "options": [
+            "const { heading: title } = doc;",
+            "const { title: heading } = doc;",
+            "const { title as heading } = doc;",
+            "const title = heading.doc;"
+          ],
+          "correctAnswer": "const { title: heading } = doc;",
+          "arrangeLines": [],
+          "explanation": "Left side is the original key; right side is the new local variable name."
+        },
+        {
+          "id": "m15_q2",
+          "moduleId": "m15",
+          "type": "PREDICT_OUTPUT",
+          "prompt": "What does this print?",
+          "codeSnippet": "console.log(1_000);",
+          "options": [
+            "1_000",
+            "1000",
+            "SyntaxError",
+            "NaN"
+          ],
+          "correctAnswer": "1000",
+          "arrangeLines": [],
+          "explanation": "Numeric separators like `1_000` are purely visual."
+        },
+        {
+          "id": "m15_q3",
+          "moduleId": "m15",
+          "type": "TRUE_FALSE",
+          "prompt": "You can mix `??` directly with `||` without parentheses.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "JavaScript forbids mixing `??` with `&&` or `||` without explicit parentheses."
+        },
+        {
+          "id": "m15_q4",
+          "moduleId": "m15",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "What does `[...new Set([1, 1, 2])]` produce?",
+          "codeSnippet": "",
+          "options": [
+            "[1, 1, 2]",
+            "[1, 2]",
+            "Set(2)",
+            "Error"
+          ],
+          "correctAnswer": "[1, 2]",
+          "arrangeLines": [],
+          "explanation": "Set automatically keeps unique items only."
+        },
+        {
+          "id": "m15_q5",
+          "moduleId": "m15",
+          "type": "FIND_ERROR",
+          "prompt": "What is wrong with this computed key syntax?",
+          "codeSnippet": "const k = \"role\";\nconst u = { k: \"admin\" }; // wants key \"role\"",
+          "options": [
+            "k must be const",
+            "Missing square brackets around `k`",
+            "Use = instead of :",
+            "No error"
+          ],
+          "correctAnswer": "Missing square brackets around `k`",
+          "arrangeLines": [],
+          "explanation": "Write `{ [k]: \"value\" }` to evaluate `k` dynamically."
+        },
+        {
+          "id": "m15_q6",
+          "moduleId": "m15",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the syntax to safely invoke an optional method `onDone`.",
+          "codeSnippet": "callback___();",
+          "options": [
+            "!.",
+            "?.",
+            "::",
+            "??"
+          ],
+          "correctAnswer": "?.",
+          "arrangeLines": [],
+          "explanation": "Optional chaining `?.()` calls the method only if it exists."
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "number": 16,
+      "level": 3,
+      "title": "Object-Oriented JavaScript",
+      "subtitle": "Constructors, classes, inheritance, #private fields, getters & prototypes",
+      "introduction": "Model complex systems cleanly using JavaScript's object-oriented features\u2014and understand how ES6 classes sit cleanly on top of JavaScript's prototype chain.",
+      "iconKey": "layers",
+      "estimatedMinutes": 34,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Constructor functions",
+        "Classes",
+        "Objects and instances",
+        "Inheritance",
+        "Encapsulation",
+        "Polymorphism",
+        "Abstraction",
+        "Getters and setters",
+        "Static methods",
+        "Prototypes",
+        "Prototype chain"
+      ],
+      "keyTakeaways": [
+        "ES6 `class` is cleaner syntax over JavaScript's prototype-based inheritance.",
+        "Use `#privateField` for true runtime encapsulation (cannot be read outside the class!).",
+        "`static` methods live on the class itself (e.g., `Math.max`, `Array.from`), not instances.",
+        "Method lookup walks up the Prototype Chain until reaching `Object.prototype` -> `null`."
+      ],
+      "lessons": [
+        {
+          "id": "m16_l1",
+          "moduleId": "m16",
+          "orderIndex": 1,
+          "title": "Classes, Constructors, Encapsulation & Static/Getters",
+          "subtitle": "Blueprints with real `#private` fields and computed properties",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "When you need 100 BankAccount or User objects sharing the same behavior, a `class` acts as a clean reusable blueprint.",
+          "simpleExplanation": "Define `constructor()` to initialize instances created with `new`. Prefix fields with `#` (`#balance`) for true private **encapsulation**. Add `get`/`set` for controlled property access and `static` for class-level factory/helper methods.",
+          "detailedExplanation": "The 4 pillars of OOP in JS:\n\u2022 **Encapsulation**: hide internal state (`#balance`) behind validated methods (`deposit`, `withdraw`).\n\u2022 **Abstraction**: expose a simple interface while hiding complex internals.\n\u2022 **Inheritance**: share behavior with `extends` and `super()`.\n\u2022 **Polymorphism**: subclasses override methods (e.g., `area()`) with specialized behavior.\n\nUnder the hood, methods defined in a class body live on `ClassName.prototype` so all 10,000 instances share ONE copy in memory!",
+          "syntax": "class BankAccount {\n  #balance = 0;\n  deposit(amount) { this.#balance += amount; }\n  get balance() { return this.#balance; }\n}",
+          "codeExample": {
+            "title": "Encapsulation with #Private, Getters & Static",
+            "code": "class BankAccount {\n  #balance;\n  constructor(owner, initial = 0) {\n    this.owner = owner;\n    this.#balance = initial;\n  }\n  deposit(amount) {\n    if (amount <= 0) throw new Error(\"Must be positive\");\n    this.#balance += amount;\n  }\n  get balance() { return this.#balance; }\n  static fromZero(owner) { return new BankAccount(owner, 0); }\n}\nconst acct = BankAccount.fromZero(\"Aarav\");\nacct.deposit(250);\nconsole.log(acct.owner, \"balance:\", acct.balance);",
+            "expectedOutput": "Aarav balance: 250",
+            "lineExplanations": [
+              {
+                "line": "#balance;",
+                "explanation": "True private field\u2014reading acct.#balance outside throws SyntaxError!"
+              },
+              {
+                "line": "get balance()",
+                "explanation": "Read-only getter accessed like a property (no parens)."
+              },
+              {
+                "line": "static fromZero(owner)",
+                "explanation": "Factory method called directly on the class, not an instance."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Domain models, SDK clients, game entities, custom Error classes, UI controllers."
+          ],
+          "commonMistakes": [
+            "Forgetting `new` when instantiating a class (throws TypeError).",
+            "Creating a setter without validating or accidentally causing infinite recursion (`set x(v) { this.x = v; }`)."
+          ],
+          "importantNotes": [
+            "Always back a getter/setter with a private field like `#name` or `_name`."
+          ],
+          "terminology": {
+            "Encapsulation": "Bundling data with methods and restricting direct external mutation.",
+            "Instance": "A concrete object created from a class using `new`."
+          },
+          "practiceTask": {
+            "prompt": "Create a `Counter` class with `#count = 0`, method `inc()`, and getter `value`. Increment twice and log `c.value`.",
+            "starterCode": "class Counter {\n  #count = 0;\n  // add inc() and get value()\n}\nconst c = new Counter();\nc.inc();\nc.inc();\nconsole.log(c.value);",
+            "hint": "inc() { this.#count++; } get value() { return this.#count; }",
+            "expectedOutput": "2",
+            "validationExpression": "",
+            "solutionCode": "class Counter {\n  #count = 0;\n  inc() { this.#count++; }\n  get value() { return this.#count; }\n}\nconst c = new Counter();\nc.inc();\nc.inc();\nconsole.log(c.value);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m16_l1_q",
+            "moduleId": "m16",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which syntax declares a truly private field in modern JavaScript classes?",
+            "codeSnippet": "",
+            "options": [
+              "private fieldName",
+              "_fieldName",
+              "#fieldName",
+              "$fieldName"
+            ],
+            "correctAnswer": "#fieldName",
+            "arrangeLines": [],
+            "explanation": "ES2022 private class fields use the `#` prefix enforced by the JS engine."
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m16_l2",
+          "moduleId": "m16",
+          "orderIndex": 2,
+          "title": "Inheritance, Polymorphism & Prototypes",
+          "subtitle": "How `extends`, `super()`, and the Prototype Chain really work",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Every JavaScript object has a hidden link (`[[Prototype]]`) pointing to another object\u2014forming the chain that powers inheritance!",
+          "simpleExplanation": "Use `class Dog extends Animal` to inherit properties/methods, call `super()` before touching `this` in a subclass constructor, and override methods for **polymorphism**. When you call `obj.toString()`, JS walks up the **Prototype Chain** until it finds the method or hits `null`.",
+          "detailedExplanation": "Before ES6 classes (2015), developers used constructor functions (`function Person(name) { ... }`) and attached shared methods to `Person.prototype.greet = function() { ... }`. ES6 classes compile to the exact same prototype mechanism!\nTip: Never modify built-in prototypes (`Array.prototype.foo = ...`) in production apps\u2014it causes collisions across libraries.",
+          "syntax": "class Dog extends Animal {\n  speak() { return \"Woof!\"; }\n}",
+          "codeExample": {
+            "title": "Inheritance, Polymorphism & Prototype Check",
+            "code": "class Shape {\n  area() { return 0; }\n}\nclass Circle extends Shape {\n  constructor(r) { super(); this.r = r; }\n  area() { return Math.PI * this.r * this.r; }\n}\nclass Rect extends Shape {\n  constructor(w, h) { super(); this.w = w; this.h = h; }\n  area() { return this.w * this.h; }\n}\nconst shapes = [new Circle(2), new Rect(3, 4)];\nconsole.log(shapes.map(s => s.area().toFixed(2)));\nconsole.log(\"Prototype link:\", Object.getPrototypeOf(Circle.prototype) === Shape.prototype);\nconsole.log(\"instanceof Shape:\", shapes[0] instanceof Shape);",
+            "expectedOutput": "[\"12.57\", \"12.00\"]\nPrototype link: true\ninstanceof Shape: true",
+            "lineExplanations": [
+              {
+                "line": "super();",
+                "explanation": "Required in subclass constructors before using `this`."
+              },
+              {
+                "line": "shapes.map(s => s.area().toFixed(2))",
+                "explanation": "Polymorphism: same `.area()` call dispatches each shape's own formula."
+              },
+              {
+                "line": "Object.getPrototypeOf(Circle.prototype) === Shape.prototype",
+                "explanation": "Proves ES6 `extends` wires up the Prototype Chain directly!"
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Plugin architectures, rendering engines, shared base services, custom Error hierarchies."
+          ],
+          "commonMistakes": [
+            "Using `this` before calling `super()` inside a subclass constructor (ReferenceError).",
+            "Over-using deep inheritance trees\u2014prefer composition ('has-a') when relationships aren't strictly 'is-a'."
+          ],
+          "importantNotes": [
+            "The top of the standard object prototype chain is `Object.prototype`, whose prototype is `null`."
+          ],
+          "terminology": {
+            "Prototype Chain": "Linked chain of fallback objects JS searches when a property is not found on the object itself.",
+            "Polymorphism": "Different subclasses responding to the same method name in their own way."
+          },
+          "practiceTask": {
+            "prompt": "Extend `Animal` with `Cat` overriding `speak()` to return `\"Meow\"`, then log `new Cat().speak()`.",
+            "starterCode": "class Animal { speak() { return \"...\"; } }\nclass Cat extends Animal {\n  // override speak()\n}\nconsole.log(new Cat().speak());",
+            "hint": "speak() { return \"Meow\"; }",
+            "expectedOutput": "Meow",
+            "validationExpression": "",
+            "solutionCode": "class Animal { speak() { return \"...\"; } }\nclass Cat extends Animal {\n  speak() { return \"Meow\"; }\n}\nconsole.log(new Cat().speak());",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m16_l2_q",
+            "moduleId": "m16",
+            "type": "TRUE_FALSE",
+            "prompt": "What sits at the very end above `Object.prototype` in the prototype chain?",
+            "codeSnippet": "",
+            "options": [
+              "undefined",
+              "window",
+              "null",
+              "Function"
+            ],
+            "correctAnswer": "null",
+            "arrangeLines": [],
+            "explanation": "The prototype chain terminates at `null`."
+          },
+          "xpReward": 70
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m16_q1",
+          "moduleId": "m16",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Where do methods defined inside an ES6 `class` get stored?",
+          "codeSnippet": "",
+          "options": [
+            "Copied on every instance",
+            "On globalThis",
+            "On ClassName.prototype",
+            "In localStorage"
+          ],
+          "correctAnswer": "On ClassName.prototype",
+          "arrangeLines": [],
+          "explanation": "All instances share one copy of each method via the prototype."
+        },
+        {
+          "id": "m16_q2",
+          "moduleId": "m16",
+          "type": "TRUE_FALSE",
+          "prompt": "In a subclass constructor using `extends`, you must call `super()` before using `this`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Accessing `this` before `super()` throws a ReferenceError."
+        },
+        {
+          "id": "m16_q3",
+          "moduleId": "m16",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which keyword defines a method called on the class itself instead of instances?",
+          "codeSnippet": "",
+          "options": [
+            "final",
+            "static",
+            "global",
+            "shared"
+          ],
+          "correctAnswer": "static",
+          "arrangeLines": [],
+          "explanation": "Example: `Array.isArray()` and `Math.max()`."
+        },
+        {
+          "id": "m16_q4",
+          "moduleId": "m16",
+          "type": "TRUE_FALSE",
+          "prompt": "Modifying `Array.prototype` with custom helpers is recommended in large apps.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Extending built-in prototypes risks collisions with future JS specs and libraries."
+        },
+        {
+          "id": "m16_q5",
+          "moduleId": "m16",
+          "type": "FIND_ERROR",
+          "prompt": "What happens when `acc.#balance` is accessed outside the class?",
+          "codeSnippet": "class Acc { #balance = 50; }\nconst acc = new Acc();\nconsole.log(acc.#balance);",
+          "options": [
+            "Returns undefined",
+            "Returns 0",
+            "SyntaxError: Private field must be declared in an enclosing class",
+            "No error"
+          ],
+          "correctAnswer": "SyntaxError: Private field must be declared in an enclosing class",
+          "arrangeLines": [],
+          "explanation": "`#` private fields are strictly inaccessible outside their class body."
+        },
+        {
+          "id": "m16_q6",
+          "moduleId": "m16",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the keyword to inherit from a parent class.",
+          "codeSnippet": "class Admin ___ User {}",
+          "options": [
+            "inherits",
+            "extends",
+            "implements",
+            "super"
+          ],
+          "correctAnswer": "extends",
+          "arrangeLines": [],
+          "explanation": "`class Child extends Parent` sets up inheritance."
+        }
+      ]
+    },
+    {
+      "id": "m17",
+      "number": 17,
+      "level": 3,
+      "title": "JavaScript Modules",
+      "subtitle": "import/export, named vs default, dynamic import() & architecture",
+      "introduction": "Real applications aren't 5,000 lines in one file. ES Modules let you split code into clean, reusable, isolated files with explicit imports and exports.",
+      "iconKey": "folder",
+      "estimatedMinutes": 22,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "import and export",
+        "Named exports",
+        "Default exports",
+        "Dynamic imports",
+        "Module scope",
+        "Organizing large applications"
+      ],
+      "keyTakeaways": [
+        "A file can have many **named exports** (`export function add`) and at most one **default export** (`export default App`).",
+        "Every ES module has its own **module scope** (variables never leak globally) and runs in **strict mode** automatically.",
+        "Dynamic `await import('./heavy.js')` enables lazy loading / code splitting!"
+      ],
+      "lessons": [
+        {
+          "id": "m17_l1",
+          "moduleId": "m17",
+          "orderIndex": 1,
+          "title": "Named Exports, Default Exports & Module Scope",
+          "subtitle": "Sharing code explicitly across files without global pollution",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Think of each file as a self-contained toolbox: only what you `export` is visible outside, and files `import` only what they need.",
+          "simpleExplanation": "\u2022 **Named export**: `export const PI = 3.14;` -> import with exact braces: `import { PI } from './math.js';`\n\u2022 **Default export**: `export default class User {}` -> import with any name (no braces): `import User from './user.js';`\n\u2022 **Namespace import**: `import * as math from './math.js';`",
+          "detailedExplanation": "ES Modules (`ESM`) are the universal standard supported by modern browsers (`<script type=\"module\">`), Node.js (`\"type\": \"module\"` in `package.json` or `.mjs`), Deno, Bun, and QuickJS! Static `import`/`export` allows bundlers (Vite, Rollup, esbuild) to **tree-shake** unused exports to shrink final app sizes.\nTop-level variables inside a module stay private to that module (module scope) instead of polluting `window`/`globalThis`.",
+          "syntax": "export const add = (a, b) => a + b;\nexport default function run() {}\nimport run, { add } from \"./math.js\";",
+          "codeExample": {
+            "title": "ES Module Pattern Simulation",
+            "code": "// math.js module\nconst secretFactor = 2; // stays private in module scope!\nexport const double = (n) => n * secretFactor;\nexport default function add(a, b) { return a + b; }\n\n// In app.js:\n// import add, { double } from \"./math.js\";\nconsole.log(\"double(6):\", double(6));\nconsole.log(\"add(3, 4):\", add(3, 4));",
+            "expectedOutput": "double(6): 12\nadd(3, 4): 7",
+            "lineExplanations": [
+              {
+                "line": "const secretFactor = 2;",
+                "explanation": "Module-scoped: inaccessible from other files."
+              },
+              {
+                "line": "export const double",
+                "explanation": "Named export\u2014must be imported inside `{ double }` (or aliased `as`)."
+              },
+              {
+                "line": "export default function add",
+                "explanation": "Single default export\u2014imported without curly braces."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Organizing API clients, utils, models, and UI components cleanly across large repos."
+          ],
+          "commonMistakes": [
+            "Adding curly braces when importing a default export (`import { App } from './App.js'` fails!).",
+            "Forgetting `.js` extension in native browser/Node ESM relative imports."
+          ],
+          "importantNotes": [
+            "Prefer named exports for utility libraries\u2014they keep naming consistent and enable easy IDE refactoring."
+          ],
+          "terminology": {
+            "Tree Shaking": "Removing unused exported code during bundling so downloads stay small."
+          },
+          "practiceTask": {
+            "prompt": "Simulate module encapsulation using a factory that exposes only `{ add, sub }` while hiding `internalScale`.",
+            "starterCode": "const mathModule = (() => {\n  const internalScale = 10;\n  return {\n    add: (a, b) => a + b,\n    scaled: (x) => x * internalScale\n  };\n})();\nconsole.log(mathModule.scaled(4));",
+            "hint": "Run it to see how module scope hides internal helpers!",
+            "expectedOutput": "40",
+            "validationExpression": "",
+            "solutionCode": "const mathModule = (() => {\n  const internalScale = 10;\n  return {\n    add: (a, b) => a + b,\n    scaled: (x) => x * internalScale\n  };\n})();\nconsole.log(mathModule.scaled(4));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m17_l1_q",
+            "moduleId": "m17",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "How many `default` exports can a single ES module file contain?",
+            "codeSnippet": "",
+            "options": [
+              "Unlimited",
+              "At most one",
+              "Exactly two",
+              "None"
+            ],
+            "correctAnswer": "At most one",
+            "arrangeLines": [],
+            "explanation": "A file may have unlimited named exports, but at most one default export."
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m17_l2",
+          "moduleId": "m17",
+          "orderIndex": 2,
+          "title": "Dynamic import() & Organizing Large Apps",
+          "subtitle": "Lazy-loading features on demand and clean folder architecture",
+          "estimatedMinutes": 8,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Don't force users to download a 2 MB PDF chart library if they never tap 'Export PDF'!",
+          "simpleExplanation": "Unlike static top-level `import`, **dynamic `import('./module.js')`** returns a **Promise** so you can load heavy modules lazily only when needed. Organize larger apps by feature (`features/auth/`, `features/cart/`) instead of giant flat folders.",
+          "detailedExplanation": "Feature-based folder structure scales cleanly:\n```\nsrc/\n  features/\n    auth/ (authApi.js, authService.js, LoginView.js)\n    todos/ (todoStore.js, TodoItem.js)\n  shared/ (formatters.js, httpClient.js, constants.js)\n  main.js\n```\nAlso avoid circular imports (A imports B which imports A)\u2014extract shared types/helpers into a third module C.",
+          "syntax": "const { generatePdf } = await import(\"./pdf.js\");",
+          "codeExample": {
+            "title": "Simulating Lazy Dynamic import()",
+            "code": "const lazyRegistry = {\n  \"./math.js\": async () => ({ add: (a, b) => a + b }),\n  \"./greet.js\": async () => ({ default: (n) => `Hi, ${n}` })\n};\nasync function loadFeature(path) {\n  const mod = await lazyRegistry[path]();\n  return mod;\n}\n(async () => {\n  const math = await loadFeature(\"./math.js\");\n  const greet = (await loadFeature(\"./greet.js\")).default;\n  console.log(greet(\"Builder\"), \"| 5 + 7 =\", math.add(5, 7));\n})();",
+            "expectedOutput": "Hi, Builder | 5 + 7 = 12",
+            "lineExplanations": [
+              {
+                "line": "await lazyRegistry[path]()",
+                "explanation": "Mirrors `await import(path)` returning a Promise resolving to the module namespace object."
+              },
+              {
+                "line": ".default",
+                "explanation": "Default exports appear on the `.default` property of dynamically imported modules."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Route-based code splitting in web apps, loading heavy editors/charts on demand."
+          ],
+          "commonMistakes": [
+            "Expecting `import('./x.js')` to return the module synchronously without `await`."
+          ],
+          "importantNotes": [
+            "In older Node.js codebases you'll see CommonJS (`require` / `module.exports`). New projects should use ES Modules (`import`/`export`)."
+          ],
+          "terminology": {
+            "Code Splitting": "Breaking an app bundle into smaller chunks loaded lazily when needed."
+          },
+          "practiceTask": {
+            "prompt": "Write an async loader simulating `import()` returning `{ multiply: (a, b) => a * b }` and log `multiply(4, 9)`.",
+            "starterCode": "const dynamicImport = () => Promise.resolve({ multiply: (a, b) => a * b });\n(async () => {\n  // await dynamicImport() and log multiply(4, 9)\n})();",
+            "hint": "const { multiply } = await dynamicImport(); console.log(multiply(4, 9));",
+            "expectedOutput": "36",
+            "validationExpression": "",
+            "solutionCode": "const dynamicImport = () => Promise.resolve({ multiply: (a, b) => a * b });\n(async () => {\n  const { multiply } = await dynamicImport();\n  console.log(multiply(4, 9));\n})();",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m17_l2_q",
+            "moduleId": "m17",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "What does dynamic `import(\"./mod.js\")` return?",
+            "codeSnippet": "",
+            "options": [
+              "A string",
+              "A Promise resolving to the module object",
+              "undefined",
+              "A class"
+            ],
+            "correctAnswer": "A Promise resolving to the module object",
+            "arrangeLines": [],
+            "explanation": "Dynamic import is asynchronous so files can be fetched lazily."
+          },
+          "xpReward": 70
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m17_q1",
+          "moduleId": "m17",
+          "type": "TRUE_FALSE",
+          "prompt": "ES Modules enable strict mode automatically.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "arrangeLines": [],
+          "explanation": "Strict mode is always active inside ES Modules."
+        },
+        {
+          "id": "m17_q2",
+          "moduleId": "m17",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "How do you import a named export `formatDate` from `./date.js`?",
+          "codeSnippet": "",
+          "options": [
+            "import formatDate from \"./date.js\";",
+            "import { formatDate } from \"./date.js\";",
+            "include \"./date.js\";",
+            "require { formatDate }"
+          ],
+          "correctAnswer": "import { formatDate } from \"./date.js\";",
+          "arrangeLines": [],
+          "explanation": "Named exports require curly braces matching the exported name."
+        },
+        {
+          "id": "m17_q3",
+          "moduleId": "m17",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which feature lets bundlers drop unused exported functions?",
+          "codeSnippet": "",
+          "options": [
+            "Hoisting",
+            "Tree shaking",
+            "Bubbling",
+            "Currying"
+          ],
+          "correctAnswer": "Tree shaking",
+          "arrangeLines": [],
+          "explanation": "Static ESM imports/exports enable dead-code elimination."
+        },
+        {
+          "id": "m17_q4",
+          "moduleId": "m17",
+          "type": "TRUE_FALSE",
+          "prompt": "Top-level `const x = 1;` inside an ES module attaches `x` to global `window`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Modules have isolated module scope."
+        },
+        {
+          "id": "m17_q5",
+          "moduleId": "m17",
+          "type": "FIND_ERROR",
+          "prompt": "What causes this import failure?",
+          "codeSnippet": "// user.js: export default class User {}\nimport { User } from \"./user.js\";",
+          "options": [
+            "Missing semicolon",
+            "Curly braces used for a default export",
+            "Must use var",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Curly braces used for a default export",
+          "arrangeLines": [],
+          "explanation": "Remove `{ }` when importing a default export: `import User from \"./user.js\";`."
+        },
+        {
+          "id": "m17_q6",
+          "moduleId": "m17",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the keyword to expose a named constant from a module.",
+          "codeSnippet": "___ const VERSION = \"1.0\";",
+          "options": [
+            "public",
+            "export",
+            "share",
+            "expose"
+          ],
+          "correctAnswer": "export",
+          "arrangeLines": [],
+          "explanation": "`export const VERSION = \"1.0\";`."
+        }
+      ]
+    },
+    {
+      "id": "m18",
+      "number": 18,
+      "level": 3,
+      "title": "Web APIs",
+      "subtitle": "Fetch, HTTP/REST, JSON, Storage, Cookies & Geolocation",
+      "introduction": "Connect your apps to the outside world! Learn HTTP & REST fundamentals, JSON serialization, browser storage (`localStorage`, `sessionStorage`, cookies), and device Web APIs.",
+      "iconKey": "cloud",
+      "estimatedMinutes": 30,
+      "runtimeEnv": "BROWSER",
+      "topicsCovered": [
+        "Fetch API",
+        "HTTP basics",
+        "REST APIs",
+        "JSON",
+        "Local Storage",
+        "Session Storage",
+        "Cookies",
+        "Geolocation API",
+        "Browser APIs"
+      ],
+      "keyTakeaways": [
+        "HTTP methods map cleanly to CRUD: `GET` (read), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (remove).",
+        "`fetch()` only rejects on network failure\u2014ALWAYS check `if (!res.ok) throw new Error(res.status)`!",
+        "`JSON.stringify()` turns JS values into JSON strings; `JSON.parse()` converts them back.",
+        "NEVER store passwords, secret tokens, or API keys in `localStorage` or frontend JS."
+      ],
+      "lessons": [
+        {
+          "id": "m18_l1",
+          "moduleId": "m18",
+          "orderIndex": 1,
+          "title": "HTTP, REST APIs, JSON & Fetch API",
+          "subtitle": "Communicating with servers safely and checking `res.ok`",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "BROWSER",
+          "introduction": "Almost every real app fetches live data\u2014weather, news, posts, user accounts\u2014as JSON over HTTP.",
+          "simpleExplanation": "REST APIs expose resources at URLs (like `/api/todos`) using HTTP verbs (`GET`, `POST`, `PATCH`, `DELETE`). Status codes tell you what happened (`200` OK, `201` Created, `400` Bad Request, `401` Unauthorized, `404` Not Found, `500` Server Error). `fetch()` returns a Promise resolving to a Response.",
+          "detailedExplanation": "Crucial `fetch()` gotcha: a `404 Not Found` or `500 Server Error` does **NOT** reject the `fetch()` Promise! Always check `if (!response.ok)` before calling `await response.json()`.\nIn JS Academy's offline QuickJS sandbox, live network access is blocked for security\u2014so examples below mock responses cleanly so you can run JSON/REST logic offline.",
+          "syntax": "const res = await fetch(url);\nif (!res.ok) throw new Error(`HTTP ${res.status}`);\nconst data = await res.json();",
+          "codeExample": {
+            "title": "Mocked Fetch + JSON Roundtrip",
+            "code": "const payload = { id: 1, title: \"Ship JS Academy\", tags: [\"js\", \"android\"] };\nconst serialized = JSON.stringify(payload);\nconsole.log(\"JSON string:\", serialized);\n\nasync function mockFetch() {\n  return { ok: true, status: 200, async json() { return JSON.parse(serialized); } };\n}\n(async () => {\n  const res = await mockFetch();\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  const data = await res.json();\n  console.log(\"Parsed title:\", data.title, \"Tags:\", data.tags.length);\n})();",
+            "expectedOutput": "JSON string: {\"id\":1,\"title\":\"Ship JS Academy\",\"tags\":[\"js\",\"android\"]}\nParsed title: Ship JS Academy Tags: 2",
+            "lineExplanations": [
+              {
+                "line": "JSON.stringify(payload)",
+                "explanation": "Converts JS object to wire-safe JSON text (note: double quotes on keys, drops functions/undefined)."
+              },
+              {
+                "line": "if (!res.ok) throw ...",
+                "explanation": "Essential guard because fetch() doesn't reject on 404/500 statuses!"
+              },
+              {
+                "line": "await res.json()",
+                "explanation": "Parses the JSON body back into a JavaScript object."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Weather apps, dashboards, e-commerce carts, login flows, infinite scroll feeds."
+          ],
+          "commonMistakes": [
+            "Forgetting `if (!res.ok)` when using `fetch()`.",
+            "Putting `JSON.stringify` keys without double quotes when hand-writing JSON.",
+            "Embedding private API keys inside frontend JS."
+          ],
+          "importantNotes": [
+            "Always send `headers: { \"Content-Type\": \"application/json\" }` when POSTing JSON."
+          ],
+          "terminology": {
+            "REST": "Representational State Transfer \u2014 URL-based API design over HTTP verbs.",
+            "JSON": "JavaScript Object Notation \u2014 lightweight text format for exchanging data."
+          },
+          "practiceTask": {
+            "prompt": "Stringify `{ user: \"Dev\", xp: 300 }` into JSON, parse it back, and log `parsed.user` and `parsed.xp`.",
+            "starterCode": "const text = JSON.stringify({ user: \"Dev\", xp: 300 });\n// parse and log user & xp",
+            "hint": "const parsed = JSON.parse(text); console.log(parsed.user, parsed.xp);",
+            "expectedOutput": "Dev 300",
+            "validationExpression": "",
+            "solutionCode": "const text = JSON.stringify({ user: \"Dev\", xp: 300 });\nconst parsed = JSON.parse(text);\nconsole.log(parsed.user, parsed.xp);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m18_l1_q",
+            "moduleId": "m18",
+            "type": "TRUE_FALSE",
+            "prompt": "`fetch()` automatically throws/rejects its Promise on HTTP 404 Not Found responses.",
+            "codeSnippet": "",
+            "options": [
+              "True",
+              "False"
+            ],
+            "correctAnswer": "False",
+            "arrangeLines": [],
+            "explanation": "`fetch()` only rejects on network failures. Always check `response.ok`!"
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m18_l2",
+          "moduleId": "m18",
+          "orderIndex": 2,
+          "title": "localStorage, sessionStorage, Cookies & Browser APIs",
+          "subtitle": "Persisting preferences safely and respecting user privacy",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "BROWSER",
+          "introduction": "Want dark mode or a shopping cart to survive a page refresh? Browser storage APIs keep small data right on the client.",
+          "simpleExplanation": "\u2022 **`localStorage`**: ~5 MB, persists until cleared (great for themes, drafts).\n\u2022 **`sessionStorage`**: cleared when the tab closes (great for multi-step wizard forms).\n\u2022 **Cookies**: tiny (~4 KB), sent automatically to the server on HTTP requests (ideal for `HttpOnly` auth sessions!).\n\u2022 **Other Browser APIs**: Geolocation (`navigator.geolocation`), Clipboard, Notifications, IntersectionObserver.",
+          "detailedExplanation": "Storage only saves **strings**\u2014serialize objects with `JSON.stringify()` and deserialize with `JSON.parse()` inside `try/catch`! Security note: store sensitive session tokens in **`HttpOnly; Secure; SameSite=Lax` cookies** set by the server so JS/XSS can never read them. Geolocation requires HTTPS and explicit user permission.",
+          "syntax": "localStorage.setItem(\"theme\", \"dark\");\nconst theme = localStorage.getItem(\"theme\");",
+          "codeExample": {
+            "title": "Sandbox localStorage with JSON",
+            "code": "const prefs = { theme: \"dark\", fontSize: 15 };\nlocalStorage.setItem(\"prefs\", JSON.stringify(prefs));\nconst restored = JSON.parse(localStorage.getItem(\"prefs\") ?? \"{}\");\nconsole.log(\"Restored theme:\", restored.theme);\nconsole.log(\"Storage length:\", localStorage.length);\nlocalStorage.removeItem(\"prefs\");\nconsole.log(\"After remove:\", localStorage.getItem(\"prefs\"));",
+            "expectedOutput": "Restored theme: dark\nStorage length: 1\nAfter remove: null",
+            "lineExplanations": [
+              {
+                "line": "localStorage.setItem(\"prefs\", JSON.stringify(prefs))",
+                "explanation": "Stores objects safely as JSON strings (in JS Academy, this runs in an isolated in-memory mock!)."
+              },
+              {
+                "line": "localStorage.getItem(\"prefs\") ?? \"{}\"",
+                "explanation": "Returns null if key doesn't exist."
+              },
+              {
+                "line": "localStorage.removeItem(\"prefs\")",
+                "explanation": "Deletes the stored entry cleanly."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "BROWSER"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Saving theme preference, offline drafts, last-visited tab, permission-gated maps."
+          ],
+          "commonMistakes": [
+            "Storing raw objects (`localStorage.setItem('u', obj)` saves `\"[object Object]\"`!).",
+            "Storing sensitive secrets or JWTs in `localStorage` where XSS can steal them."
+          ],
+          "importantNotes": [
+            "`navigator.geolocation.getCurrentPosition()` only works over HTTPS with user consent."
+          ],
+          "terminology": {
+            "HttpOnly Cookie": "A server-set cookie inaccessible to JavaScript, protecting session tokens from XSS."
+          },
+          "practiceTask": {
+            "prompt": "Save `{ streak: 5 }` to `localStorage` under key `\"stats\"`, read it back with `JSON.parse`, and log `streak`.",
+            "starterCode": "localStorage.setItem(\"stats\", JSON.stringify({ streak: 5 }));\n// Read, parse, and log .streak",
+            "hint": "const data = JSON.parse(localStorage.getItem(\"stats\")); console.log(data.streak);",
+            "expectedOutput": "5",
+            "validationExpression": "",
+            "solutionCode": "localStorage.setItem(\"stats\", JSON.stringify({ streak: 5 }));\nconst data = JSON.parse(localStorage.getItem(\"stats\"));\nconsole.log(data.streak);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m18_l2_q",
+            "moduleId": "m18",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which client storage mechanism is cleared automatically when the browser tab closes?",
+            "codeSnippet": "",
+            "options": [
+              "localStorage",
+              "sessionStorage",
+              "IndexedDB",
+              "Permanent cookie"
+            ],
+            "correctAnswer": "sessionStorage",
+            "arrangeLines": [],
+            "explanation": "`sessionStorage` is scoped to a single tab session."
+          },
+          "xpReward": 70
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m18_q1",
+          "moduleId": "m18",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which HTTP method is used to create a new resource in a REST API?",
+          "codeSnippet": "",
+          "options": [
+            "GET",
+            "POST",
+            "HEAD",
+            "FETCH"
+          ],
+          "correctAnswer": "POST",
+          "arrangeLines": [],
+          "explanation": "GET reads, POST creates, PUT/PATCH updates, DELETE deletes."
+        },
+        {
+          "id": "m18_q2",
+          "moduleId": "m18",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which HTTP status code indicates a resource was not found?",
+          "codeSnippet": "",
+          "options": [
+            "200",
+            "201",
+            "404",
+            "500"
+          ],
+          "correctAnswer": "404",
+          "arrangeLines": [],
+          "explanation": "404 = Not Found, 200 = OK, 201 = Created, 500 = Server Error."
+        },
+        {
+          "id": "m18_q3",
+          "moduleId": "m18",
+          "type": "TRUE_FALSE",
+          "prompt": "`localStorage` natively stores JavaScript objects without `JSON.stringify()`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "localStorage stores string key-value pairs only."
+        },
+        {
+          "id": "m18_q4",
+          "moduleId": "m18",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Why is `HttpOnly` recommended for session cookies?",
+          "codeSnippet": "",
+          "options": [
+            "It makes cookies larger",
+            "It blocks JavaScript/XSS from reading the cookie",
+            "It disables HTTPS",
+            "It turns cookies into JSON"
+          ],
+          "correctAnswer": "It blocks JavaScript/XSS from reading the cookie",
+          "arrangeLines": [],
+          "explanation": "HttpOnly cookies travel automatically with requests while staying hidden from `document.cookie`."
+        },
+        {
+          "id": "m18_q5",
+          "moduleId": "m18",
+          "type": "FIND_ERROR",
+          "prompt": "What bug occurs here if the server responds 404?",
+          "codeSnippet": "const res = await fetch(\"/api/item\");\nconst data = await res.json();",
+          "options": [
+            "Needs JSON.stringify",
+            "Doesn't check `if (!res.ok)` before parsing JSON",
+            "Missing var",
+            "SyntaxError"
+          ],
+          "correctAnswer": "Doesn't check `if (!res.ok)` before parsing JSON",
+          "arrangeLines": [],
+          "explanation": "fetch() doesn't reject on 404; always check `res.ok` first."
+        },
+        {
+          "id": "m18_q6",
+          "moduleId": "m18",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the method that converts a JS object into a JSON string.",
+          "codeSnippet": "const jsonText = JSON.___({ ok: true });",
+          "options": [
+            "parse",
+            "encode",
+            "stringify",
+            "dump"
+          ],
+          "correctAnswer": "stringify",
+          "arrangeLines": [],
+          "explanation": "`JSON.stringify(obj)` serializes to JSON text."
+        }
+      ]
+    },
+    {
+      "id": "m19",
+      "number": 19,
+      "level": 3,
+      "title": "Advanced Concepts",
+      "subtitle": "Memory/GC, Generators, Iterators, Symbols, WeakMap & Proxy/Reflect",
+      "introduction": "Unlock the internals that power modern frameworks like Vue 3, MobX, and RxJS: garbage collection, lazy generators, Symbols, Weak collections, and Proxy/Reflect.",
+      "iconKey": "cpu",
+      "estimatedMinutes": 34,
+      "runtimeEnv": "UNIVERSAL",
+      "topicsCovered": [
+        "Execution context",
+        "Lexical environment",
+        "Closures in depth",
+        "Memory management",
+        "Garbage collection",
+        "Event loop in depth",
+        "Generators",
+        "Iterators",
+        "Symbols",
+        "WeakMap and WeakSet",
+        "Proxy and Reflect"
+      ],
+      "keyTakeaways": [
+        "JavaScript frees unreachable objects automatically via Mark-and-Sweep garbage collection.",
+        "Generators (`function*`) pause/resume lazily with `yield` and implement the Iterator protocol.",
+        "`Symbol()` creates guaranteed-unique property keys that never collide.",
+        "`WeakMap`/`WeakSet` hold weak object references so cached metadata doesn't leak memory.",
+        "`Proxy` + `Reflect` intercept reads/writes for reactive frameworks and validation."
+      ],
+      "lessons": [
+        {
+          "id": "m19_l1",
+          "moduleId": "m19",
+          "orderIndex": 1,
+          "title": "Lexical Environment, Closures in Depth & Memory/GC",
+          "subtitle": "Avoiding memory leaks in long-running apps",
+          "estimatedMinutes": 9,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "JavaScript cleans up memory automatically\u2014yet forgotten timers, event listeners, and giant closure references can still leak RAM!",
+          "simpleExplanation": "Every scope has a **Lexical Environment** holding its variables and a link to its outer environment. The **Garbage Collector** keeps anything reachable from roots (global variables, active call stack) and sweeps away unreachable objects (**Mark-and-Sweep**).",
+          "detailedExplanation": "Top 4 memory leak causes in real JS apps:\n1. Forgotten `setInterval` timers referencing big state.\n2. Event listeners never removed when views unmount.\n3. Unbounded caches (`const cache = {}`) growing forever.\n4. Accidental global variables.\nAlways clean up listeners/timers and prefer `WeakMap` for per-object metadata caches.",
+          "syntax": "// Clean up timers when finished:\nclearInterval(timerId);",
+          "codeExample": {
+            "title": "Closures Retaining State & Cleanup",
+            "code": "function createCache() {\n  let store = new Map();\n  return {\n    set(k, v) { store.set(k, v); },\n    get(k) { return store.get(k); },\n    clear() { store.clear(); },\n    get size() { return store.size; }\n  };\n}\nconst cache = createCache();\ncache.set(\"user_1\", { name: \"Zara\" });\nconsole.log(\"Cached:\", cache.get(\"user_1\").name, \"size:\", cache.size);\ncache.clear();\nconsole.log(\"After clear:\", cache.size);",
+            "expectedOutput": "Cached: Zara size: 1\nAfter clear: 0",
+            "lineExplanations": [
+              {
+                "line": "let store = new Map();",
+                "explanation": "Lives in the factory's Lexical Environment."
+              },
+              {
+                "line": "clear() { store.clear(); }",
+                "explanation": "Explicit cleanup releases object references so GC can reclaim memory."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Optimizing SPA dashboards, mobile WebViews, and long-running Node.js servers."
+          ],
+          "commonMistakes": [
+            "Assuming garbage collection prevents ALL memory leaks\u2014reachable junk stays alive forever!"
+          ],
+          "importantNotes": [
+            "Closures share the outer Lexical Environment\u2014only capture what you actually need."
+          ],
+          "terminology": {
+            "Mark-and-Sweep": "GC algorithm that traces reachable objects from roots and frees everything else."
+          },
+          "practiceTask": {
+            "prompt": "Add a `has(key)` method using `store.has(key)` to verify cache lookup and cleanup.",
+            "starterCode": "const store = new Map();\nstore.set(\"a\", 1);\nconsole.log(\"before:\", store.has(\"a\"));\nstore.delete(\"a\");\nconsole.log(\"after:\", store.has(\"a\"));",
+            "hint": "Run to verify Map entry release.",
+            "expectedOutput": "before: true\nafter: false",
+            "validationExpression": "",
+            "solutionCode": "const store = new Map();\nstore.set(\"a\", 1);\nconsole.log(\"before:\", store.has(\"a\"));\nstore.delete(\"a\");\nconsole.log(\"after:\", store.has(\"a\"));",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m19_l1_q",
+            "moduleId": "m19",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "Which GC strategy do modern JavaScript engines primarily use?",
+            "codeSnippet": "",
+            "options": [
+              "Manual free()",
+              "Mark-and-Sweep",
+              "Fixed stack only",
+              "No GC exists"
+            ],
+            "correctAnswer": "Mark-and-Sweep",
+            "arrangeLines": [],
+            "explanation": "Reachable objects are marked from roots; unreachable objects are freed."
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m19_l2",
+          "moduleId": "m19",
+          "orderIndex": 2,
+          "title": "Generators, Iterators & Symbols",
+          "subtitle": "Lazy sequences and collision-proof unique keys",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Need an infinite sequence of IDs without crashing RAM? Generators compute one value at a time only when asked!",
+          "simpleExplanation": "A **generator (`function*`)** pauses at each **`yield`** and resumes on `.next()`. Any object implementing `[Symbol.iterator]()` works with `for...of` and spread `...`! **`Symbol(\"desc\")`** creates a guaranteed-unique key that won't collide with other properties.",
+          "detailedExplanation": "Even two Symbols with the exact same description are distinct (`Symbol('id') === Symbol('id')` is `false`!). String/object keys returned by `Object.keys()` skip Symbol keys, keeping metadata hidden from accidental iteration.",
+          "syntax": "function* range(n) {\n  for (let i = 0; i < n; i++) yield i;\n}",
+          "codeExample": {
+            "title": "Lazy Generator & Unique Symbol",
+            "code": "function* idGen(prefix) {\n  let n = 1;\n  while (true) {\n    yield `${prefix}-${n++}`;\n  }\n}\nconst nextId = idGen(\"JSA\");\nconsole.log(nextId.next().value);\nconsole.log(nextId.next().value);\n\nconst s1 = Symbol(\"secret\");\nconst s2 = Symbol(\"secret\");\nconst obj = { [s1]: \"hidden\", visible: \"hi\" };\nconsole.log(\"Equal symbols:\", s1 === s2);\nconsole.log(\"Object.keys:\", Object.keys(obj), \"Symbol read:\", obj[s1]);",
+            "expectedOutput": "JSA-1\nJSA-2\nEqual symbols: false\nObject.keys: [\"visible\"] Symbol read: hidden",
+            "lineExplanations": [
+              {
+                "line": "function* idGen(prefix)",
+                "explanation": "Infinite `while (true)` is completely safe because `yield` pauses execution!"
+              },
+              {
+                "line": "nextId.next().value",
+                "explanation": "Produces \"JSA-1\", then \"JSA-2\" lazily on demand."
+              },
+              {
+                "line": "s1 === s2",
+                "explanation": "Always false\u2014every Symbol() call produces a unique token."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Paginating huge datasets lazily, unique ID generators, custom iterable ranges, library internal keys."
+          ],
+          "commonMistakes": [
+            "Calling a generator without `.next()` or `for...of` (calling `idGen()` just returns the paused generator object!)."
+          ],
+          "importantNotes": [
+            "Spread works on finite generators: `[...range(5)]` -> `[0, 1, 2, 3, 4]`."
+          ],
+          "terminology": {
+            "Generator": "A pausable function declared with `function*` that yields values lazily."
+          },
+          "practiceTask": {
+            "prompt": "Write a generator `evens()` yielding 2, 4, 6 using `yield` and log `[...evens()]`.",
+            "starterCode": "function* evens() {\n  yield 2;\n  yield 4;\n  yield 6;\n}\nconsole.log([...evens()]);",
+            "hint": "Spread collects every yielded value into an array!",
+            "expectedOutput": "[2, 4, 6]",
+            "validationExpression": "",
+            "solutionCode": "function* evens() {\n  yield 2;\n  yield 4;\n  yield 6;\n}\nconsole.log([...evens()]);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m19_l2_q",
+            "moduleId": "m19",
+            "type": "PREDICT_OUTPUT",
+            "prompt": "What does `Symbol(\"x\") === Symbol(\"x\")` evaluate to?",
+            "codeSnippet": "console.log(Symbol(\"x\") === Symbol(\"x\"));",
+            "options": [
+              "true",
+              "false",
+              "undefined",
+              "TypeError"
+            ],
+            "correctAnswer": "false",
+            "arrangeLines": [],
+            "explanation": "Every `Symbol()` call generates a brand-new unique symbol."
+          },
+          "xpReward": 70
+        },
+        {
+          "id": "m19_l3",
+          "moduleId": "m19",
+          "orderIndex": 3,
+          "title": "WeakMap, WeakSet, Proxy & Reflect",
+          "subtitle": "Weak caches and metaprogramming like Vue 3 reactivity",
+          "estimatedMinutes": 10,
+          "runtimeEnv": "UNIVERSAL",
+          "introduction": "Ever wondered how modern frameworks magically re-render when you change `state.count++`? They use `Proxy` and `Reflect`!",
+          "simpleExplanation": "\u2022 **`WeakMap` / `WeakSet`**: keys MUST be objects (held weakly so GC frees them automatically when nothing else references the object!).\n\u2022 **`Proxy(target, handler)`**: wraps an object to intercept `get`, `set`, `deleteProperty`, etc.\n\u2022 **`Reflect`**: clean helper methods mirroring default object operations inside Proxy traps.",
+          "detailedExplanation": "Use `WeakMap` to attach private/derived metadata to DOM nodes or user objects without leaking memory or mutating the object. Use `Proxy` + `Reflect.set(target, prop, value, receiver)` for validation layers, reactive UI state, and logging access\u2014always return `true` from a `set` trap in strict mode to signal success!",
+          "syntax": "const guarded = new Proxy(obj, {\n  set(t, k, v, r) { return Reflect.set(t, k, v, r); }\n});",
+          "codeExample": {
+            "title": "Validated Reactive Proxy + WeakMap",
+            "code": "const meta = new WeakMap();\nconst user = { age: 20 };\nmeta.set(user, { role: \"learner\" });\n\nconst safeUser = new Proxy(user, {\n  set(target, prop, value, receiver) {\n    if (prop === \"age\" && (typeof value !== \"number\" || value < 0)) {\n      throw new RangeError(\"Age must be a non-negative number\");\n    }\n    console.log(`Updated ${String(prop)} -> ${value}`);\n    return Reflect.set(target, prop, value, receiver);\n  }\n});\n\nsafeUser.age = 25;\nconsole.log(\"Age:\", safeUser.age, \"Meta:\", meta.get(user));\ntry {\n  safeUser.age = -5;\n} catch (e) {\n  console.log(\"Blocked:\", e.message);\n}",
+            "expectedOutput": "Updated age -> 25\nAge: 25 Meta: { role: \"learner\" }\nBlocked: Age must be a non-negative number",
+            "lineExplanations": [
+              {
+                "line": "meta.set(user, { role: \"learner\" })",
+                "explanation": "If `user` is discarded later, WeakMap releases its metadata automatically."
+              },
+              {
+                "line": "new Proxy(user, { set(...) })",
+                "explanation": "Intercepts property assignments to validate and log."
+              },
+              {
+                "line": "Reflect.set(target, prop, value, receiver)",
+                "explanation": "Performs the standard assignment cleanly and returns boolean success."
+              }
+            ],
+            "runnableInSandbox": true,
+            "runtimeEnv": "UNIVERSAL"
+          },
+          "extraExamples": [],
+          "practicalApplications": [
+            "Reactive UI state (Vue 3), schema validation, mock spies in test frameworks, private WeakMap metadata."
+          ],
+          "commonMistakes": [
+            "Trying to use a primitive string/number as a `WeakMap` key (throws TypeError\u2014objects only!).",
+            "Forgetting `return true` (or `return Reflect.set(...)`) in a Proxy `set` trap."
+          ],
+          "importantNotes": [
+            "`WeakMap` is intentionally NOT iterable so GC timing stays unobservable."
+          ],
+          "terminology": {
+            "Proxy Trap": "A handler function (`get`, `set`, etc.) intercepting an operation on a proxied object."
+          },
+          "practiceTask": {
+            "prompt": "Create a Proxy over `{ count: 0 }` that logs reads in a `get` trap using `Reflect.get(t, p, r)`, then read `proxy.count`.",
+            "starterCode": "const state = new Proxy({ count: 0 }, {\n  get(t, p, r) {\n    console.log(\"read:\", String(p));\n    return Reflect.get(t, p, r);\n  }\n});\nconsole.log(state.count);",
+            "hint": "Run it to see Proxy intercept property access!",
+            "expectedOutput": "read: count\n0",
+            "validationExpression": "",
+            "solutionCode": "const state = new Proxy({ count: 0 }, {\n  get(t, p, r) {\n    console.log(\"read:\", String(p));\n    return Reflect.get(t, p, r);\n  }\n});\nconsole.log(state.count);",
+            "runnableInSandbox": true
+          },
+          "miniQuiz": {
+            "id": "m19_l3_q",
+            "moduleId": "m19",
+            "type": "MULTIPLE_CHOICE",
+            "prompt": "What type of keys are allowed inside a `WeakMap`?",
+            "codeSnippet": "",
+            "options": [
+              "Only strings",
+              "Only numbers",
+              "Objects (and non-registered symbols)",
+              "Any primitive"
+            ],
+            "correctAnswer": "Objects (and non-registered symbols)",
+            "arrangeLines": [],
+            "explanation": "Primitive strings/numbers cannot be WeakMap keys because they aren't garbage-collected by reference."
+          },
+          "xpReward": 70
+        }
+      ],
+      "moduleQuiz": [
+        {
+          "id": "m19_q1",
+          "moduleId": "m19",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which keyword pauses a generator function and outputs a value?",
+          "codeSnippet": "",
+          "options": [
+            "await",
+            "pause",
+            "yield",
+            "break"
+          ],
+          "correctAnswer": "yield",
+          "arrangeLines": [],
+          "explanation": "`yield` pauses execution inside `function*` until the next `.next()` call."
+        },
+        {
+          "id": "m19_q2",
+          "moduleId": "m19",
+          "type": "TRUE_FALSE",
+          "prompt": "You can loop over a `WeakMap` using `for...of`.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "WeakMap is not iterable because keys can be garbage-collected at any time."
+        },
+        {
+          "id": "m19_q3",
+          "moduleId": "m19",
+          "type": "MULTIPLE_CHOICE",
+          "prompt": "Which API pairs with `Proxy` to forward default object behavior cleanly?",
+          "codeSnippet": "",
+          "options": [
+            "Object.assign",
+            "Reflect",
+            "Symbol",
+            "Global"
+          ],
+          "correctAnswer": "Reflect",
+          "arrangeLines": [],
+          "explanation": "`Reflect.get` / `Reflect.set` mirror every Proxy trap."
+        },
+        {
+          "id": "m19_q4",
+          "moduleId": "m19",
+          "type": "TRUE_FALSE",
+          "prompt": "Two calls to `Symbol(\"id\")` return equal symbols.",
+          "codeSnippet": "",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "arrangeLines": [],
+          "explanation": "Every `Symbol()` call returns a unique value."
+        },
+        {
+          "id": "m19_q5",
+          "moduleId": "m19",
+          "type": "FIND_ERROR",
+          "prompt": "Why does this fail in strict mode?",
+          "codeSnippet": "\"use strict\";\nconst p = new Proxy({}, { set(t, k, v) { t[k] = v; } });\np.a = 1;",
+          "options": [
+            "target is frozen",
+            "Proxy `set` trap must return `true` (or `Reflect.set(...)`)",
+            "Missing new",
+            "Wrong arg name"
+          ],
+          "correctAnswer": "Proxy `set` trap must return `true` (or `Reflect.set(...)`)",
+          "arrangeLines": [],
+          "explanation": "Returning undefined/false from a `set` trap throws a TypeError in strict mode."
+        },
+        {
+          "id": "m19_q6",
+          "moduleId": "m19",
+          "type": "FILL_BLANK",
+          "prompt": "Fill the syntax to declare a generator function.",
+          "codeSnippet": "___ counter() { yield 1; yield 2; }",
+          "options": [
+            "gen",
+            "function*",
+            "async*",
+            "yield*"
+          ],
+          "correctAnswer": "function*",
+          "arrangeLines": [],
+          "explanation": "`function*` defines a generator that yields values lazily."
+        }
+      ]
+    }
+  ]
+}
